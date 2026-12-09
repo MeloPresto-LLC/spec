@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "If you use these Principles, the format evidence or the Notes, please cite them as below."
-title: "Scores of Scores: Transcription Principles, Format Evidence and Notes for Transcribers"
+title: "Scores of Scores: Editorial Framework, Profiles and Format Evidence"
 type: dataset
-version: "2026-11"
-license: CC-BY-4.0
+version: "2026-12-05"
+license:
+  - CC-BY-4.0
+  - MIT
 authors:
   - name: "Mark Gotham"
-#   - name: Others?
-# TODO authors, repository-code, doi (e.g. from a Zenodo deposit of a tagged release).
+# Add further authors, `repository-code` and `doi` (for example from a Zenodo deposit of a tagged release) when known.

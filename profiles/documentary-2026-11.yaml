@@ -1,0 +1,333 @@
+# Draft worked profile. Literature informs its editorial model; this is not an endorsement
+# or an official policy of any project or publisher cited. Every active rule has an explicit strength.
+profile: documentary-2026-11
+title: Source-documentary transcription
+status: draft
+role: primary
+principles_version: '2026-12-05'
+summary: A single identified source as close as reasonably possible in MusicXML 4.0, with bounded defaults
+  and explicit associated records for unsupported detail.
+editorial:
+  aim: Represent one identified source, including its errors and editorial marks, as closely as the named
+    format and a declared practicable workflow permit. This is documentary in purpose, not a claim of
+    an exact facsimile or exhaustive diplomatic transcription.
+  evidence: The designated source and declared notational conventions establish the transcription. Other
+    witnesses or works can inform an observation but cannot silently replace its reading. Identify source
+    edition or manuscript, file, pages and image versions.
+  interventions: Retain source errors. Permit only registered, declared representational normalisations.
+    Record uncertainty, unsupported marks and possible corrections in linked observations. A provisional
+    display needed by software is labelled and is not an adopted emendation.
+  uncertainty: Preserve ambiguity through alternatives, qualification and source locations; use a stable
+    associated record where MusicXML cannot express it. Do not force nearest-endpoint or same-pitch heuristics
+    to settle disputed readings.
+  text_policy: One source reading is the documentary object. An independently corrected or critically
+    selected text is a separate product with its own policy and link to the source version.
+  defaults: Allow font, ordinary spacing, page geometry and equivalent rendering defaults under normalise.page-geometry.
+    Retain specified stems, beam groups, source accidental signs, wording, fingering and source breaks
+    as data where representable. Check the chosen exporter does not erase them.
+  recovery: The commitments identify native values, associated records and facsimile-only detail separately.
+    The encoding alone does not reconstruct the page image, and a declaration of a normalisation does
+    not reconstruct discarded values. Keep source images or stable versioned source references available.
+literature:
+- key: driscoll2006levels
+  relationship: adaptation
+  note: Adapt the feature-specific account of transcription levels to musical notation; documentary is
+    a purpose, not a universally fixed level.
+- key: bw2022annotated
+  relationship: adaptation
+  note: Source errors and evidence remain inspectable; the present pragmatic MusicXML binding does not
+    reproduce Beethovens Werkstatt methodology.
+- key: musicxml4Supports
+  relationship: documentation
+  note: Use encoding support declarations and check actual software behavior.
+- key: teiNormalization
+  relationship: comparison
+  note: Distinguish a declared normalisation policy from instance-level preservation of original values.
+strengths:
+  stance.faithful-reading: 'OFF'
+  stance.meaning-over-appearance: 'OFF'
+  stance.judgement-stays-out: 'OFF'
+  stance.doubt-means-preserve: 'OFF'
+  read.preserve-distinctions: MUST
+  read.consistency-by-equivalence: MUST
+  read.preserve-errors: MUST
+  read.record-source-marks: MUST
+  read.transcribe-all-marks: 'OFF'
+  read.source-language: MUST
+  read.standard-instructions: 'OFF'
+  read.composer-led-grouping: 'OFF'
+  read.ornaments-as-printed: 'OFF'
+  read.ambiguous-marks: 'OFF'
+  encode.real-objects: MUST
+  encode.defaults-not-overrides: 'OFF'
+  encode.layout-as-data: 'OFF'
+  normalise.closed-list: 'OFF'
+  normalise.beam-grouping: 'OFF'
+  normalise.rest-grouping: 'OFF'
+  normalise.tuplet-brackets: 'OFF'
+  normalise.tremolo: 'OFF'
+  normalise.stem-placement: 'OFF'
+  normalise.accidental-conventions: 'OFF'
+  normalise.clef: 'OFF'
+  normalise.terms: 'OFF'
+  normalise.spread-words: 'OFF'
+  normalise.page-geometry: SHOULD
+  declare.mark-additions: 'OFF'
+  declare.report-deviations: 'OFF'
+  declare.observations: MUST
+  declare.record-provenance: MUST
+  correct.error-test: 'OFF'
+  correct.in-place: 'OFF'
+  correct.layer: 'OFF'
+  correct.record: 'OFF'
+  stance.documentary-purpose: MUST
+  stance.critical-purpose: 'OFF'
+  stance.genetic-purpose: 'OFF'
+  stance.performance-purpose: 'OFF'
+  stance.portable-meaning: SHOULD
+  read.documentary-detail: MUST
+  read.unresolved-readings: MUST
+  encode.bounded-defaults: MUST
+  normalise.profile-policy: MUST
+  declare.fidelity-contract: MUST
+  declare.decision-record: MUST
+  edition.source-assessment: 'OFF'
+  edition.establish-text: 'OFF'
+  edition.evidence-argument: 'OFF'
+  edition.apparatus: 'OFF'
+  edition.reading-view: 'OFF'
+  edition.genetic-states: 'OFF'
+  edition.performance-layer: 'OFF'
+  normalise.clef-equivalence: 'OFF'
+aim_order:
+- rule: stance.documentary-purpose
+- rule: stance.portable-meaning
+precedence:
+- over: stance.faithful-reading
+  under: stance.meaning-over-appearance
+  scope: Neither older aim is adopted by this profile; the resolution is retained for registry compatibility.
+  reason: The new documentary purpose and feature commitments define the practical undertaking; inactive
+    rules do not authorize or require changes.
+- over: read.source-language
+  under: read.standard-instructions
+  scope: Where original wording and a playback-oriented replacement differ.
+  reason: Retain source wording or its documentary record; encoded playback instructions can be separate.
+- over: read.preserve-errors
+  under: correct.in-place
+  scope: The source-internal correction regime is not permission to make other editorial changes.
+  reason: Documentary profiles retain errors; critical and practical profiles use their explicitly adopted
+    editorial obligations.
+- over: stance.documentary-purpose
+  under: stance.portable-meaning
+  scope: A required source distinction versus a convenient default.
+  reason: Retain the distinction; portability governs only the presentation choices permitted by this
+    profile.
+scope:
+  encoding:
+    format: musicxml
+    dialect: MusicXML 4.0 score-partwise or score-timewise; no private semantic extension. The project
+      pins application/exporter versions, support declarations and import/export settings.
+    accept_extensions: []
+commitments:
+- feature: fmt.version-profile
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Use MusicXML 4.0 and record application versions, support declarations and settings in the
+    project provenance.
+  recovery: encoded
+- feature: fmt.written-sounding
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain written pitch, clefs and transposition separately; do not resolve an ambiguous octave
+    by silently changing notes.
+  recovery: encoded
+- feature: fmt.visual-accidental
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Encode the effective pitch and the accidental actually printed, including source courtesy or
+    cancelling signs; default accidentals cannot stand in for that evidence.
+  recovery: encoded
+- feature: fmt.time-signature-symbol
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain the source distinction between common time, cut time and numeric signatures.
+  recovery: encoded
+- feature: fmt.phrase-slur-tie
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Encode identified ties and slurs as distinct objects. Analytical phrase meaning beyond MusicXML
+    tie/slur semantics is recorded separately.
+  recovery: encoded
+  conditions: Tie and slur meaning must be established; numbered spans, notation and playback ties are
+    handled explicitly. Do not infer phrase semantics from a rendered slur.
+  fallback: Keep unresolved identity or endpoints in the associated uncertainty record, with source image
+    location.
+- feature: fmt.beam-geometry
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain source beam grouping, including meaningful cross-beat groups; ordinary engraving geometry
+    may vary.
+  recovery: encoded
+- feature: fmt.stem-direction
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain source stem directions where observable and representable, especially where they distinguish
+    voices; do not overwrite them wholesale with application defaults.
+  recovery: encoded
+- feature: fmt.nested-tuplets
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain tuplet ratios, grouping and displayed numbers or brackets; distinguish missing signs
+    from generated display defaults.
+  recovery: encoded
+- feature: fmt.lyrics-underlay
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain wording, language, syllabification, elisions and assignment to musical events; report
+    unclear underlay.
+  recovery: encoded
+- feature: fmt.voice-dynamics
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain the source dynamic and its voice or staff attachment.
+  recovery: encoded
+  conditions: Use the appropriate voice/staff association and test the chosen application rendering and
+    playback treatment separately.
+  fallback: If attachment cannot survive the chosen workflow, record it by stable event and source location
+    and amend the declared route before delivery.
+- feature: fmt.cross-staff
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain cross-staff assignment and beam relations as musical data; inspect importer/exporter
+    results.
+  recovery: encoded
+- feature: fmt.fingering
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain fingering actually present in the source; do not supply new fingerings in the documentary
+    text.
+  recovery: encoded
+- feature: fmt.page-breaks
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Record source system and page breaks as source-layout data while allowing the reading view
+    to reflow.
+  recovery: encoded
+  conditions: Use explicit print/new-system/new-page information and check that the exporter retains it;
+    a renderer need not reproduce source spacing.
+  fallback: Keep a source-page concordance if rendering ignores the breaks; do not claim exact source
+    pagination for a reflowed view.
+- feature: fmt.editorial-accidentals
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Preserve the source brackets, parentheses or other editorial accidental status and distinguish
+    them from marks added by the current project.
+  recovery: encoded
+- feature: fmt.editorial-status
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Record source errors, proposed corrections and any representational additions with source/encoded
+    readings and decision types. The documentary text retains the source error.
+  recovery: associated
+- feature: fmt.certainty
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Record alternative readings, confidence explanations and unresolved attachments by stable musical
+    and source locations.
+  recovery: associated
+- feature: fmt.gaps-damage
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Record missing or illegible content, its extent where known, and the evidence location; do
+    not silently supply music.
+  recovery: associated
+- feature: fmt.persistent-addresses
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Assign stable MusicXML IDs where supported and maintain a versioned event-to-source concordance.
+  recovery: encoded
+  conditions: Use the MusicXML 4.0 elements permitting IDs; verify uniqueness and preservation through
+    the actual exporter.
+  fallback: Keep a versioned external concordance for objects without native IDs or a changed export.
+- feature: fmt.source-description
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Identify the source, pages, source-image version, transcriber, reviewer and access limitations
+    in the associated project record.
+  recovery: associated
+- feature: fmt.exact-appearance
+  treatment: preserve
+  route: facsimile
+  requirement: MUST
+  details: Retain or link the identified source image as the reference for exact visual details; MusicXML
+    is not promised to reproduce its page image.
+  recovery: source
+basis:
+  stance.faithful-reading: 'Not adopted: the profile uses the explicitly bounded documentary purpose and
+    feature commitments rather than this older rule and its broader assumptions.'
+  read.preserve-distinctions: 'Proposed profile design: Preserve the distinctions the source makes. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  read.consistency-by-equivalence: 'Proposed profile design: Consistency means equivalence only. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  read.preserve-errors: 'Proposed profile design: Source errors are preserved. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  read.record-source-marks: 'Proposed profile design: Record the source''s own editorial marks. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  read.source-language: 'Proposed profile design: Keep the source language. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  read.composer-led-grouping: 'Not adopted: the profile uses the explicitly bounded documentary purpose
+    and feature commitments rather than this older rule and its broader assumptions.'
+  encode.real-objects: 'Proposed profile design: Real objects, not drawings or text. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  normalise.page-geometry: 'Proposed profile design: Page geometry and typography. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  declare.observations: 'Proposed profile design: Observations. Apply within the editorial policy and
+    feature commitments above; literature supplies the stated model, not this exact strength.'
+  declare.record-provenance: 'Proposed profile design: Record provenance. Apply within the editorial policy
+    and feature commitments above; literature supplies the stated model, not this exact strength.'
+  stance.documentary-purpose: 'Proposed profile design: Source-documentary purpose. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  stance.portable-meaning: 'Proposed profile design: Declared musical meaning and portability. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  read.documentary-detail: 'Proposed profile design: Declare and retain documentary detail. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  read.unresolved-readings: 'Proposed profile design: Preserve uncertainty rather than manufacture certainty.
+    Apply within the editorial policy and feature commitments above; literature supplies the stated model,
+    not this exact strength.'
+  encode.bounded-defaults: 'Proposed profile design: Bound destination defaults by the profile. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  normalise.profile-policy: 'Proposed profile design: Profile-bounded normalisation. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  declare.fidelity-contract: 'Proposed profile design: State practical fidelity commitments. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  declare.decision-record: 'Proposed profile design: Trace decisions and their evidence. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'

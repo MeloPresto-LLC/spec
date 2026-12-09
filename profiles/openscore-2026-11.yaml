@@ -1,90 +1,235 @@
-# OpenScore profile of the Transcription Principles (DRAFT).
-#
-# Describes the position of the OpenScore lieder and string quartet corpora, from their published
-# statements. Rules without an entry under `basis` take the Scores of Scores strength: they are
-# core defaults, not documented OpenScore choices, and stay so until the OpenScore project
-# confirms or changes them. Setting `status: adopted` requires every default to be confirmed.
-
+# Draft worked profile. Literature informs its editorial model; this is not an endorsement
+# or an official policy of any project or publisher cited. Every active rule has an explicit strength.
 profile: openscore-2026-11
-title: OpenScore profile (draft)
+title: OpenScore-inspired limited-correction comparison (draft)
 status: draft
-principles_version: "2026-11"
-
+principles_version: '2026-12-05'
 basis:
-  stance.faithful-reading: "Paper abstract: the secondary aim is to limit editorial interventions, copying sources directly; OpenScore copies a source as directly as possible."
-  stance.meaning-over-appearance: "Paper abstract: the first aim is scores that are useful to musicians and others."
-  stance.judgement-stays-out: "OpenScore project statement (musescore.org, 2017): no editorial decisions, except global ones such as a separate staff for each instrument."
-  read.preserve-errors: "Same statement: no corrections except the most blatant mistakes. Paper abstract: changes are made only in the case of clear errors."
-  correct.in-place: "Same statement and abstract: clear errors are corrected in the edition itself."
-  correct.layer: "No separate corrections layer is described for OpenScore."
-  encode.defaults-not-overrides: "Paper plan, table of choices: presentation follows MuseScore defaults and a template."
-
+  stance.faithful-reading: 'Paper abstract: the secondary aim is to limit editorial interventions, copying
+    sources directly; OpenScore copies a source as directly as possible.'
+  stance.meaning-over-appearance: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  stance.judgement-stays-out: 'Draft design choice: no editorial decisions except global ones such as a
+    separate staff for each instrument.'
+  read.preserve-errors: 'Paper abstract: changes are made only in the case of clear errors.'
+  correct.in-place: 'Paper abstract: clear errors are corrected in the edition itself.'
+  correct.layer: No separate corrections layer is described for OpenScore.
+  encode.defaults-not-overrides: 'Paper plan, table of choices: presentation follows MuseScore defaults
+    and a template.'
+  declare.record-provenance: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  stance.portable-meaning: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  read.documentary-detail: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  read.unresolved-readings: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  encode.bounded-defaults: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  normalise.profile-policy: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  declare.fidelity-contract: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  declare.decision-record: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  normalise.clef-equivalence: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  normalise.closed-list: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  read.transcribe-all-marks: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  declare.report-deviations: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  read.ambiguous-marks: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  normalise.clef: 'Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading
+    records and supported clef equivalence.'
 strengths:
   stance.faithful-reading: SHOULD
-  stance.meaning-over-appearance: MUST
+  stance.meaning-over-appearance: 'OFF'
   stance.judgement-stays-out: MUST
   stance.doubt-means-preserve: MUST
-
   read.preserve-distinctions: MUST
   read.consistency-by-equivalence: MUST
   read.preserve-errors: SHOULD
   read.record-source-marks: MUST
-  read.transcribe-all-marks: MUST
-  read.ambiguous-marks: MUST
+  read.transcribe-all-marks: 'OFF'
+  read.ambiguous-marks: 'OFF'
   read.source-language: MUST
   read.standard-instructions: MUST
   read.composer-led-grouping: SHOULD
   read.ornaments-as-printed: MUST
-
   encode.real-objects: MUST
   encode.defaults-not-overrides: MUST
   encode.layout-as-data: SHOULD
-
-  normalise.closed-list: MUST
+  normalise.closed-list: 'OFF'
   normalise.beam-grouping: MUST
   normalise.rest-grouping: MUST
   normalise.tuplet-brackets: MUST
   normalise.tremolo: MAY
   normalise.stem-placement: MUST
   normalise.accidental-conventions: MUST
-  normalise.clef: SHOULD
+  normalise.clef: 'OFF'
   normalise.terms: SHOULD
   normalise.spread-words: MUST
   normalise.page-geometry: MUST
-
   declare.mark-additions: MUST
-  declare.report-deviations: MUST
+  declare.report-deviations: 'OFF'
   declare.observations: MUST
   declare.record-provenance: MUST
-
   correct.error-test: MUST
   correct.in-place: MUST
-  correct.layer: OFF
+  correct.layer: 'OFF'
   correct.record: MUST
-
+  stance.documentary-purpose: 'OFF'
+  stance.critical-purpose: 'OFF'
+  stance.genetic-purpose: 'OFF'
+  stance.performance-purpose: 'OFF'
+  stance.portable-meaning: MUST
+  read.documentary-detail: MUST
+  read.unresolved-readings: MUST
+  encode.bounded-defaults: MUST
+  normalise.profile-policy: MUST
+  declare.fidelity-contract: MUST
+  declare.decision-record: MUST
+  edition.source-assessment: 'OFF'
+  edition.establish-text: 'OFF'
+  edition.evidence-argument: 'OFF'
+  edition.apparatus: 'OFF'
+  edition.reading-view: 'OFF'
+  edition.genetic-states: 'OFF'
+  edition.performance-layer: 'OFF'
+  normalise.clef-equivalence: SHOULD
 aim_order:
-  - rule: stance.meaning-over-appearance
-    note: Useful to musicians first.
-  - rule: stance.faithful-reading
-    note: Then copy the source directly.
-  - rule: stance.judgement-stays-out
-
+- rule: stance.portable-meaning
+  note: Within the declared feature and recovery commitments.
+- rule: stance.faithful-reading
+- rule: stance.judgement-stays-out
 precedence:
-  - over: stance.meaning-over-appearance
-    under: stance.faithful-reading
-    scope: Appearance, and source errors that pass correct.error-test.
-    reason: A useful score comes first; the source is otherwise copied directly.
-  - over: read.standard-instructions
-    under: read.source-language
-    scope: Instructions that have a standard encoding in the tool.
-    reason: Standard entries drive playback, part extraction and export.
-  - over: correct.in-place
-    under: read.preserve-errors
-    scope: Source errors that pass correct.error-test.
-    reason: A clear error is corrected; every other error stays as printed, and read.preserve-errors still applies to it.
-
+- over: stance.faithful-reading
+  under: stance.meaning-over-appearance
+  scope: The older meaning-over-appearance rule is not adopted.
+  reason: Its unbounded report/recovery dependency is replaced by explicit profile commitments.
+- over: read.standard-instructions
+  under: read.source-language
+  scope: Instructions that have a standard encoding in the tool.
+  reason: Standard entries drive playback, part extraction and export.
+- over: correct.in-place
+  under: read.preserve-errors
+  scope: Source errors that pass correct.error-test.
+  reason: A clear error is corrected; every other error stays as printed, and read.preserve-errors still
+    applies to it.
+- over: stance.portable-meaning
+  under: stance.faithful-reading
+  scope: Only the expressly adopted normalization rules, with their declared recovery limits.
+  reason: This pragmatic comparison accepts specified graphical changes while retaining the source-based
+    textual policy.
 scope:
   encoding:
     format: musescore
     dialect: MuseScore 4 native project (MSCZ/MSCX), documented 4.x workflows.
     accept_extensions: []
+role: comparison
+summary: A migrated comparison preserving the earlier pragmatic normalization policy and narrow source-internal
+  correction regime; this is a draft design, not an endorsed current project policy.
+editorial:
+  aim: 'Illustrate a limited-correction position informed by OpenScore practice: a useful source-based
+    score, with clearly justified source-internal corrections. This is not a description of every
+    current OpenScore corpus.'
+  evidence: The identified source and its own notational conventions and internal parallels govern the
+    narrow correction test. Evidence from other scores can be observed but does not meet that test by
+    itself.
+  interventions: Apply the declared normalization menu and make source-internal clear-error corrections
+    in place only where both test conditions are documented. Broader editorial reconstruction needs a
+    different profile.
+  uncertainty: Do not turn the earlier nearest-endpoint heuristic into certainty. Record alternatives
+    and any provisional display realization through read.unresolved-readings. The unique minimal correction
+    condition still requires reviewer judgement and documentation.
+  text_policy: A single source remains the textual basis; presentation is standardized according to the
+    listed rules. This is less documentary in graphical detail than the primary documentary profile.
+  defaults: Permit the earlier beam/rest/tuplet/stem/accidental/wording normalizations as explicitly listed.
+    Known clef substitutions follow normalise.clef-equivalence; ambiguous octave changes are not silently
+    resolved.
+  recovery: Do not claim complete reconstruction from the normalized file. Original graphical details
+    normally require the identified source; specific corrections retain before/after readings in their
+    record. Each omitted category and any missing associated data is declared.
+literature:
+- key: teiNormalization
+  relationship: comparison
+  note: A global normalization policy does not retain original values automatically.
+- key: driscoll2006levels
+  relationship: comparison
+  note: The practical level of transcription is specified feature by feature.
+- key: openscoreQuartets2023
+  relationship: comparison
+  note: The quartet project discusses more substantial intervention; this limited-correction comparison
+    does not represent its full policy.
+commitments:
+- feature: fmt.version-profile
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Identify the actual MuseScore 4 build and template used by an adopting project; the historic
+    policy reconstruction does not itself fix a software build.
+  recovery: encoded
+  conditions: Pin the native format and exporter workflow for the project and verify behavior in that
+    build.
+- feature: fmt.written-sounding
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain musical pitch and record known clef/transposition substitutions.
+  recovery: encoded
+- feature: fmt.visual-accidental
+  treatment: normalise
+  route: native
+  requirement: MUST
+  details: Apply the declared accidental display defaults while preserving effective pitch; source-specific
+    display choices may require source consultation.
+  recovery: encoded
+  conditions: Distinguish pitch alteration, displayed cautionaries and accidental bracket state in the
+    tested native workflow.
+- feature: fmt.stem-direction
+  treatment: normalise
+  route: native
+  requirement: MUST
+  details: Use the declared default stem-direction policy.
+  recovery: encoded
+- feature: fmt.beam-geometry
+  treatment: normalise
+  route: native
+  requirement: MUST
+  details: Apply default grouping except where the source grouping has musical meaning or remains uncertain.
+  recovery: encoded
+- feature: fmt.fingering
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain fingerings printed in the source; this limited-correction comparison does not authorize
+    new performance guidance.
+  recovery: encoded
+- feature: fmt.editorial-status
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Record each correction with source reading, corrected reading and the evidence for both clear-error-test
+    conditions.
+  recovery: associated
+- feature: fmt.certainty
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Record unresolved readings and alternatives separately from any provisional display.
+  recovery: associated
+- feature: fmt.page-breaks
+  treatment: normalise
+  route: native
+  requirement: MUST
+  details: Retain useful source breaks as data while allowing default page geometry and the declared template.
+  recovery: encoded
+- feature: fmt.exact-appearance
+  treatment: preserve
+  route: facsimile
+  requirement: MUST
+  details: Consult the source image for original graphical values not retained by the practical output.
+  recovery: source

@@ -27,9 +27,54 @@ def rel_text(r):
     return "; ".join(parts) or "-"
 
 
+def table_cell(text):
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def profile_contract(profile, fidx):
+    """Render authored policies separately from evidence about format capability."""
+    lines = [profile["summary"], "", "**Editorial policy:**", "", "| Dimension | Commitment |", "|---|---|"]
+    labels = {"aim": "Purpose", "evidence": "Evidence", "interventions": "Interventions",
+              "uncertainty": "Uncertainty", "text_policy": "Text or views", "defaults": "Defaults",
+              "recovery": "Recovery"}
+    for key, label in labels.items():
+        lines.append(f"| {label} | {table_cell(profile['editorial'][key])} |")
+    lines += ["", "**Literature and attribution:**", "",
+              "These references link to the [account of editorial practice](editorial-practice.md); "
+              "the complete entries are in [the bibliography](../references.bib).", ""]
+    for entry in profile["literature"]:
+        lines.append(f"- [{entry['key']}](editorial-practice.md#ref-{entry['key']}) "
+                     f"({entry['relationship']}): {entry['note']}")
+    lines += ["", "**Feature commitments:**", "",
+              "These rows declare what this profile requires. The format status is evidence about representability; "
+              "conditions and fallback text still require review and testing in the chosen application. "
+              "Recovery is from the encoding (`encoded`), associated records (`associated`), the linked source (`source`), "
+              "or is not promised (`none`). A source link permits consultation; it is not reconstruction from encoded data.",
+              "", "| Feature | Requirement and treatment | Route / format status | Recovery | Policy, conditions and fallback |",
+              "|---|---|---|---|---|"]
+    fmt = profile["scope"]["encoding"]["format"]
+    for commitment in profile["commitments"]:
+        fid = commitment["feature"]
+        status = fidx[fid]["cells"][fmt]["status"]
+        detail = commitment["details"]
+        for key in ("conditions", "fallback"):
+            if commitment.get(key):
+                detail += f" **{key.capitalize()}:** {commitment[key]}"
+        lines.append(f"| `{fid}` | {commitment['requirement']} {commitment['treatment']} | "
+                     f"{commitment['route']} / {status} | {commitment['recovery']} | {table_cell(detail)} |")
+    lines += ["", "**Complete rule choices:**", "", "| Strength | Rules |", "|---|---|"]
+    for strength in ("MUST", "SHOULD", "MAY", "OFF"):
+        selected = [f"`{rule}`" for rule, value in profile["strengths"].items() if value == strength]
+        lines.append(f"| {strength} | {', '.join(selected) or 'None'} |")
+    return lines
+
+
 def gen_principles(core, profiles, fdata):
     fidx = feature_index(fdata)
     pids = list(profiles)
+    primary_ids = sorted((p for p in pids if profiles[p].get("role") == "primary"),
+                         key=lambda p: (not p.startswith("documentary-"), p))
+    table_profiles = primary_ids or pids
     rules = core["rules"]
     flat = []
     for r in rules:
@@ -45,6 +90,11 @@ def gen_principles(core, profiles, fdata):
         "principles_version": core["principles_version"], "profiles": pids,
         "mark_categories": {p: mark_status(core, profiles[p], fidx) for p in pids}, "rules": flat},
         indent=2, ensure_ascii=False) + "\n")
+    write("build/profiles.json", json.dumps({
+        "principles_version": core["principles_version"],
+        "profiles": profiles,
+        "mark_categories": {p: mark_status(core, profiles[p], fidx) for p in pids}},
+        indent=2, ensure_ascii=False) + "\n")
     with open(ROOT / "build" / "principles.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["id", "domain", "theme", "kind"] + [f"strength:{p}" for p in pids] +
@@ -56,12 +106,16 @@ def gen_principles(core, profiles, fdata):
 
     L, a = [], None
     L_append = L.append
-    L_append("# Transcription Principles: rules")
+    L_append("# Editorial and transcription principles: rules and profiles")
     L_append("")
     L_append(f"*Generated from `core/principles.yaml` (version {core['principles_version']}), the profiles in `profiles/` and the formats data in `formats/`. Do not edit by hand; edit the sources and run `python3 tools/build.py`.*")
     L_append("")
     L_append("Profiles shown: " + ", ".join(f"**{profiles[p]['title']}** (`{p}`, {profiles[p]['status']})" for p in pids)
              + ". How the framework works is described in [Principles framework](principles-framework.md); what each format can express is in [Format support](format-support.md).")
+    L_append("")
+    L_append("The rules table compares the primary profiles. Each profile below includes its complete choices, "
+             "editorial policy, literature basis and format commitments; comparison profiles represent distinct purposes, "
+             "not a ranking of quality. All machine-readable profile fields are exported in `build/profiles.json`.")
     L_append("")
     L_append("## Tiers")
     L_append("")
@@ -79,23 +133,27 @@ def gen_principles(core, profiles, fdata):
         L_append("")
         L_append(d["description"])
         L_append("")
-        L_append("| Theme | Rule | Statement | " + " | ".join(pids) + " | Relations |")
-        L_append("|---|---|---|" + "---|" * len(pids) + "---|")
+        L_append("| Theme | Rule | Statement | " + " | ".join(table_profiles) + " | Relations |")
+        L_append("|---|---|---|" + "---|" * len(table_profiles) + "---|")
         for r in rules:
             if r["id"].split(".")[0] != dom:
                 continue
-            sts = " | ".join(profiles[p]["strengths"].get(r["id"], "?") for p in pids)
-            L_append(f"| {core['themes'][r['theme']]['title']} | <a id=\"{r['id']}\"></a>`{r['id']}` | **{r['title']}.** {r['statement']} | {sts} | {rel_text(r)} |")
+            sts = " | ".join(profiles[p]["strengths"].get(r["id"], "—") for p in table_profiles)
+            L_append(f"| {core['themes'][r['theme']]['title']} | <a id=\"{r['id']}\"></a>`{r['id']}` | **{r['title']}.** {table_cell(r['statement'])} | {sts} | {rel_text(r)} |")
     for pid in pids:
         pr = profiles[pid]
         L_append("")
         L_append(f"## Profile `{pid}`")
         L_append("")
-        L_append(f"{pr['title']}. Status: **{pr['status']}**.")
+        L_append(f"{pr['title']}. Role: **{pr['role']}**. Status: **{pr['status']}**.")
         if pr["status"] == "draft":
             undoc = sorted(set(pr["strengths"]) - set(pr.get("basis", {})))
             L_append("")
-            L_append(f"Draft: {len(pr['strengths']) - len(undoc)} of {len(pr['strengths'])} strengths have a documented basis. The other {len(undoc)} take the Scores of Scores strength as a core default and are not yet confirmed choices of the project.")
+            L_append(f"Draft: {len(pr['strengths']) - len(undoc)} of {len(pr['strengths'])} strengths have individual basis notes. "
+                     "The remaining choices are authored proposals interpreted through the policy and literature account below. "
+                     "A literature citation does not establish adoption or endorsement by the cited project.")
+        L_append("")
+        L.extend(profile_contract(pr, fidx))
         L_append("")
         L_append("**Ranked aims** (highest first):")
         L_append("")
@@ -114,7 +172,9 @@ def gen_principles(core, profiles, fdata):
         L_append("")
         L_append("Extensions accepted: " + (", ".join(f"`{x}`" for x in enc["accept_extensions"]) or "none") + ".")
         L_append("")
-        L_append("**Categories of printed mark.** The treatment is derived from the formats data (direct or qualified: transcribed; extension: transcribed only if accepted; otherwise unsupported). A category classed as unsupported is left out systematically and stated once in each report. Every other printed mark is transcribed (`read.transcribe-all-marks`).")
+        L_append("**Categories of source mark.** The treatment combines format evidence with explicit profile commitments. "
+                 "Qualified or unknown capability needs review; an associated record or facsimile is distinguished from native encoding. "
+                 "The editorial policy and adopted rules determine whether the material is retained, normalised or omitted.")
         L_append("")
         L_append("| Category | Treatment | Derived from |")
         L_append("|---|---|---|")
@@ -124,7 +184,7 @@ def gen_principles(core, profiles, fdata):
             L_append("")
             L_append("**Source types not covered:** " + ", ".join(pr["scope"]["unsupported_sources"]) + ".")
     L_append("")
-    L_append("**Structural precedence (all profiles):** a rule that is an `exception-of` another wins over it within its scope. `refines` and `see-also` never conflict.")
+    L_append("**Structural precedence (all profiles):** an adopted rule that is an `exception-of` another wins over it within its scope. A rule set to OFF does not enable an exception. `refines` and `see-also` never conflict.")
     L_append("")
     L_append("## Concordance with earlier codes")
     L_append("")
@@ -215,7 +275,9 @@ def gen_format_support(core, profiles, fdata):
     fidx = feature_index(fdata)
     st = {k: v["label"] for k, v in fdata["statuses"].items()}
     tag = {"documented": "", "inference": " (inferred)", "unverified": " (unverified)"}
-    pids = list(profiles)
+    all_pids = list(profiles)
+    pids = sorted((p for p in all_pids if profiles[p].get("role") == "primary"),
+                  key=lambda p: (not p.startswith("documentary-"), p)) or all_pids
     fm = [f for f in fdata["formats"]]
     L = []
     a = L.append
@@ -223,9 +285,22 @@ def gen_format_support(core, profiles, fdata):
     a("")
     a(f"*Generated from `core/principles.yaml`, `formats/` and the profiles. Formats data version {fdata['formats_version']}, research date {fdata['methodology']['date']}. Do not edit by hand.*")
     a("")
-    a("Each rule that depends on what a format can express is linked to the features in the formats data that bear on it. The table shows the status of each feature in four formats, then whether the feature is expressible in each profile's format. Status is a capability label, not a quality score, and every cell is documentation-based, inferred or unverified; none has been tested by conversion (see [the formats reader](../site/formats.html) for mechanisms, conditions and sources).")
+    a("Each rule that depends on what a format can express is linked to the relevant features. The table shows the status "
+      "in each registered format and then the primary profiles' native capability. Profile commitments may instead use "
+      "associated records or facsimiles; see [each profile's full contract](principles-rules.md). Status is a capability label, "
+      "not a quality score. Documentation, inference and recorded conversion tests are distinct evidence (see "
+      "[the formats reader](../site/formats.html) for mechanisms, conditions, test status and sources).")
     a("")
-    a("Expressible natively means the status is direct or qualified, or an extension that the profile accepts. \"No\" does not mean the rule fails: the point is then met in the report or through a workaround rather than in the encoding, and for a category of printed mark the derived treatment follows `read.transcribe-all-marks`.")
+    a("Profile columns show **yes** for direct capability, **conditional** for qualified capability, "
+      "**yes (extension accepted)** for an accepted extension, and **unverified** when capability is unknown. "
+      "**Associated** identifies an explicit sidecar or facsimile route; **omitted** identifies a declared omission. "
+      "Check the mechanisms and conditions in [the formats reader](../site/formats.html); a declared condition does not "
+      "establish that the actual application satisfies it. The build checks condition declarations, not their empirical truth.")
+    a("")
+    a("**No** means the feature is not directly available or accepted as an extension under this derivation. A report or "
+      "facsimile may meet the declared commitment, depending on the profile; the table does not establish conformance. "
+      "The build checks that a promised native route has a direct or qualified capability, that qualified routes declare "
+      "conditions, and that extension routes are accepted. It does not prove that the conditions hold in a particular application.")
     a("")
     head = "| Rule | Feature | " + " | ".join(f["short"] for f in fm) + " | " + " | ".join(f"`{p}`" for p in pids) + " |"
     a(head)
@@ -238,7 +313,14 @@ def gen_format_support(core, profiles, fdata):
             ex = []
             for p in pids:
                 ok, s, note = expressible(profiles[p], fid, fidx)
-                ex.append(("yes" if ok else "no") + (f" ({note})" if note else ""))
+                commitment = next((c for c in profiles[p].get("commitments", []) if c["feature"] == fid), {})
+                if commitment.get("route") in {"sidecar", "facsimile"}:
+                    label = "associated"
+                elif commitment.get("treatment") == "omit":
+                    label = "omitted"
+                else:
+                    label = "conditional" if s == "qualified" else "unverified" if s == "unknown" else "yes" if ok else "no"
+                ex.append(label + (f" ({note})" if note else ""))
             a(f"| `{r['id']}` | `{fid}`: {f['feature']} | {cells} | " + " | ".join(ex) + " |")
             n_rows += 1
     a("")
@@ -247,10 +329,10 @@ def gen_format_support(core, profiles, fdata):
     a("")
     a("## Mark categories")
     a("")
-    a("| Category | Feature | " + " | ".join(f"`{p}`" for p in pids) + " |")
-    a("|---|---|" + "---|" * len(pids))
+    a("| Category | Feature | " + " | ".join(f"`{p}`" for p in all_pids) + " |")
+    a("|---|---|" + "---|" * len(all_pids))
     for k, c in core["mark_categories"].items():
-        cols = " | ".join(next(m for m in mark_status(core, profiles[p], fidx) if m["id"] == k)["treatment"] for p in pids)
+        cols = " | ".join(next(m for m in mark_status(core, profiles[p], fidx) if m["id"] == k)["treatment"] for p in all_pids)
         a(f"| `{k}` | `{c.get('format_feature', '-')}` | {cols} |")
     a("")
     write("docs/format-support.md", "\n".join(L))
@@ -290,4 +372,6 @@ def inject(path, name, text):
 def gen_docmap():
     table = docmap_table()
     inject("README.md", "docmap", table.replace("{prefix}", ""))
-    inject("docs/overview.md", "docmap", table.replace("{prefix}", "../"))
+    # Links inside docs/ are relative to docs/; others climb one level.
+    docs_table = re.sub(r"\{prefix\}docs/", "", table).replace("{prefix}", "../")
+    inject("docs/overview.md", "docmap", docs_table)

@@ -1,97 +1,260 @@
-# Scores of Scores profile of the Transcription Principles.
-# A profile is where a project makes its choices: how strong each rule is, which rule wins
-# when two are in tension, which format the version of record uses, and what is out of scope.
-# Another project can adopt the core registry with a different profile.
-#
-# Strengths use the BCP 14 (RFC 2119 / RFC 8174) terms, in capitals:
-#   MUST    always applied
-#   SHOULD  applied unless there is a recorded reason
-#   MAY     at the transcriber's discretion
-#   OFF     not adopted (for a normalisation or a correction: not permitted)
-
+# Draft worked profile. Literature informs its editorial model; this is not an endorsement
+# or an official policy of any project or publisher cited. Every active rule has an explicit strength.
 profile: sos-2026-11
-title: Scores of Scores profile
+title: Scores of Scores pragmatic transcription (draft)
 status: draft
-principles_version: "2026-11"
+principles_version: '2026-12-05'
 notes: docs/notes-for-transcribers.md
-
 strengths:
   stance.faithful-reading: MUST
-  stance.meaning-over-appearance: MUST
+  stance.meaning-over-appearance: 'OFF'
   stance.judgement-stays-out: MUST
   stance.doubt-means-preserve: MUST
-
   read.preserve-distinctions: MUST
   read.consistency-by-equivalence: MUST
   read.preserve-errors: MUST
   read.record-source-marks: MUST
-  read.transcribe-all-marks: MUST
-  read.ambiguous-marks: MUST
+  read.transcribe-all-marks: 'OFF'
+  read.ambiguous-marks: 'OFF'
   read.source-language: MUST
   read.standard-instructions: MUST
   read.composer-led-grouping: SHOULD
   read.ornaments-as-printed: MUST
-
   encode.real-objects: MUST
   encode.defaults-not-overrides: SHOULD
   encode.layout-as-data: SHOULD
-
-  normalise.closed-list: MUST
+  normalise.closed-list: 'OFF'
   normalise.beam-grouping: MUST
   normalise.rest-grouping: MUST
   normalise.tuplet-brackets: MUST
   normalise.tremolo: MAY
   normalise.stem-placement: MUST
   normalise.accidental-conventions: MUST
-  normalise.clef: SHOULD
+  normalise.clef: 'OFF'
   normalise.terms: SHOULD
   normalise.spread-words: MUST
   normalise.page-geometry: MUST
-
   declare.mark-additions: MUST
-  declare.report-deviations: MUST
+  declare.report-deviations: 'OFF'
   declare.observations: MUST
   declare.record-provenance: MUST
-
   correct.error-test: MUST
-  correct.in-place: OFF
+  correct.in-place: 'OFF'
   correct.layer: MUST
   correct.record: MUST
-
-# Ranked aims, highest first. Where two aims pull apart, the higher one wins
-# (more specific resolutions are in `precedence`).
+  stance.documentary-purpose: 'OFF'
+  stance.critical-purpose: 'OFF'
+  stance.genetic-purpose: 'OFF'
+  stance.performance-purpose: 'OFF'
+  stance.portable-meaning: MUST
+  read.documentary-detail: MUST
+  read.unresolved-readings: MUST
+  encode.bounded-defaults: MUST
+  normalise.profile-policy: MUST
+  declare.fidelity-contract: MUST
+  declare.decision-record: MUST
+  edition.source-assessment: 'OFF'
+  edition.establish-text: 'OFF'
+  edition.evidence-argument: 'OFF'
+  edition.apparatus: 'OFF'
+  edition.reading-view: 'OFF'
+  edition.genetic-states: 'OFF'
+  edition.performance-layer: 'OFF'
+  normalise.clef-equivalence: SHOULD
 aim_order:
-  - rule: stance.judgement-stays-out
-  - rule: stance.meaning-over-appearance
-    note: Applies to appearance only (grouping, placement, typography), never to notated content.
-  - rule: stance.faithful-reading
-  - rule: read.consistency-by-equivalence
-
-# Every tension declared in the core registry must be resolved here.
+- rule: stance.portable-meaning
+  note: Within the declared feature and recovery commitments.
+- rule: stance.faithful-reading
+- rule: stance.judgement-stays-out
 precedence:
-  - over: stance.meaning-over-appearance
-    under: stance.faithful-reading
-    scope: Appearance only (grouping, placement, typography), through the registered normalisations.
-    reason: Standard encodings convert, play back and survive tool changes; an exact visual copy does not.
-  - over: read.standard-instructions
-    under: read.source-language
-    scope: Instructions that have a standard encoding in the tool (for example arco, pizz., con sord., senza sord.).
-    reason: Standard entries drive playback, part extraction and export. Almost no other terms have this status.
-  - over: read.preserve-errors
-    under: correct.in-place
-    scope: Every source error, including clear ones.
-    reason: The transcription records what the source prints. A clear error is corrected only in the separate layer (correct.layer).
-
+- over: stance.faithful-reading
+  under: stance.meaning-over-appearance
+  scope: The older meaning-over-appearance rule is not adopted.
+  reason: Its unbounded report/recovery dependency is replaced by explicit profile commitments.
+- over: read.standard-instructions
+  under: read.source-language
+  scope: Instructions that have a standard encoding in the tool (for example arco, pizz., con sord., senza
+    sord.).
+  reason: Standard entries drive playback, part extraction and export. Almost no other terms have this
+    status.
+- over: read.preserve-errors
+  under: correct.in-place
+  scope: Every source error, including clear ones.
+  reason: The transcription records what the source prints. A clear error is corrected only in the separate
+    layer (correct.layer).
+- over: stance.portable-meaning
+  under: stance.faithful-reading
+  scope: Only the expressly adopted normalization rules, with their declared recovery limits.
+  reason: This pragmatic comparison accepts specified graphical changes while retaining the source-based
+    textual policy.
 scope:
   encoding:
     format: krn
-    dialect: Core **kern as defined in the Humdrum guide, plus the VHV editorial-accidental signifier declared in !!!RDF**kern and the VHV system and page break conventions. No other extension.
+    dialect: Core **kern as defined in the Humdrum guide, plus the VHV editorial-accidental signifier
+      declared in !!!RDF**kern and the VHV system and page break conventions. No other extension.
     accept_extensions:
-      - fmt.editorial-accidentals
-      - fmt.page-breaks
-  # Categories of printed mark take the treatment derived from the formats data
-  # (see mark_categories in the core registry). To reclassify one, add it here with a reason:
-  #   marks:
-  #     fingering: { treatment: transcribe, reason: "..." }
+    - fmt.editorial-accidentals
+    - fmt.page-breaks
   unsupported_sources:
-    - manuscript
+  - manuscript
+role: comparison
+summary: A migrated comparison preserving the earlier pragmatic normalization policy and narrow source-internal
+  correction regime; this is a draft design, not an endorsed current project policy.
+editorial:
+  aim: Produce a portable, pragmatically normalized source transcription. Preserve source errors in the
+    transcription and record eligible corrections separately.
+  evidence: The identified source and its own notational conventions and internal parallels govern the
+    narrow correction test. Evidence from other scores can be observed but does not meet that test by
+    itself.
+  interventions: Apply the declared normalization menu. Keep source errors; the optional corrected view
+    uses the separately pinned corrections layer.
+  uncertainty: Do not turn the earlier nearest-endpoint heuristic into certainty. Record alternatives
+    and any provisional display realization through read.unresolved-readings. The unique minimal correction
+    condition still requires reviewer judgement and documentation.
+  text_policy: A single source remains the textual basis; presentation is standardized according to the
+    listed rules. This is less documentary in graphical detail than the primary documentary profile.
+  defaults: Permit the earlier beam/rest/tuplet/stem/accidental/wording normalizations as explicitly listed.
+    Known clef substitutions follow normalise.clef-equivalence; ambiguous octave changes are not silently
+    resolved.
+  recovery: Do not claim complete reconstruction from the normalized file. Original graphical details
+    normally require the identified source; specific corrections retain before/after readings in their
+    record. Each omitted category and any missing associated data is declared.
+literature:
+- key: teiNormalization
+  relationship: comparison
+  note: A global normalization policy does not retain original values automatically.
+- key: driscoll2006levels
+  relationship: comparison
+  note: The practical level of transcription is specified feature by feature.
+- key: bw2022annotated
+  relationship: comparison
+  note: Compare an error-preserving transcription with a more detailed annotated documentary treatment.
+basis:
+  declare.record-provenance: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  stance.portable-meaning: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  read.documentary-detail: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  read.unresolved-readings: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  encode.bounded-defaults: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  normalise.profile-policy: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  declare.fidelity-contract: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  declare.decision-record: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  normalise.clef-equivalence: 'Framework migration proposal: use explicit feature, uncertainty and recovery
+    commitments; this is not an independently documented historical project choice.'
+  stance.meaning-over-appearance: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  normalise.closed-list: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  read.transcribe-all-marks: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  declare.report-deviations: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  read.ambiguous-marks: 'Migration: not adopted; replaced in this draft by profile-bounded commitments,
+    unresolved-reading records and supported clef equivalence.'
+  normalise.clef: 'Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading
+    records and supported clef equivalence.'
+commitments:
+- feature: fmt.version-profile
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Use only the declared core **kern and explicitly accepted VHV extensions.
+  recovery: encoded
+  conditions: The selected tools must implement the named Humdrum/VHV dialect, with no unstated **text,
+    **dynam or other extensions.
+- feature: fmt.written-sounding
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Preserve musical pitch and identify any declared clef/transposition transformation.
+  recovery: encoded
+- feature: fmt.visual-accidental
+  treatment: normalise
+  route: native
+  requirement: MUST
+  details: Preserve effective pitch under the declared normalized accidental policy; source-specific courtesy
+    and cancellation choices require source consultation.
+  recovery: encoded
+  conditions: Use the named **kern accidental syntax and distinguish sounding alteration from displayed/cautionary
+    sign choices.
+- feature: fmt.stem-direction
+  treatment: normalise
+  route: native
+  requirement: MUST
+  details: Apply the declared normalized stem-direction policy; original directions are not promised in
+    the encoding.
+  recovery: encoded
+- feature: fmt.beam-geometry
+  treatment: normalise
+  route: native
+  requirement: MUST
+  details: Apply declared default beam grouping except meaningful or unresolved source grouping.
+  recovery: encoded
+  conditions: Use representable **kern beam tokens; documentary placement and some geometry remain outside
+    the dialect.
+- feature: fmt.editorial-accidentals
+  treatment: preserve
+  route: extension
+  requirement: MUST
+  details: Use the accepted VHV editorial-accidental signifier and declare it in !!!RDF**kern.
+  recovery: encoded
+- feature: fmt.page-breaks
+  treatment: preserve
+  route: extension
+  requirement: MUST
+  details: Record source system and page break markers through the accepted VHV conventions.
+  recovery: encoded
+- feature: fmt.fingering
+  treatment: omit
+  route: none
+  requirement: MUST
+  details: The historical pragmatic comparison excludes encoded fingering because **fing is not among
+    its accepted extensions; declare this omission in each project report.
+  recovery: none
+- feature: fmt.lyrics-underlay
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: The narrow dialect does not include a lyric spine. Retain source wording and alignment in associated
+    records where relevant, or adopt a broader dialect before claiming native lyric transcription.
+  recovery: associated
+- feature: fmt.voice-dynamics
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: The narrow dialect does not include a dynamic spine. Record dynamic signs and attachments in
+    associated data, or revise the dialect explicitly.
+  recovery: associated
+- feature: fmt.cross-staff
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Retain significant cross-staff assignment in an associated record because the relevant extension
+    is not accepted.
+  recovery: associated
+- feature: fmt.editorial-status
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Keep the source reading and the separate correction record with location, before/after readings
+    and both clear-error-test conditions.
+  recovery: associated
+- feature: fmt.certainty
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Retain unresolved alternatives and their source locations in the project report.
+  recovery: associated
+- feature: fmt.exact-appearance
+  treatment: preserve
+  route: facsimile
+  requirement: MUST
+  details: Use the identified source image to inspect details erased by the declared normalization policy.
+  recovery: source

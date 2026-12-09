@@ -22,12 +22,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = [  # (file, section id, nav label, deepest heading level shown in the contents)
     ("start-here.md", "doc-start", "Start here", 2),
     ("principles-framework.md", "doc-framework", "Principles framework", 2),
+    ("defining-a-project.md", "doc-project", "Defining a project", 2),
+    ("editorial-practice.md", "doc-practice", "Editorial practice and references", 2),
     ("principles-rules.md", "doc-rules", "Rules table", 3),
     ("format-support.md", "doc-formats", "Format support", 2),
     ("notes-for-transcribers.md", "doc-notes", "Notes for Transcribers", 2),
     ("glossary.md", "doc-glossary", "Glossary", 1),
 ]
-DOWNLOADS = [("principles.json", "application/json"), ("principles.csv", "text/csv"), ("notes.json", "application/json"),
+DOWNLOADS = [("profiles.json", "application/json"), ("principles.json", "application/json"), ("principles.csv", "text/csv"), ("notes.json", "application/json"),
              ("formats.json", "application/json"), ("formats.csv", "text/csv")]
 FILE_TO_SECTION = {f: s for f, s, _, _ in DOCS}
 STRENGTH = {"MUST": "must", "SHOULD": "should", "MAY": "may", "OFF": "off"}
@@ -55,6 +57,8 @@ def fix_links(body, ids, feats=frozenset()):
             return f'href="#{frag or FILE_TO_SECTION[target]}"'
         return m.group(0)
     body = body.replace('href="../site/formats.html"', 'href="formats.html"')
+    body = body.replace('href="../references.bib"', f'download="references.bib" href="{data_uri(ROOT / "references.bib", "application/x-bibtex")}"')
+    body = body.replace('href="../examples/project-manifest.yaml"', f'download="project-manifest.yaml" href="{data_uri(ROOT / "examples" / "project-manifest.yaml", "application/yaml")}"')
     body = re.sub(r'href="([\w.-]+\.md)(#([^"]+))?"', href, body)
     body = re.sub(r'href="([\w.-]+\.md)#', 'href="#', body)
 
@@ -158,14 +162,15 @@ def main():
         tokens.append(toks)
         sections.append(f'<section id="{sid}">{fix_links(body, ids, feats)}</section>')
     dl = " &middot; ".join(f'<a download="{n}" href="{data_uri(ROOT / "build" / n, m)}">{n}</a>' for n, m in DOWNLOADS)
+    dl += f' &middot; <a download="references.bib" href="{data_uri(ROOT / "references.bib", "application/x-bibtex")}">references.bib</a>'
     ver = core["principles_version"]
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Transcription Principles and Notes for Transcribers, version {ver}</title>
-<meta name="description" content="Rules for an exact, citable digital transcription of a printed score, for editorial projects and others to build on.">
+<title>Music Editorial Framework, version {ver}</title>
+<meta name="description" content="Profiles, scholarly references and format commitments for musical transcription and editorial projects.">
 <style>{CSS}</style></head><body>
-<header class="top"><p class="brand">Transcription Principles and Notes</p><div class="staff" aria-hidden="true"></div>
+<header class="top"><p class="brand">Music Editorial Framework</p><div class="staff" aria-hidden="true"></div>
 <p class="meta">Scores of Scores &middot; version {ver} &middot; profiles {', '.join('<code>' + x + '</code>' for x in profiles)} &middot; <a href="formats.html">Format reader</a></p>
 <p class="meta">Data: {dl}</p></header>
 <div class="layout"><nav class="toc" aria-label="Contents"><details open><summary>Contents</summary>{nav_html(tokens)}</details></nav>

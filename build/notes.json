@@ -1,5 +1,5 @@
 {
-  "notes_version": "2026-11",
+  "notes_version": "2026-12-05",
   "profile": "sos-2026-11",
   "notes": [
     {
@@ -133,7 +133,7 @@
       "title": "Telling composer-led grouping from house style",
       "statement": "Copy a non-standard grouping when it appears to be the composer's own choice for a passage (Bartok is a classic case). If you cannot tell, keep the source grouping and record an observation (`read.composer-led-grouping`).",
       "details": [
-        "Signals of composer-led grouping: it departs from the norm only in that passage; it recurs identically when the material recurs; it plainly serves the music (regrouping the metre, showing a phrase); or other sources agree.",
+        "Signals of composer-led grouping within the source being transcribed: it departs from the norm only in that passage; it recurs identically when the material recurs; it plainly serves the music (regrouping the metre, showing a phrase).",
         "Signals of house style: the same habit applies across the whole edition regardless of the music."
       ],
       "applies": [
@@ -282,7 +282,7 @@
       "title": "Decision order for viola and cello",
       "statement": "(a) Keep the source clef where `clef.preserved-clefs` lists it. (b) Apply the leger-line test in `clef.leger-line-test` to brief changes. (c) Use `clef.other-clefs-modern` for any clef not listed.",
       "applies": [
-        "normalise.clef"
+        "normalise.clef-equivalence"
       ],
       "area_title": "Clefs and stems"
     },
@@ -304,10 +304,10 @@
       "title": "Clefs to preserve",
       "statement": "Preserve these clefs, subject to `clef.leger-line-test`. Lieder: treble clef with 8 beneath it (down an octave), typical for the tenor voice in modern editions (solo and choral). Viola: mostly alto clef, with occasional treble passages. 'Cello: bass, tenor and treble.",
       "exceptions": [
-        "Cello treble clef is notated at the sounding octave, per modern convention. Some sources (for example Dvorak and Beethoven) use a de facto treble clef an octave lower; we avoid that practice."
+        "Where the source's octave convention is established, use an explicit modern clef and transposition without changing sounding pitch. Retain the original clef, octave convention and written values in an associated record with the transformation. If the octave remains uncertain, preserve the source reading and record the uncertainty instead of guessing."
       ],
       "applies": [
-        "normalise.clef"
+        "normalise.clef-equivalence"
       ],
       "aliases": [
         "C2",
@@ -327,7 +327,7 @@
         "Some transcribers use the original clefs while transcribing (see `workflow.original-clefs`). An algorithmic approach to modern clef choice exists in the [Species corpus](https://github.com/MarkGotham/species) and may be formalised later."
       ],
       "applies": [
-        "normalise.clef"
+        "normalise.clef-equivalence"
       ],
       "aliases": [
         "C3"
@@ -341,7 +341,7 @@
       "title": "Other clefs to modern equivalents",
       "statement": "Adapt any clef not listed in `clef.preserved-clefs` (soprano, mezzo-soprano, baritone, French violin clef) to its nearest modern equivalent. The cello clefs in `clef.preserved-clefs` are preserved.",
       "applies": [
-        "normalise.clef"
+        "normalise.clef-equivalence"
       ],
       "aliases": [
         "C4"
@@ -438,7 +438,7 @@
       "area": "brackets",
       "kind": "house",
       "title": "Square brackets mark what we add",
-      "statement": "Square brackets in our files mark only what we add (accidentals, translations). Every other intervention is reported, not marked.",
+      "statement": "Square brackets that we add mark only our additions (accidentals, translations). Preserve brackets printed in the source as specified in `brackets.source-marks`, and distinguish them from ours in the report (`brackets.tell-apart`). Every other intervention is reported, not marked.",
       "applies": [
         "declare.mark-additions"
       ],
@@ -559,9 +559,9 @@
       "area": "workflow",
       "kind": "house",
       "title": "Red text while working",
-      "statement": "While transcribing, use red staff text to explain an intentional deviation from the source and to mark anything suspicious, including a correction you did not make. Before release, convert each red text into a report entry (`declare.report-deviations`) or an observation (`declare.observations`), then delete it. A release contains no red text.",
+      "statement": "While transcribing, use red staff text to explain an intentional deviation from the source and to mark anything suspicious, including a correction you did not make. Before release, convert each red text into a report entry (`declare.fidelity-contract`) or an observation (`declare.observations`), then delete it. A release contains no red text.",
       "applies": [
-        "declare.report-deviations",
+        "declare.fidelity-contract",
         "declare.observations"
       ],
       "aliases": [
@@ -653,7 +653,7 @@
         "Which brackets are ours, where the source also uses square brackets (`brackets.tell-apart`)."
       ],
       "applies": [
-        "declare.report-deviations"
+        "declare.fidelity-contract"
       ],
       "aliases": [
         "R1"
@@ -665,15 +665,15 @@
       "area": "report",
       "kind": "house",
       "title": "Systematic and specific entries",
-      "statement": "State systematic differences once, in a general note that lists the normalisations applied. Give each specific intervention one row, with bar, part or staff, source reading, our reading, reason and rule ID.",
+      "statement": "State systematic differences once, in a general note that lists the normalisations applied. Give each specific intervention one row, with bar, part or staff, source reading, our reading, reason and rule ID. Retain original values or an explicit source target according to the profile's recovery commitment.",
       "examples": [
         {
           "situation": "A clef is changed in a cello part.",
-          "handling": "b. 34, Vc.: clef changed to tenor; passage stays above the stave for 9 bars (`clef.leger-line-test`)."
+          "handling": "b. 34, Vc.: source treble clef changed to tenor; sounding pitch unchanged; original clef and written values retained in the associated transformation record; passage stays above the stave for 9 bars (`clef.leger-line-test`)."
         }
       ],
       "applies": [
-        "declare.report-deviations"
+        "declare.fidelity-contract"
       ],
       "aliases": [
         "R2"
@@ -699,9 +699,9 @@
       "area": "report",
       "kind": "house",
       "title": "Purpose of the report",
-      "statement": "The report is for readers who need to know how the score differs from its source. It should be possible to read the score without the report, and to recover what the source prints from the two together.",
+      "statement": "The report explains how the score differs from its source under the profile. For each declared normalisation or omission, state whether the promised information is retained in the encoding, associated records, or only in the identified source. A category-level declaration does not reconstruct every original instance. Keep the reading score usable and make its source links, observations and decision records accessible.",
       "applies": [
-        "declare.report-deviations"
+        "declare.fidelity-contract"
       ],
       "aliases": [
         "R5"
@@ -742,7 +742,7 @@
       "area": "editorial",
       "kind": "editorial",
       "title": "Downstream editions",
-      "statement": "Anyone preparing an edition (harmonising recurring motives or articulation across parts, adding suggested accidentals, choosing between sources, dropping the source's own brackets) should start from a pinned VoR version, work in their own project, and report every change there. Use an established scheme to record the interventions, such as the editorial markup in MEI or TEI. The previous guide's consistency edits, 'obvious' corrections and editorial accidentals belong at this layer.",
+      "statement": "An edition based on this source transcription starts from a pinned VoR version and declares its own profile, for example an adaptation of `critical-2026-11`. Choosing between sources, supplying material or changing articulation requires that edition's evidence policy and decision records; it is outside this SoS transcription profile. Use an established scheme to record the interventions, such as the editorial markup in MEI or TEI. The previous guide's consistency edits, 'obvious' corrections and editorial accidentals belong at this layer.",
       "applies": [
         "stance.judgement-stays-out"
       ],

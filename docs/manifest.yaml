@@ -8,13 +8,21 @@ documents:
     title: Principles framework
     answers: How the layers work, the tiers and boundary test, rule anatomy, relations, derived treatments, versioning, adoption
     audience: Anyone, including other projects
+  - file: docs/defining-a-project.md
+    title: Defining a project
+    answers: Choose a purpose, evidence policy, profile, format commitments and review workflow
+    audience: Editors and project maintainers
+  - file: docs/editorial-practice.md
+    title: Editorial practice and references
+    answers: Scholarly terminology, the basis and limits of each example profile, and the bibliography
+    audience: Editors, researchers, profile authors
   - file: docs/principles-rules.md
     title: Rules table
-    answers: Every rule, with its strength and relations in each profile, priorities and scope (generated)
+    answers: Every rule, primary-profile comparison, and complete policies and commitments for all profiles (generated)
     audience: Transcribers, reviewers, other projects
   - file: docs/format-support.md
     title: Format support
-    answers: What each of four formats can express for each rule, and what follows in each profile (generated)
+    answers: Registered format capabilities and feature-specific profile commitments (generated)
     audience: Profile authors, transcribers
   - file: site/formats.html
     title: Format reader
@@ -34,5 +42,5 @@ documents:
     audience: Developers, maintainers, funders
   - file: paper/paper.md
     title: Paper
-    answers: The framework, the two worked positions and the evidence for them
+    answers: The framework, the primary and comparison profiles, worked situations and their scholarly basis
     audience: Researchers

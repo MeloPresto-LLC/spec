@@ -1,0 +1,251 @@
+# Draft worked profile. Literature informs its editorial model; this is not an endorsement
+# or an official policy of any project or publisher cited. Every active rule has an explicit strength.
+profile: genetic-2026-11
+title: Genetic and process edition
+status: draft
+role: comparison
+principles_version: '2026-12-05'
+summary: A proposed genetic edition preserving revision evidence and distinct text states, with aligned
+  documentary and cleartext views.
+editorial:
+  aim: Investigate how a musical text developed, including alternative and abandoned states, rather than
+    only presenting a chosen final text.
+  evidence: Assess manuscripts, sketches, revisions and related witnesses within a declared scope. Document
+    physical evidence for additions, deletions, hands and layers separately from inferred chronology.
+  interventions: Identify and interpret text states and revision acts. Reconstruct a cleartext state only
+    with an explicit hypothesis and evidence; do not silently complete gaps or force a total ordering
+    where only partial relations are known.
+  uncertainty: Qualify state boundaries, reading, authorship and temporal sequence. Preserve alternative
+    reconstructions and distinguish observed material evidence from genetic inference.
+  text_policy: Maintain documentary evidence and explicitly identified text states. A normalized cleartext
+    view makes one state legible and remains linked to the evidence and other states; it is not a replacement
+    for the complete genetic representation.
+  defaults: Allow readable defaults in separately labelled cleartext views. The documentary layer retains
+    or links relevant layout, deletions, additions and writing features; changes of view do not erase
+    process evidence.
+  recovery: The master retains the declared revision acts and state relationships with source links. Cleartext
+    views alone do not recover the process. Physical features outside the declared encoding require the
+    facsimile or original document.
+literature:
+- key: bwGenetic
+  relationship: adaptation
+  note: Adapt the investigation of compositional development and its evidence, not a highest-fidelity
+    ranking.
+- key: bw2022cleartext
+  relationship: adaptation
+  note: Cleartext is an interpretive view of a specified text state with documentary links.
+- key: bw2022annotated
+  relationship: adaptation
+  note: Documentary and annotated views help expose the basis of an interpretation.
+- key: mei5Scholarly
+  relationship: documentation
+  note: Genetic and editorial elements support additions, deletions and related states.
+strengths:
+  stance.faithful-reading: 'OFF'
+  stance.meaning-over-appearance: 'OFF'
+  stance.judgement-stays-out: 'OFF'
+  stance.doubt-means-preserve: 'OFF'
+  read.preserve-distinctions: 'OFF'
+  read.consistency-by-equivalence: 'OFF'
+  read.preserve-errors: 'OFF'
+  read.record-source-marks: 'OFF'
+  read.transcribe-all-marks: 'OFF'
+  read.source-language: 'OFF'
+  read.standard-instructions: 'OFF'
+  read.composer-led-grouping: 'OFF'
+  read.ornaments-as-printed: 'OFF'
+  read.ambiguous-marks: 'OFF'
+  encode.real-objects: MUST
+  encode.defaults-not-overrides: 'OFF'
+  encode.layout-as-data: 'OFF'
+  normalise.closed-list: 'OFF'
+  normalise.beam-grouping: 'OFF'
+  normalise.rest-grouping: 'OFF'
+  normalise.tuplet-brackets: 'OFF'
+  normalise.tremolo: 'OFF'
+  normalise.stem-placement: 'OFF'
+  normalise.accidental-conventions: 'OFF'
+  normalise.clef: 'OFF'
+  normalise.terms: 'OFF'
+  normalise.spread-words: 'OFF'
+  normalise.page-geometry: SHOULD
+  declare.mark-additions: 'OFF'
+  declare.report-deviations: 'OFF'
+  declare.observations: 'OFF'
+  declare.record-provenance: MUST
+  correct.error-test: 'OFF'
+  correct.in-place: 'OFF'
+  correct.layer: 'OFF'
+  correct.record: 'OFF'
+  stance.documentary-purpose: 'OFF'
+  stance.critical-purpose: 'OFF'
+  stance.genetic-purpose: MUST
+  stance.performance-purpose: 'OFF'
+  stance.portable-meaning: SHOULD
+  read.documentary-detail: MUST
+  read.unresolved-readings: MUST
+  encode.bounded-defaults: MUST
+  normalise.profile-policy: MUST
+  declare.fidelity-contract: MUST
+  declare.decision-record: MUST
+  edition.source-assessment: MUST
+  edition.establish-text: 'OFF'
+  edition.evidence-argument: MUST
+  edition.apparatus: 'OFF'
+  edition.reading-view: 'OFF'
+  edition.genetic-states: MUST
+  edition.performance-layer: 'OFF'
+  normalise.clef-equivalence: 'OFF'
+aim_order:
+- rule: stance.genetic-purpose
+- rule: stance.portable-meaning
+precedence:
+- over: stance.faithful-reading
+  under: stance.meaning-over-appearance
+  scope: The older unbounded meaning-over-appearance rule is not adopted by this profile.
+  reason: Use the explicitly scoped purpose and feature commitments instead; an inactive rule does not
+    authorise a change.
+- over: read.source-language
+  under: read.standard-instructions
+  scope: Where original wording and a playback-oriented replacement differ.
+  reason: Retain source wording or its documentary record; encoded playback instructions can be separate.
+- over: read.preserve-errors
+  under: correct.in-place
+  scope: The source-internal correction regime is not permission to make other editorial changes.
+  reason: Documentary profiles retain errors; critical and practical profiles use their explicitly adopted
+    editorial obligations.
+scope:
+  encoding:
+    format: mei
+    dialect: MEI 5.1, MEI All customization with the required critical-apparatus, editorial, analysis
+      and facsimile modules; project pins the distributed schema or an equivalent documented ODD. MEI
+      Basic alone is not this binding.
+    accept_extensions: []
+commitments:
+- feature: fmt.version-profile
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Use the MEI 5.1 scholarly customization with genetic, editorial and facsimile modules.
+  recovery: encoded
+  conditions: Use the pinned MEI 5.1 All schema or an equivalent documented customization containing every
+    adopted module; validate against that exact schema.
+- feature: fmt.source-description
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Describe the witnesses, physical evidence, hands and relevant provenance.
+  recovery: encoded
+- feature: fmt.genetic-editing
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Represent additions, deletions, substitutions and document states, distinguishing visible revision
+    evidence from inferred acts and order.
+  recovery: encoded
+- feature: fmt.diplomatic-normalized
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Keep documentary, annotated and cleartext views of identified states aligned and explicitly
+    labelled.
+  recovery: encoded
+- feature: fmt.critical-apparatus
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Record alternative state readings or reconstructions without asserting a preferred lemma where
+    none is justified.
+  recovery: encoded
+- feature: fmt.annotations
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Explain state identification, sequence hypotheses and competing interpretations.
+  recovery: encoded
+- feature: fmt.certainty
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: State uncertain reading, agency and temporal relations rather than forcing a complete sequence.
+  recovery: encoded
+- feature: fmt.responsibility
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Attribute encoded observations and interpretive reconstructions separately.
+  recovery: encoded
+- feature: fmt.facsimile-zones
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Link revision acts and state readings to the relevant image regions.
+  recovery: encoded
+- feature: fmt.persistent-addresses
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Give states, revisions, musical objects and annotations stable identifiers.
+  recovery: encoded
+- feature: fmt.gaps-damage
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Represent unreadable, damaged and supplied content with distinct status.
+  recovery: encoded
+- feature: fmt.exact-appearance
+  treatment: preserve
+  route: facsimile
+  requirement: MUST
+  details: Retain the source image for visible details not fully represented by the genetic encoding.
+  recovery: source
+- feature: fmt.edition-selection
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Provide a declared selection of a particular state for any cleartext reading view.
+  recovery: encoded
+  conditions: The selection/rendering workflow must implement the encoded state model and distinguish
+    editorial reconstruction from attested content.
+  fallback: Publish checked static cleartext views with state IDs and source links where an interactive
+    renderer cannot do so.
+basis:
+  encode.real-objects: 'Proposed profile design: Real objects, not drawings or text. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  normalise.page-geometry: 'Proposed profile design: Page geometry and typography. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  declare.record-provenance: 'Proposed profile design: Record provenance. Apply within the editorial policy
+    and feature commitments above; literature supplies the stated model, not this exact strength.'
+  stance.genetic-purpose: 'Proposed profile design: Genetic purpose. Apply within the editorial policy
+    and feature commitments above; literature supplies the stated model, not this exact strength.'
+  stance.portable-meaning: 'Proposed profile design: Declared musical meaning and portability. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  read.documentary-detail: 'Proposed profile design: Declare and retain documentary detail. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  read.unresolved-readings: 'Proposed profile design: Preserve uncertainty rather than manufacture certainty.
+    Apply within the editorial policy and feature commitments above; literature supplies the stated model,
+    not this exact strength.'
+  encode.bounded-defaults: 'Proposed profile design: Bound destination defaults by the profile. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  normalise.profile-policy: 'Proposed profile design: Profile-bounded normalisation. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  declare.fidelity-contract: 'Proposed profile design: State practical fidelity commitments. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  declare.decision-record: 'Proposed profile design: Trace decisions and their evidence. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  edition.source-assessment: 'Proposed profile design: Identify and assess the evidence. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  edition.evidence-argument: 'Proposed profile design: Make contextual and negative evidence inspectable.
+    Apply within the editorial policy and feature commitments above; literature supplies the stated model,
+    not this exact strength.'
+  edition.genetic-states: 'Proposed profile design: Distinguish document states and revision acts. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'

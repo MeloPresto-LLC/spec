@@ -1,0 +1,224 @@
+# Draft worked profile. Literature informs its editorial model; this is not an endorsement
+# or an official policy of any project or publisher cited. Every active rule has an explicit strength.
+profile: performing-2026-11
+title: Attributed performance layer
+status: draft
+role: comparison
+principles_version: '2026-12-05'
+summary: A proposed performing version with separable and attributed guidance, preserving access to the
+  named underlying source or critical text.
+editorial:
+  aim: Make a named musical text usable for a defined performance purpose through explicit, attributable
+    guidance or realization. Practical layout by itself does not make a critical edition a performing
+    edition.
+  evidence: Identify the underlying source or critical edition and its version. Explain the historical,
+    technical, pedagogical or performer-specific basis of additions; do not present performance advice
+    as documentary evidence.
+  interventions: Supply fingerings, bowings, realizations, translations or other declared guidance in
+    a separately identifiable layer or linked marked version. Adaptations changing musical substance require
+    an explicit purpose and record.
+  uncertainty: Present realizations as proposals, retain alternatives where useful and distinguish editorial
+    preference from necessity. Do not hide unresolved problems in the underlying text through a convenient
+    performing solution.
+  text_policy: Keep the unmarked underlying text available. Mark or otherwise distinguish practical additions,
+    and identify their responsible editor or performer. A performing version need not reopen the whole
+    source criticism of a well-identified base edition.
+  defaults: Allow ordinary readable engraving, spacing and page-turn choices for the intended use. Record
+    template and tool versions. Added music or instructions are editorial guidance rather than formatting
+    defaults.
+  recovery: Retain the pinned underlying score plus a marked version and an addressable change/guidance
+    record. Where native format layers cannot separate them reliably, use linked files; do not promise
+    that an exported part alone can recover the base.
+literature:
+- key: henleUrtext
+  relationship: adaptation
+  note: Marked and unmarked parts, attributable fingerings and separable performance overlays motivate
+    this comparison.
+- key: ballinLieder
+  relationship: adaptation
+  note: An example of explicitly signalled ornament execution suggestions informed by historical practice.
+- key: musescoreMusicXML
+  relationship: documentation
+  note: Import/export settings can change appearance and require workflow checks.
+strengths:
+  stance.faithful-reading: 'OFF'
+  stance.meaning-over-appearance: 'OFF'
+  stance.judgement-stays-out: 'OFF'
+  stance.doubt-means-preserve: 'OFF'
+  read.preserve-distinctions: 'OFF'
+  read.consistency-by-equivalence: 'OFF'
+  read.preserve-errors: 'OFF'
+  read.record-source-marks: 'OFF'
+  read.transcribe-all-marks: 'OFF'
+  read.source-language: 'OFF'
+  read.standard-instructions: 'OFF'
+  read.composer-led-grouping: 'OFF'
+  read.ornaments-as-printed: 'OFF'
+  read.ambiguous-marks: 'OFF'
+  encode.real-objects: MUST
+  encode.defaults-not-overrides: 'OFF'
+  encode.layout-as-data: 'OFF'
+  normalise.closed-list: 'OFF'
+  normalise.beam-grouping: 'OFF'
+  normalise.rest-grouping: 'OFF'
+  normalise.tuplet-brackets: 'OFF'
+  normalise.tremolo: 'OFF'
+  normalise.stem-placement: 'OFF'
+  normalise.accidental-conventions: 'OFF'
+  normalise.clef: 'OFF'
+  normalise.terms: 'OFF'
+  normalise.spread-words: 'OFF'
+  normalise.page-geometry: MUST
+  declare.mark-additions: 'OFF'
+  declare.report-deviations: 'OFF'
+  declare.observations: 'OFF'
+  declare.record-provenance: MUST
+  correct.error-test: 'OFF'
+  correct.in-place: 'OFF'
+  correct.layer: 'OFF'
+  correct.record: 'OFF'
+  stance.documentary-purpose: 'OFF'
+  stance.critical-purpose: 'OFF'
+  stance.genetic-purpose: 'OFF'
+  stance.performance-purpose: MUST
+  stance.portable-meaning: MUST
+  read.documentary-detail: 'OFF'
+  read.unresolved-readings: MUST
+  encode.bounded-defaults: MUST
+  normalise.profile-policy: MUST
+  declare.fidelity-contract: MUST
+  declare.decision-record: MUST
+  edition.source-assessment: 'OFF'
+  edition.establish-text: 'OFF'
+  edition.evidence-argument: 'OFF'
+  edition.apparatus: 'OFF'
+  edition.reading-view: 'OFF'
+  edition.genetic-states: 'OFF'
+  edition.performance-layer: MUST
+  normalise.clef-equivalence: 'OFF'
+aim_order:
+- rule: stance.performance-purpose
+- rule: stance.portable-meaning
+precedence:
+- over: stance.faithful-reading
+  under: stance.meaning-over-appearance
+  scope: The older unbounded meaning-over-appearance rule is not adopted by this profile.
+  reason: Use the explicitly scoped purpose and feature commitments instead; an inactive rule does not
+    authorise a change.
+- over: read.source-language
+  under: read.standard-instructions
+  scope: Where original wording and a playback-oriented replacement differ.
+  reason: Retain source wording or its documentary record; encoded playback instructions can be separate.
+- over: read.preserve-errors
+  under: correct.in-place
+  scope: The source-internal correction regime is not permission to make other editorial changes.
+  reason: Documentary profiles retain errors; critical and practical profiles use their explicitly adopted
+    editorial obligations.
+scope:
+  encoding:
+    format: musescore
+    dialect: MuseScore 4 native MSCX/MSCZ; project pins the exact 4.x build, engraving template and exporter
+      settings. Underlying text and guidance records are versioned separately.
+    accept_extensions: []
+commitments:
+- feature: fmt.version-profile
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Record the exact MuseScore 4 build, template and native/export versions.
+  recovery: encoded
+  conditions: A specified and tested 4.x application build defines this native format workflow; MSCX/MSCZ
+    compatibility is not an independent universal format guarantee.
+- feature: fmt.fingering
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Distinguish source fingerings from supplied performance fingerings in the marked score and
+    guidance record.
+  recovery: encoded
+- feature: fmt.ornament-realization
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Retain the source ornament and provide explicitly identified execution suggestions or a linked
+    realized version.
+  recovery: encoded
+  conditions: Check the chosen native notation and any playback realization separately; displayed small
+    notes and generated playback are not the same claim.
+  fallback: Use an associated alternative score or diagram when a native ornament object cannot express
+    the intended realization.
+- feature: fmt.diplomatic-normalized
+  treatment: interpret
+  route: sidecar
+  requirement: MUST
+  details: Keep linked unmarked and marked scores with a versioned concordance identifying supplied guidance.
+  recovery: associated
+- feature: fmt.responsibility
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Attribute each class of advice and any substantial individual intervention to a named editor
+    or performer.
+  recovery: associated
+- feature: fmt.annotations
+  treatment: interpret
+  route: sidecar
+  requirement: MUST
+  details: Record the base location, supplied guidance, reason, alternatives and the marked output location.
+  recovery: associated
+- feature: fmt.editorial-status
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Keep the source/edited text distinct from current performance additions in the associated record.
+  recovery: associated
+- feature: fmt.page-breaks
+  treatment: normalise
+  route: native
+  requirement: MUST
+  details: Choose useful system breaks, page turns and readable spacing for the intended performing materials.
+  recovery: encoded
+- feature: fmt.linked-parts
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Check score-to-part consistency and the visibility of each class of guidance in extracted parts.
+  recovery: encoded
+- feature: fmt.source-description
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Identify the base edition or source, its version, and the conditions of the performing adaptation.
+  recovery: associated
+basis:
+  encode.real-objects: 'Proposed profile design: Real objects, not drawings or text. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  normalise.page-geometry: 'Proposed profile design: Page geometry and typography. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  declare.record-provenance: 'Proposed profile design: Record provenance. Apply within the editorial policy
+    and feature commitments above; literature supplies the stated model, not this exact strength.'
+  stance.performance-purpose: 'Proposed profile design: Performance guidance purpose. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  stance.portable-meaning: 'Proposed profile design: Declared musical meaning and portability. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  read.unresolved-readings: 'Proposed profile design: Preserve uncertainty rather than manufacture certainty.
+    Apply within the editorial policy and feature commitments above; literature supplies the stated model,
+    not this exact strength.'
+  encode.bounded-defaults: 'Proposed profile design: Bound destination defaults by the profile. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  normalise.profile-policy: 'Proposed profile design: Profile-bounded normalisation. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  declare.fidelity-contract: 'Proposed profile design: State practical fidelity commitments. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  declare.decision-record: 'Proposed profile design: Trace decisions and their evidence. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  edition.performance-layer: 'Proposed profile design: Keep performing guidance attributable and separable.
+    Apply within the editorial policy and feature commitments above; literature supplies the stated model,
+    not this exact strength.'

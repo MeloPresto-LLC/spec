@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:scores-of-scores:schema:notes-registry:1",
+  "$id": "urn:scores-of-scores:schema:notes-registry:2",
   "title": "Notes for Transcribers: registry of local notes",
   "description": "Local notes, identified as <area>.<slug>. A note may link to the core rules it applies. Cross-checks (areas exist and do not reuse core domains, applies targets exist, aliases unique, presentation notes apply only permitted normalisations) are done by tools/build.py.",
   "type": "object",
@@ -16,7 +16,7 @@
   "properties": {
     "notes_version": {
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}$"
+      "pattern": "^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$"
     },
     "title": {
       "type": "string"

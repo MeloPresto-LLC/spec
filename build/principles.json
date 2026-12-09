@@ -1,10 +1,59 @@
 {
-  "principles_version": "2026-11",
+  "principles_version": "2026-12-05",
   "profiles": [
+    "critical-2026-11",
+    "diplomatic-2026-11",
+    "documentary-2026-11",
+    "genetic-2026-11",
     "openscore-2026-11",
+    "performing-2026-11",
     "sos-2026-11"
   ],
   "mark_categories": {
+    "critical-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in mei: direct. fing and fingGrp. Preserve source fingering and its attribution in the scholarly record. Explain inclusion, rejection or alteration in the edited score. New performance advice belongs to a separately profiled performing view linked to the critical text; it is not authorized merely by this native fingering capability."
+      }
+    ],
+    "diplomatic-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in mei: direct. fing and fingGrp. Retain all source fingerings within the documentary scope, including inconsistent ones."
+      }
+    ],
+    "documentary-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in musicxml: direct. fingering inside technical. Retain fingering actually present in the source; do not supply new fingerings in the documentary text."
+      }
+    ],
+    "genetic-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in mei: direct. fing and fingGrp."
+      }
+    ],
     "openscore-2026-11": [
       {
         "id": "fingering",
@@ -13,7 +62,18 @@
         "derived": "transcribe",
         "treatment": "transcribe",
         "reclassified": false,
-        "reason": "fmt.fingering in musescore: direct. Fingering text objects."
+        "reason": "fmt.fingering in musescore: direct. Fingering text objects. Retain fingerings printed in the source; this limited-correction comparison does not authorize new performance guidance."
+      }
+    ],
+    "performing-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in musescore: direct. Fingering text objects. Distinguish source fingerings from supplied performance fingerings in the marked score and guidance record."
       }
     ],
     "sos-2026-11": [
@@ -24,7 +84,7 @@
         "derived": "unsupported",
         "treatment": "unsupported",
         "reclassified": false,
-        "reason": "fmt.fingering in krn: extension (extension not accepted). Separate **fing spine."
+        "reason": "fmt.fingering in krn: extension (omission declared). Separate **fing spine. The historical pragmatic comparison excludes encoded fingering because **fing is not among its accepted extensions; declare this omission in each project report."
       }
     ]
   },
@@ -39,7 +99,12 @@
       "title": "Faithful reading",
       "statement": "Reproduce what the source prints, as exactly as the encoding allows. A transcription reads; it does not edit.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "SHOULD",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -66,8 +131,13 @@
       "title": "Meaning over appearance",
       "statement": "Encode musical meaning in a form that converts, plays back and survives tool changes. Where an exact visual copy conflicts with a standard encoding, use the standard encoding, only through the registered normalisations, and report them.",
       "strengths": {
-        "openscore-2026-11": "MUST",
-        "sos-2026-11": "MUST"
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
       },
       "relations": {
         "requires": [
@@ -89,9 +159,14 @@
       "theme_title": "Aims",
       "kind": "obligation",
       "title": "Judgement stays out",
-      "statement": "Do not choose between readings, correct, complete or interpret. A transcription records; judgement belongs elsewhere.",
+      "statement": "Do not choose between readings, complete or interpret. Do not correct in the transcription unless the correction passes `correct.error-test` and the profile permits `correct.in-place`. A transcription records; other judgement belongs elsewhere.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -111,7 +186,12 @@
       "title": "In doubt, preserve",
       "statement": "When it is unclear which tier a decision falls in, treat it as editorial. Keep what the source prints and record the point as an observation.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -136,7 +216,12 @@
       "title": "Preserve the distinctions the source makes",
       "statement": "Where the source uses different notations for what might seem the same, keep the difference (for example common time, cut time and 4/4; ties and slurs; acciaccatura and appoggiatura; key signatures as given).",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -160,7 +245,12 @@
       "title": "Consistency means equivalence only",
       "statement": "Encode notations that mean the same thing the same way. Preserve any divergence that might be musical (a different articulation in one part, a different pitch in a repeated passage); do not harmonise it.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -184,7 +274,12 @@
       "title": "Source errors are preserved",
       "statement": "Transcribe a source error as printed and record it as an observation. Never fix it silently in the transcription.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "SHOULD",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -218,7 +313,12 @@
       "title": "Record the source's own editorial marks",
       "statement": "Brackets and similar marks printed in the source signal an intervention by that edition. Keep the printed mark in the encoding where the format expresses it, and record each such mark in the report. Where the format cannot express the mark, record it in the report only.",
       "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -244,8 +344,13 @@
       "title": "Transcribe every printed mark",
       "statement": "Transcribe pitches, rhythms and every printed mark, within what the encoding can express. A category of mark that is classed as editorial or unsupported (see mark_categories; a profile may reclassify a category) is left out systematically and stated once in each report.",
       "strengths": {
-        "openscore-2026-11": "MUST",
-        "sos-2026-11": "MUST"
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
       },
       "relations": {
         "requires": [
@@ -270,7 +375,12 @@
       "title": "Keep the source language",
       "statement": "Keep musical terms and other text in the source language. Translations are additions.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -298,7 +408,12 @@
       "title": "Standard encodings for instructions",
       "statement": "Transcribe printed techniques, strings, mutes and harmonics using the standard encoding where one exists, even where that changes the printed wording.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -318,7 +433,12 @@
       "title": "Preserve composer-led grouping",
       "statement": "Preserve beaming, rest and similar grouping that carries musical meaning (the composer's own choice for a passage). Grouping that is only the source edition's habit is a presentation matter. If the two cannot be told apart, keep the grouping as printed and record an observation.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "SHOULD",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "SHOULD"
       },
       "relations": {
@@ -343,7 +463,12 @@
       "title": "Ornaments as printed",
       "statement": "Copy ornaments as printed, including the difference between acciaccatura and appoggiatura and the position before or after the main note. Where the tool cannot represent a detail, use the nearest available form in this order - type of ornament, then number of beams or strokes, then other indications.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -366,8 +491,13 @@
       "title": "Ambiguous marks",
       "statement": "Where a printed mark could be read in more than one way (what it is, or which notes it attaches to), encode the reading that the source's own convention fixes - a curve joining adjacent notes of the same pitch is a tie, any other curve is a slur - attached to the notes at the horizontal positions nearest the printed endpoints. Where the convention does not fix a reading, encode that nearest-endpoint reading and record an observation that names the alternatives. A mark that cannot be read as any notated object is recorded as an observation and not encoded.",
       "strengths": {
-        "openscore-2026-11": "MUST",
-        "sos-2026-11": "MUST"
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
       },
       "relations": {
         "refines": [
@@ -395,7 +525,12 @@
       "title": "Real objects, not drawings or text",
       "statement": "Encode ties, slurs, hairpins, spanning lines, tuplets, tremolo and grace notes as the musical objects they are, so that playback and export work. Do not draw them or type them as text.",
       "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "MUST",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "MUST",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -418,7 +553,12 @@
       "title": "Defaults, not manual overrides",
       "statement": "Use the tool's defaults for placement, stem direction, accidentals and similar. Avoid manual position offsets and flips.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "SHOULD"
       },
       "relations": {
@@ -445,7 +585,12 @@
       "title": "Source layout is removable data",
       "statement": "Record the source's system and page breaks where possible, never split a bar across them, and keep them separable from the musical content so that they can be removed in one step. Where a source has no usable layout, omit them and say so.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "SHOULD",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "SHOULD"
       },
       "relations": {
@@ -471,8 +616,13 @@
       "title": "Normalisations are a closed list",
       "statement": "Presentation normalisations are limited to those registered in this domain. A profile chooses which are permitted or required; local notes may not add to them. Each applied normalisation is stated once per transcription in the report.",
       "strengths": {
-        "openscore-2026-11": "MUST",
-        "sos-2026-11": "MUST"
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
       },
       "relations": {
         "refines": [
@@ -498,7 +648,12 @@
       "title": "Beam grouping",
       "statement": "Beam grouping follows the time-signature default, except where grouping is composer-led.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -520,7 +675,12 @@
       "title": "Rest grouping",
       "statement": "Rest grouping follows the time-signature default, except where grouping is composer-led.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -540,7 +700,12 @@
       "title": "Tuplet brackets",
       "statement": "Tuplet brackets use a single standard form. Repeated tuplet numbers in a long group may be hidden but are kept in the data.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -562,7 +727,12 @@
       "title": "Tremolo",
       "statement": "A measured tremolo may use any semantically equivalent notation.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MAY",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MAY"
       },
       "relations": {},
@@ -582,7 +752,12 @@
       "title": "Stem and placement",
       "statement": "Stem direction and similar placement is automatic.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -604,7 +779,12 @@
       "title": "Accidental conventions",
       "statement": "Courtesy accidentals and cancelling naturals follow the default.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -626,8 +806,13 @@
       "title": "Clefs",
       "statement": "An unusual or obsolete clef may be replaced by its nearest modern equivalent; an octave-ambiguous clef is notated at sounding pitch; a brief clef change may be adapted for readability. Written pitch is unaffected.",
       "strengths": {
-        "openscore-2026-11": "SHOULD",
-        "sos-2026-11": "SHOULD"
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
       },
       "relations": {},
       "format_features": [
@@ -648,7 +833,12 @@
       "title": "Standard terms and abbreviations",
       "statement": "Standard abbreviations and equivalent terms are normalised (for example one standard form for decrescendo and diminuendo); anything ambiguous is spelled out.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "SHOULD",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "SHOULD"
       },
       "relations": {},
@@ -668,7 +858,12 @@
       "title": "Words spread over several bars",
       "statement": "A word spread over several bars or systems (for example cre - - scen - - do) is one spanning object with a start text and a continuation text.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -688,7 +883,12 @@
       "title": "Page geometry and typography",
       "statement": "Page geometry and typography follow defaults. The source's system and page breaks are kept as data.",
       "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "SHOULD",
+        "genetic-2026-11": "SHOULD",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "MUST",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -714,7 +914,12 @@
       "title": "Additions are rare and marked",
       "statement": "Add only what is needed to express the source's own notational conventions in the encoding (for example accidentals that the source's convention leaves implicit). Mark every addition visibly. Translations of non-standard terms are additions. Anything that needs judgement is editorial, not an addition.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -740,8 +945,13 @@
       "title": "Report every unmarked deviation",
       "statement": "Report every deviation that is not visibly marked. Differences caused by registered normalisations are stated once per transcription; specific interventions are listed one by one. The report, with the transcription, is enough to recover what the source prints.",
       "strengths": {
-        "openscore-2026-11": "MUST",
-        "sos-2026-11": "MUST"
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
       },
       "relations": {},
       "format_features": [],
@@ -760,7 +970,12 @@
       "title": "Observations",
       "statement": "Record in the report, as an observation, every point that may be a source error, a divergence between parts or repeated passages, a mark with more than one reading, or a decision whose tier was unclear. An observation gives the location, what the source prints, and why it was recorded. It does not change the transcription.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -784,7 +999,12 @@
       "title": "Record provenance",
       "statement": "Record the source edition and file, the pages where the transcription appears, who transcribed and reviewed it, when, which tools were used, and the versions of the Principles, profile and notes applied.",
       "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "MUST",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "MUST",
         "sos-2026-11": "MUST"
       },
       "relations": {},
@@ -807,7 +1027,12 @@
       "title": "The clear-error test",
       "statement": "A source error is clear only if both conditions hold. (1) The printed reading is impossible under the source's own notation, for example a bar whose durations do not add up to the time signature and that is not marked as incomplete, a tie joining different pitches, or a slur that begins and never ends. (2) Exactly one minimal change makes the reading possible, and that change is found from the source alone, its own parallel passages included. An error that fails either condition is not clear and is kept as printed.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -827,12 +1052,20 @@
       "theme_title": "Placement and record",
       "kind": "permission",
       "title": "Correct in the transcription",
-      "statement": "A clear error (`correct.error-test`) may be corrected directly in the transcription.",
+      "statement": "Correct a clear error (`correct.error-test`) directly in the transcription.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "OFF"
       },
       "relations": {
+        "exception-of": [
+          "stance.judgement-stays-out"
+        ],
         "tension-with": [
           "read.preserve-errors"
         ],
@@ -855,7 +1088,12 @@
       "title": "Corrections in a separate layer",
       "statement": "A correction that is not made in the transcription is recorded in a layer separate from it, pinned to a transcription version, so that the printed reading and the corrected reading can each be recovered.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -880,9 +1118,14 @@
       "theme_title": "Placement and record",
       "kind": "obligation",
       "title": "Record every correction",
-      "statement": "Record each correction with its location, the printed reading, the corrected reading, and the part of `correct.error-test` that was met, whether the correction is made in the transcription or in a layer.",
+      "statement": "Record each correction with its location, the printed reading, the corrected reading, and the evidence that both conditions of `correct.error-test` were met, whether the correction is made in the transcription or in a layer.",
       "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
         "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
         "sos-2026-11": "MUST"
       },
       "relations": {
@@ -892,6 +1135,598 @@
       },
       "format_features": [
         "fmt.editorial-status",
+        "fmt.annotations"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "stance.documentary-purpose",
+      "domain": "stance",
+      "domain_title": "Stance",
+      "theme": "aims",
+      "theme_title": "Aims",
+      "kind": "obligation",
+      "title": "Source-documentary purpose",
+      "statement": "Make the closest reasonably attainable record of the identified source in the named destination format. Retain the source reading, including errors and unresolved distinctions, under explicit feature commitments; do not silently substitute what the source ought to have said. Explain consequential losses and the route by which excluded detail remains inspectable.",
+      "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "read.documentary-detail",
+          "read.unresolved-readings",
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "stance.critical-purpose",
+      "domain": "stance",
+      "domain_title": "Stance",
+      "theme": "aims",
+      "theme_title": "Aims",
+      "kind": "obligation",
+      "title": "Comprehensive critical purpose",
+      "statement": "Establish a coherent and usable edited text from all relevant available evidence within an explicit research scope. Make its documentary basis, competing readings, editorial reasoning, limitations, and unresolved uncertainty inspectable. The intended text or historical state is a declared editorial aim, not an assumed single original.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "edition.source-assessment",
+          "edition.establish-text",
+          "edition.evidence-argument",
+          "edition.apparatus",
+          "edition.reading-view",
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "stance.genetic-purpose",
+      "domain": "stance",
+      "domain_title": "Stance",
+      "theme": "aims",
+      "theme_title": "Aims",
+      "kind": "obligation",
+      "title": "Genetic purpose",
+      "statement": "Explain the development of the musical text through document states and revision acts. Keep the evidence for their identification and ordering; do not reduce a compositional process to a single final reading.",
+      "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "edition.source-assessment",
+          "edition.evidence-argument",
+          "edition.genetic-states",
+          "declare.decision-record",
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "stance.performance-purpose",
+      "domain": "stance",
+      "domain_title": "Stance",
+      "theme": "aims",
+      "theme_title": "Aims",
+      "kind": "obligation",
+      "title": "Performance guidance purpose",
+      "statement": "Provide a practically usable realization or performing layer based on a named source or critical text. Distinguish supplied fingerings, bowings, dynamics, ornament realizations, translations, or other advice from documentary evidence and the underlying edited text.",
+      "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "MUST",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "edition.performance-layer",
+          "declare.decision-record",
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "stance.portable-meaning",
+      "domain": "stance",
+      "domain_title": "Stance",
+      "theme": "aims",
+      "theme_title": "Aims",
+      "kind": "obligation",
+      "title": "Declared musical meaning and portability",
+      "statement": "Encode musical objects and their declared interpretation in standard structures where possible. Choose readable and interoperable presentation within the profile commitments, document exporter and renderer limitations, and verify the required outputs. Standard encoding alone is not evidence of lossless conversion or identical rendering.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "SHOULD",
+        "documentary-2026-11": "SHOULD",
+        "genetic-2026-11": "SHOULD",
+        "openscore-2026-11": "MUST",
+        "performing-2026-11": "MUST",
+        "sos-2026-11": "MUST"
+      },
+      "relations": {
+        "requires": [
+          "normalise.profile-policy",
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "read.documentary-detail",
+      "domain": "read",
+      "domain_title": "Reading the source",
+      "theme": "fidelity",
+      "theme_title": "Fidelity",
+      "kind": "obligation",
+      "title": "Declare and retain documentary detail",
+      "statement": "Identify the source distinctions relevant to the declared documentary scope and retain them using the profile commitments. Distinguish a mark actually present from an inferred musical value. Preserve substantive pitch, duration, voice, text, articulation, and source-editorial distinctions; record unsupported or deliberately normalised detail through its declared route. A feature missing from the current registry is not permission to discard it.",
+      "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "MUST",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "MUST"
+      },
+      "relations": {
+        "requires": [
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [
+        "fmt.visual-accidental",
+        "fmt.beam-geometry",
+        "fmt.stem-direction",
+        "fmt.fingering",
+        "fmt.lyrics-underlay",
+        "fmt.voice-dynamics"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "read.unresolved-readings",
+      "domain": "read",
+      "domain_title": "Reading the source",
+      "theme": "notation",
+      "theme_title": "Notation",
+      "kind": "obligation",
+      "title": "Preserve uncertainty rather than manufacture certainty",
+      "statement": "Record uncertain identification, attachment, pitch, duration, or legibility with the plausible alternatives and the source location. Do not turn a nearest-endpoint or same-pitch heuristic into an established fact. If a display or playback requires one provisional realization, label it as such and retain the unresolved evidence and alternatives separately.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "MUST",
+        "performing-2026-11": "MUST",
+        "sos-2026-11": "MUST"
+      },
+      "relations": {
+        "requires": [
+          "declare.decision-record"
+        ]
+      },
+      "format_features": [
+        "fmt.certainty",
+        "fmt.gaps-damage",
+        "fmt.phrase-slur-tie",
+        "fmt.annotations"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "encode.bounded-defaults",
+      "domain": "encode",
+      "domain_title": "Encoding",
+      "theme": "defaults",
+      "theme_title": "Defaults",
+      "kind": "obligation",
+      "title": "Bound destination defaults by the profile",
+      "statement": "Name the destination format, version, customization, applications, and settings actually used. Accept defaults only for features the profile allows to vary. Override or record defaults that erase a required source distinction, and check representative export and display results. Changing an application setting does not itself change the editorial policy.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "MUST",
+        "performing-2026-11": "MUST",
+        "sos-2026-11": "MUST"
+      },
+      "relations": {
+        "requires": [
+          "normalise.profile-policy",
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [
+        "fmt.version-profile",
+        "fmt.stem-direction",
+        "fmt.visual-accidental",
+        "fmt.page-breaks",
+        "fmt.roundtrip"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "normalise.profile-policy",
+      "domain": "normalise",
+      "domain_title": "Normalisation",
+      "theme": "framework",
+      "theme_title": "The closed list",
+      "kind": "obligation",
+      "title": "Profile-bounded normalisation",
+      "statement": "Register any normalisation that a project uses and state its feature scope, transformation, recording policy, and recovery limit. Choose from the registered normalisation rules or extend the registry with a new identified rule; local implementation notes may not introduce an unregistered change. A uniform policy may be declared once, but if the profile promises the original values remain recoverable, retain those values or an adequate reversible mapping. Otherwise say that the source must be consulted.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "MUST",
+        "performing-2026-11": "MUST",
+        "sos-2026-11": "MUST"
+      },
+      "relations": {
+        "requires": [
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "declare.fidelity-contract",
+      "domain": "declare",
+      "domain_title": "Declaration",
+      "theme": "reporting",
+      "theme_title": "Reporting",
+      "kind": "obligation",
+      "title": "State practical fidelity commitments",
+      "statement": "State the project's object, source or evidence boundary, intended outputs, named encoding, permitted interventions and defaults, and feature commitments. For each consequential limitation say what survives in the encoding, what survives in an associated record, what requires consulting the identified source, and what is not retained. Pin the source and deliverable versions, distinguish intended guarantees from tested behavior, and amend the profile before accepting an incompatible loss.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "MUST",
+        "performing-2026-11": "MUST",
+        "sos-2026-11": "MUST"
+      },
+      "relations": {},
+      "format_features": [
+        "fmt.version-profile",
+        "fmt.source-description",
+        "fmt.facsimile-zones",
+        "fmt.preservation-strategy"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "declare.decision-record",
+      "domain": "declare",
+      "domain_title": "Declaration",
+      "theme": "reporting",
+      "theme_title": "Reporting",
+      "kind": "obligation",
+      "title": "Trace decisions and their evidence",
+      "statement": "Give each material editorial decision or unresolved reading a stable location and record the source reading or evidence, proposed or adopted reading, decision type, rationale, responsible person, and uncertainty. Identify observations, source readings, interpretations, corrections, conjectures, normalisations, and practical additions separately. Link the record to versioned musical objects or an explicit source location; routine policy-governed changes may refer to the declared policy when its promised recovery remains possible.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "MUST",
+        "documentary-2026-11": "MUST",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "MUST",
+        "performing-2026-11": "MUST",
+        "sos-2026-11": "MUST"
+      },
+      "relations": {},
+      "format_features": [
+        "fmt.persistent-addresses",
+        "fmt.annotations",
+        "fmt.responsibility",
+        "fmt.certainty"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "edition.source-assessment",
+      "domain": "edition",
+      "domain_title": "Scholarly and practical editing",
+      "theme": "evidence",
+      "theme_title": "Evidence and argument",
+      "kind": "obligation",
+      "title": "Identify and assess the evidence",
+      "statement": "Survey and identify all relevant available witnesses within the declared scope; record consulted, known but inaccessible, excluded, and subsequently discovered evidence. Assess date, provenance, authority, relationships, and possible dependence rather than automatically privileging an autograph or counting dependent witnesses as independent votes. Distinguish witnesses to the edited text from parallel works, notational practice, theoretical writings, and performance evidence used as context.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "declare.decision-record",
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [
+        "fmt.source-description",
+        "fmt.metadata",
+        "fmt.facsimile-zones"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "edition.establish-text",
+      "domain": "edition",
+      "domain_title": "Scholarly and practical editing",
+      "theme": "edited-text",
+      "theme_title": "Text and apparatus",
+      "kind": "obligation",
+      "title": "Establish the edited text explicitly",
+      "statement": "Declare which work, version, historical state, or other textual aim the edition seeks to present. Evaluate readings and explain material choices, emendations, supplied material, and conjectures; do not require every decision to meet the narrower source-internal clear-error test. Preserve the attested readings in the apparatus or linked documentary records, and distinguish an editor's preferred reading from what any witness actually transmits.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "edition.source-assessment",
+          "edition.evidence-argument",
+          "edition.apparatus",
+          "declare.decision-record"
+        ]
+      },
+      "format_features": [
+        "fmt.critical-apparatus",
+        "fmt.editorial-status",
+        "fmt.gaps-damage"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "edition.evidence-argument",
+      "domain": "edition",
+      "domain_title": "Scholarly and practical editing",
+      "theme": "evidence",
+      "theme_title": "Evidence and argument",
+      "kind": "obligation",
+      "title": "Make contextual and negative evidence inspectable",
+      "statement": "Weigh documentary evidence together with relevant notational, stylistic, historical, and performance knowledge. When invoking parallel passages or other works, identify them and explain their relevance, differences, and dependence. For corpus claims, record the corpus and version, scope and exclusions, search or comparison method, exceptions, and limitations. An absence in the examined corpus is bounded evidence, not proof of impossibility; a stylistic argument does not turn a conjecture into an attested reading. State conflicting evidence and unresolved uncertainty.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "declare.decision-record"
+        ]
+      },
+      "format_features": [
+        "fmt.annotations",
+        "fmt.corpus-analysis",
+        "fmt.certainty"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "edition.apparatus",
+      "domain": "edition",
+      "domain_title": "Scholarly and practical editing",
+      "theme": "edited-text",
+      "theme_title": "Text and apparatus",
+      "kind": "obligation",
+      "title": "Preserve readings in an intelligible apparatus",
+      "statement": "Provide a declared collation and reporting policy and preserve material variants, rejected readings, source attributions, and editorial interventions in an addressable apparatus. Use structured readings and editorial states when the format supports them; use annotations for reasoning and discussion, without replacing distinct readings by undifferentiated prose when structure is required. If no reading is preferred, preserve alternatives without inventing a lemma. Explain systematic exclusions and gaps in collation.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "declare.decision-record"
+        ]
+      },
+      "format_features": [
+        "fmt.critical-apparatus",
+        "fmt.editorial-status",
+        "fmt.responsibility",
+        "fmt.annotations"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "edition.reading-view",
+      "domain": "edition",
+      "domain_title": "Scholarly and practical editing",
+      "theme": "edited-text",
+      "theme_title": "Text and apparatus",
+      "kind": "obligation",
+      "title": "Provide a usable reading view",
+      "statement": "Publish a readable score or equivalent access view with an explicit selection policy for alternatives, supplied material, and editorial signs, and provide a route from each material decision to its evidence and discussion. Keep the complete scholarly record with the reading view. Verify that the actual renderer and export workflow preserve the required distinctions; do not imply that supporting MEI or another format automatically renders its apparatus.",
+      "strengths": {
+        "critical-2026-11": "MUST",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "edition.apparatus",
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [
+        "fmt.edition-selection",
+        "fmt.linked-parts",
+        "fmt.validation"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "edition.genetic-states",
+      "domain": "edition",
+      "domain_title": "Scholarly and practical editing",
+      "theme": "history",
+      "theme_title": "Revision history",
+      "kind": "obligation",
+      "title": "Distinguish document states and revision acts",
+      "statement": "Encode or link the evidence for additions, deletions, substitutions, hands, layers, and text states within the declared genetic scope. Distinguish the observed physical marks from an inferred sequence of composition and state uncertain ordering explicitly. Provide documentary and, where useful, cleartext views of identified states without presenting a normalized view as the complete documentary record.",
+      "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "MUST",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "edition.source-assessment",
+          "edition.evidence-argument",
+          "declare.decision-record"
+        ]
+      },
+      "format_features": [
+        "fmt.genetic-editing",
+        "fmt.diplomatic-normalized",
+        "fmt.facsimile-zones",
+        "fmt.certainty"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "edition.performance-layer",
+      "domain": "edition",
+      "domain_title": "Scholarly and practical editing",
+      "theme": "performance",
+      "theme_title": "Performing guidance",
+      "kind": "obligation",
+      "title": "Keep performing guidance attributable and separable",
+      "statement": "Identify the source or edited text underlying a performing version, and attribute each class of supplied guidance to its editor or performer. Distinguish source signs from added fingerings, bowings, dynamics, realizations, translations, or adaptations; retain access to the underlying text and provide an unmarked view or an explicit reversible link where separation is promised. Explain the historical or practical basis of the advice and avoid presenting one realization as the only possible performance.",
+      "strengths": {
+        "critical-2026-11": "OFF",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "OFF",
+        "performing-2026-11": "MUST",
+        "sos-2026-11": "OFF"
+      },
+      "relations": {
+        "requires": [
+          "declare.decision-record",
+          "declare.fidelity-contract"
+        ]
+      },
+      "format_features": [
+        "fmt.fingering",
+        "fmt.ornament-realization",
+        "fmt.diplomatic-normalized",
+        "fmt.annotations"
+      ],
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "normalise.clef-equivalence",
+      "domain": "normalise",
+      "domain_title": "Normalisation",
+      "theme": "signs",
+      "theme_title": "Signs and placement",
+      "kind": "permission",
+      "title": "Declared clef and transposition substitution",
+      "statement": "Replace a clef or written-pitch convention only where its meaning is established and the profile permits the substitution. Preserve the intended sounding pitch, distinguish original written pitch from the transformed notation, and retain the original clef and values through the declared recovery route. Do not resolve an ambiguous octave or transposition by silently moving the notes; record the alternatives under read.unresolved-readings.",
+      "strengths": {
+        "critical-2026-11": "MAY",
+        "diplomatic-2026-11": "OFF",
+        "documentary-2026-11": "OFF",
+        "genetic-2026-11": "OFF",
+        "openscore-2026-11": "SHOULD",
+        "performing-2026-11": "OFF",
+        "sos-2026-11": "SHOULD"
+      },
+      "relations": {
+        "requires": [
+          "normalise.profile-policy",
+          "read.unresolved-readings",
+          "declare.decision-record"
+        ]
+      },
+      "format_features": [
+        "fmt.written-sounding",
         "fmt.annotations"
       ],
       "aliases": [],

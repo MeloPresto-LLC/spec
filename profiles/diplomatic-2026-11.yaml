@@ -1,0 +1,277 @@
+# Draft worked profile. Literature informs its editorial model; this is not an endorsement
+# or an official policy of any project or publisher cited. Every active rule has an explicit strength.
+profile: diplomatic-2026-11
+title: Diplomatic documentary transcription
+status: draft
+role: comparison
+principles_version: '2026-12-05'
+summary: 'A proposed maximal-detail documentary comparison: retain specified graphical and documentary
+  distinctions with close facsimile correspondence, without treating interpretation as avoidable.'
+editorial:
+  aim: Document one source at the finest declared practical level, including the position and character
+    of signs that a normalised musical text would omit. This is a scoped diplomatic undertaking, not an
+    unlimited promise to capture everything about an object.
+  evidence: Use the identified document and its physical/image evidence. Record interpretation involved
+    in reading it. Other evidence may explain a reading but cannot erase contrary document evidence.
+  interventions: Retain source errors. Permit only registered, declared representational normalisations.
+    Record uncertainty, unsupported marks and possible corrections in linked observations. A provisional
+    display needed by software is labelled and is not an adopted emendation.
+  uncertainty: Preserve ambiguity through MEI editorial states, alternatives, annotations and source-image
+    locations. Where a sign cannot be identified as a musical object, retain its documentary evidence
+    rather than forcing a nearest-endpoint or same-pitch reading.
+  text_policy: Keep documentary transcription and any interpretive or cleartext reading distinguishable
+    and aligned. Capturing deletions as present marks does not by itself establish a genetic sequence.
+  defaults: Do not replace source beaming, stems, accidentals, spelling, lineation or significant placement
+    merely with destination defaults. Rendered glyph shape may differ; facsimile links carry details outside
+    structured notation.
+  recovery: Preserve declared musical and documentary features in MEI and link them closely to the facsimile.
+    Exact visual and material properties remain properties of the source/image; the profile must enumerate
+    any properties not captured.
+literature:
+- key: driscoll2006levels
+  relationship: adaptation
+  note: Adapt the detailed/diplomatic end of transcription practice to music while specifying individual
+    features.
+- key: bw2023diplomatic
+  relationship: adaptation
+  note: Use the critique of apparently neutral diplomatic copying to make interpretive choices explicit.
+- key: bw2022annotated
+  relationship: adaptation
+  note: An annotated documentary view can supply marked clarification without correcting the source reading.
+- key: mei5Facsimiles
+  relationship: documentation
+  note: Use surfaces, zones and references for documentary alignment.
+strengths:
+  stance.faithful-reading: 'OFF'
+  stance.meaning-over-appearance: 'OFF'
+  stance.judgement-stays-out: 'OFF'
+  stance.doubt-means-preserve: 'OFF'
+  read.preserve-distinctions: MUST
+  read.consistency-by-equivalence: MUST
+  read.preserve-errors: MUST
+  read.record-source-marks: MUST
+  read.transcribe-all-marks: 'OFF'
+  read.source-language: MUST
+  read.standard-instructions: 'OFF'
+  read.composer-led-grouping: 'OFF'
+  read.ornaments-as-printed: 'OFF'
+  read.ambiguous-marks: 'OFF'
+  encode.real-objects: MUST
+  encode.defaults-not-overrides: 'OFF'
+  encode.layout-as-data: 'OFF'
+  normalise.closed-list: 'OFF'
+  normalise.beam-grouping: 'OFF'
+  normalise.rest-grouping: 'OFF'
+  normalise.tuplet-brackets: 'OFF'
+  normalise.tremolo: 'OFF'
+  normalise.stem-placement: 'OFF'
+  normalise.accidental-conventions: 'OFF'
+  normalise.clef: 'OFF'
+  normalise.terms: 'OFF'
+  normalise.spread-words: 'OFF'
+  normalise.page-geometry: 'OFF'
+  declare.mark-additions: 'OFF'
+  declare.report-deviations: 'OFF'
+  declare.observations: MUST
+  declare.record-provenance: MUST
+  correct.error-test: 'OFF'
+  correct.in-place: 'OFF'
+  correct.layer: 'OFF'
+  correct.record: 'OFF'
+  stance.documentary-purpose: MUST
+  stance.critical-purpose: 'OFF'
+  stance.genetic-purpose: 'OFF'
+  stance.performance-purpose: 'OFF'
+  stance.portable-meaning: SHOULD
+  read.documentary-detail: MUST
+  read.unresolved-readings: MUST
+  encode.bounded-defaults: MUST
+  normalise.profile-policy: MUST
+  declare.fidelity-contract: MUST
+  declare.decision-record: MUST
+  edition.source-assessment: 'OFF'
+  edition.establish-text: 'OFF'
+  edition.evidence-argument: 'OFF'
+  edition.apparatus: 'OFF'
+  edition.reading-view: 'OFF'
+  edition.genetic-states: 'OFF'
+  edition.performance-layer: 'OFF'
+  normalise.clef-equivalence: 'OFF'
+aim_order:
+- rule: stance.documentary-purpose
+- rule: stance.portable-meaning
+precedence:
+- over: stance.faithful-reading
+  under: stance.meaning-over-appearance
+  scope: Neither older aim is adopted by this profile; the resolution is retained for registry compatibility.
+  reason: The new documentary purpose and feature commitments define the practical undertaking; inactive
+    rules do not authorize or require changes.
+- over: read.source-language
+  under: read.standard-instructions
+  scope: Where original wording and a playback-oriented replacement differ.
+  reason: Retain source wording or its documentary record; encoded playback instructions can be separate.
+- over: read.preserve-errors
+  under: correct.in-place
+  scope: The source-internal correction regime is not permission to make other editorial changes.
+  reason: Documentary profiles retain errors; critical and practical profiles use their explicitly adopted
+    editorial obligations.
+- over: stance.documentary-purpose
+  under: stance.portable-meaning
+  scope: A required source distinction versus a convenient default.
+  reason: Retain the distinction; portability governs only the presentation choices permitted by this
+    profile.
+scope:
+  encoding:
+    format: mei
+    dialect: MEI 5.1, MEI All customization with the required critical-apparatus, editorial, analysis
+      and facsimile modules; project pins the distributed schema or an equivalent documented ODD. MEI
+      Basic alone is not this binding.
+    accept_extensions: []
+commitments:
+- feature: fmt.version-profile
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Use the declared MEI 5.1 scholarly customization.
+  recovery: encoded
+  conditions: Use the pinned MEI 5.1 All schema or an equivalent documented customization containing every
+    adopted module; validate against that exact schema.
+- feature: fmt.written-sounding
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain source clefs, written pitches and evidenced transpositions without modernising the documentary
+    view.
+  recovery: encoded
+- feature: fmt.visual-accidental
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain source accidental signs separately from interpreted sounding pitch.
+  recovery: encoded
+- feature: fmt.beam-geometry
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain source grouping, breaks and meaningful beam forms.
+  recovery: encoded
+- feature: fmt.stem-direction
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain source stem direction, including anomalous or inconsistent directions.
+  recovery: encoded
+- feature: fmt.spanner-geometry
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain identifiable spans and their documentary endpoints; link unresolved shapes to image
+    evidence.
+  recovery: encoded
+- feature: fmt.lyrics-underlay
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain source spelling, language, segmentation and observed underlay, qualifying unclear relations.
+  recovery: encoded
+- feature: fmt.fingering
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain all source fingerings within the documentary scope, including inconsistent ones.
+  recovery: encoded
+- feature: fmt.editorial-status
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Distinguish source marks and errors from current annotations or supplied clarifications.
+  recovery: encoded
+- feature: fmt.certainty
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Qualify interpreted sign identities, attachments and ambiguous text; retain alternatives.
+  recovery: encoded
+- feature: fmt.gaps-damage
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Record visible gaps, damage and illegibility without silently supplying a reading.
+  recovery: encoded
+- feature: fmt.facsimile-zones
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Link encoded signs or meaningful groups to source image zones at the granularity declared by
+    the project.
+  recovery: encoded
+- feature: fmt.source-description
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Record document identity, relevant physical features, hands and provenance, separating observation
+    from inference.
+  recovery: encoded
+- feature: fmt.page-breaks
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Retain source page and system sequence and lineation.
+  recovery: encoded
+  conditions: Represent breaks and their facsimile relation explicitly; inspect the documentary viewer
+    because not every renderer honors the data.
+- feature: fmt.exact-appearance
+  treatment: preserve
+  route: facsimile
+  requirement: MUST
+  details: Preserve the identified source image as the authority for exact marks, spacing, ink and other
+    visible properties beyond encoded distinctions.
+  recovery: source
+basis:
+  stance.faithful-reading: 'Not adopted: the profile uses the explicitly bounded documentary purpose and
+    feature commitments rather than this older rule and its broader assumptions.'
+  read.preserve-distinctions: 'Proposed profile design: Preserve the distinctions the source makes. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  read.consistency-by-equivalence: 'Proposed profile design: Consistency means equivalence only. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  read.preserve-errors: 'Proposed profile design: Source errors are preserved. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  read.record-source-marks: 'Proposed profile design: Record the source''s own editorial marks. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  read.source-language: 'Proposed profile design: Keep the source language. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  read.composer-led-grouping: 'Not adopted: the profile uses the explicitly bounded documentary purpose
+    and feature commitments rather than this older rule and its broader assumptions.'
+  encode.real-objects: 'Proposed profile design: Real objects, not drawings or text. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  declare.observations: 'Proposed profile design: Observations. Apply within the editorial policy and
+    feature commitments above; literature supplies the stated model, not this exact strength.'
+  declare.record-provenance: 'Proposed profile design: Record provenance. Apply within the editorial policy
+    and feature commitments above; literature supplies the stated model, not this exact strength.'
+  stance.documentary-purpose: 'Proposed profile design: Source-documentary purpose. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  stance.portable-meaning: 'Proposed profile design: Declared musical meaning and portability. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  read.documentary-detail: 'Proposed profile design: Declare and retain documentary detail. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  read.unresolved-readings: 'Proposed profile design: Preserve uncertainty rather than manufacture certainty.
+    Apply within the editorial policy and feature commitments above; literature supplies the stated model,
+    not this exact strength.'
+  encode.bounded-defaults: 'Proposed profile design: Bound destination defaults by the profile. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  normalise.profile-policy: 'Proposed profile design: Profile-bounded normalisation. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  declare.fidelity-contract: 'Proposed profile design: State practical fidelity commitments. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  declare.decision-record: 'Proposed profile design: Trace decisions and their evidence. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'

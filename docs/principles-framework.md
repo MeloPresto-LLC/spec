@@ -1,165 +1,130 @@
-# Transcription Principles: framework
+# Principles framework
 
-*How the Principles are organised and used. Version 2026-11. Part of the Scores of Scores document set (see the README). The rules themselves are in the generated [rules table](principles-rules.md); what each format can express is in [Format support](format-support.md).*
+*Draft revision 2026-12-05. The [rules table](principles-rules.md) is generated from the registry and profiles. [Editorial practice and references](editorial-practice.md) explains the scholarly basis; [Defining a project](defining-a-project.md) gives the adoption procedure.*
 
-## 1. What this is
+## 1. Purpose and scope
 
-The Principles are a small, tool-neutral framework for a **pragmatically faithful transcription** of a notated source into a digital encoding. They say what a transcription must and must not do, what it must declare, and the one kind of correction that a project may allow. They are written so that another project can adopt the core and make different choices.
+This framework lets a project define what it is making, which evidence it uses, what it preserves or changes, and what its chosen formats can deliver. It supports source transcriptions, critical editions, diplomatic and genetic studies, performing editions, and combinations with separately identified outputs. It is extensible: the current feature inventory and example profiles do not cover every repertoire, notation or editorial tradition.
 
-**The format sets the limit.** A transcription is made in a particular encoding format, and the Principles apply within what that format can express (`stance.faithful-reading`: "as exactly as the encoding allows"). What a format can express is not asserted in the rules. It is recorded as evidence in the formats data and linked to the rules it bears on (section 5). Where a detail cannot be represented, the nearest available form is used (`read.ornaments-as-printed`, `read.ambiguous-marks`); where a whole category of printed mark cannot, its treatment is derived as *unsupported*. This is a limit of the format, not a judgement, so it is not an editorial matter, and it changes when the format or the profile changes.
+The two main examples are **source-documentary transcription** and **critical edition**. The former records one identified source as closely as reasonably possible in a named destination format. The latter establishes a comprehensive, usable text from the relevant evidence and makes its decisions inspectable. Neither label alone specifies the treatment of every feature. Profiles supply those commitments.
 
-**Out of scope:** editorial work other than the clear-error correction of section 6 (choosing between readings, completing, interpreting, comparing sources, performance practice) and manuscripts and other special sources, which need further rules.
+A PDF-to-symbolic conversion necessarily changes representation. The framework therefore makes no universal promise of exact visual reproduction, judgement-free reading, or recovery of every source detail from an output file. A project declares which distinctions it preserves in structured data, which it records in associated material, and which require consulting the source. The word *fidelity* describes those choices throughout the framework; it is not an extra score or a separate test that overrides them.
 
 ## 2. Four layers
 
-| Layer | Holds | Changes | Where |
-|---|---|---|---|
-| **Core** | The rules: what a transcription could be required to do, how rules relate (refines, exception, requires, tension), the tiers, the vocabulary | Rarely | `core/principles.yaml`, `core/glossary.yaml` |
-| **Formats** | Evidence of what four formats can express, feature by feature, with sources, linked to the rules it bears on | When a format, a source or a test result changes | `formats/` |
-| **Profile** | A project's choices: how strong each rule is, which rule wins in a tension, ranked aims, the format of its version of record, what is out of scope | When the project decides | `profiles/` |
-| **Local notes** | Tool settings, placement defaults, workflow, report format, suggestions for downstream work | Often | `notes/registry.yaml` |
-
-**Where does a rule belong?** If a reasonable project could reject it, it is a profile choice, not core. Even "preserve errors" is a stance, because correcting is the classic opposing view: the core defines both `read.preserve-errors` and `correct.in-place`, and each profile decides which to adopt and which wins. Local notes may narrow what the profile allows, never widen it.
-
-## 3. Tiers and the boundary test
-
-Every decision falls into one of three tiers (defined in the registry):
-
-| Tier | Test | Allowed in the transcription? |
+| Layer | Holds | Source |
 |---|---|---|
-| **Transcription** | A competent reader could do it from the source and a stated notational convention, with no musical judgement and no second source | Yes |
-| **Presentation** | Systematic, reversible, changes nothing notated, stated once in the report | Only the registered normalisations (`normalise.*`) |
-| **Editorial** | Needs musical judgement or another source | No, except a correction that passes the clear-error test and that the profile allows |
+| **Core** | Adoptable obligations and permissions, their relationships, and shared terminology | `core/principles.yaml`, `core/glossary.yaml` |
+| **Format evidence** | What a registered format or dialect can express, with mechanisms, qualifications and references | `formats/` |
+| **Profile** | Purpose, evidence and intervention policy, rule strengths, priorities, format commitments and recovery routes | `profiles/` |
+| **Local notes** | Application settings, house style and concrete working procedures within a profile | `notes/` or a project's linked notes |
 
-Three questions, in order:
-1. Does it change what is notated (a pitch, rhythm, mark or text)? If yes, it is not presentation.
-2. Could it be done from the source and a stated convention alone? If yes, it is transcription; if no, it is editorial.
-3. Is it systematic, reversible and reported once, and is it registered under `normalise`? If yes, it is presentation.
+The core contains alternatives; it does not impose every rule on every project. A profile assigns a strength to every active rule, including **OFF** for an alternative it does not adopt. A reusable new policy belongs in the registry; its adoption and priority belong in a profile. Local notes can narrow an adopted permission but cannot create an unregistered normalisation or contradict the profile.
 
-If it is unclear, treat it as editorial: keep what the source prints and record an observation (`stance.doubt-means-preserve`, `declare.observations`).
+The bundled Notes remain specific to `sos-2026-11`. Their restrictions on editorial work are local choices, not restrictions on the framework or the critical profile.
 
-| Situation | Tier | Handling |
+## 3. Classifying decisions
+
+Transcription, presentation and editorial work describe activities. They do not form a ranking of quality, and a project may contain all three.
+
+| Activity | Question | What controls it? |
 |---|---|---|
-| The source's convention makes an accidental implicit and the encoding needs it explicit | Transcription | Add it and mark it (`declare.mark-additions`) |
-| Cut-time symbol printed | Transcription | Keep it (`read.preserve-distinctions`) |
-| A curve may be a slur or a tie, with unclear ends | Transcription | The reading the convention fixes, else the nearest-endpoint slur, with an observation (`read.ambiguous-marks`) |
-| One part has a different articulation from the others | Editorial | Keep as printed (`read.consistency-by-equivalence`) |
-| A printed note appears to be wrong | Editorial | Keep as printed and record an observation (`read.preserve-errors`); correct only if the error is clear and the profile allows it (`correct.error-test`) |
-| An edition beams every 6/8 bar the same way | Presentation | Normalise (`normalise.beam-grouping`) |
-| The composer groups beams unusually in one passage | Transcription | Keep (`read.composer-led-grouping`) |
-| An editor might add a suggested accidental (musica ficta) | Editorial | Do not add |
-| Cello treble clef that sounds an octave lower than written | Presentation | Notate at sounding pitch (`normalise.clef`) |
+| **Transcription** | What reading is supported by this document and its established notational conventions? | Source identification, declared conventions, feature commitments and uncertainty policy |
+| **Presentation** | How is information displayed or systematically normalised for the chosen output? | Registered normalisations, stated invariants, destination defaults and recovery policy |
+| **Editorial** | Which reading, reconstruction, interpretation or supplementation should this edition present, given the evidence? | The profile's editorial aim, admissible evidence, argument and apparatus obligations |
 
-## 4. Anatomy of a rule
+Use the following procedure:
 
-Each rule in the registry has:
+1. Identify the source, passage and affected information. Distinguish a visible mark from its interpretation and from a playback instruction.
+2. If a decision selects among witnesses, supplies material, or uses contextual musical judgement to change a reading, treat it as editorial. Follow the profile's permission and record requirements.
+3. Otherwise, if a change is a registered normalisation adopted by the profile, check its stated invariants and preservation route. A predictable transformation need not be reversible; retaining the original values or a source link is a separate commitment.
+4. Otherwise, transcribe the supported reading. Where the document does not establish one reading, retain the uncertainty. A destination format's need for a single provisional object does not make that interpretation certain.
+5. If the proposed action fits no adopted rule or commitment, record the unresolved point and extend or clarify the project definition before making it a routine instruction.
 
-| Field | Meaning |
+For example, a stem flip may be a permitted display default in a practical edition but a retained distinction in a diplomatic transcription. A curve between equal pitches is not automatically a tie in every source convention. A historically transposing clef requires separate accounts of written pitch, sounding pitch and the original clef; changing one must not silently change the others.
+
+## 4. What a profile specifies
+
+| Field | Function |
 |---|---|
-| `id` | `<domain>.<slug>`, permanent |
-| `theme` | A mid-level grouping within its domain (metadata, not part of the ID) |
-| `kind` | `obligation` (a do or don't) or `permission` (a registered normalisation or a correction) |
-| `title`, `statement` | A strength-neutral imperative; the profile supplies the strength |
-| `relations` | `refines`, `exception-of`, `requires`, `tension-with`, `see-also` |
-| `format_features` | Formats-data features that bear on what the rule can achieve in a given format |
-| `rationale`, `examples` | Why, and worked cases |
-| `aliases` | Earlier codes, for traceability |
-| `status` | `active`, `proposed` or `retired` (retired rules name `replaced_by`) |
+| `profile`, `principles_version`, `status` | Identity, the registry version used, and draft/adopted state |
+| `role` | `primary` for a main comparison in the paper, `comparison` for other examples, `project` for an adopting project |
+| `summary`, `editorial` | Aim, target text or state, evidence, intervention, uncertainty, defaults and recovery policy |
+| `literature` | Bibliographic keys, the relationship to each source, and the limits of the adaptation |
+| `strengths`, `basis` | The strength of every active rule and the basis for those choices |
+| `aim_order`, `precedence` | Ranked aims and explicit resolution of conflicts between adopted rules |
+| `scope.encoding` | Named format, version/customisation or dialect, and accepted extensions |
+| `commitments` | Feature-specific treatment, representation route, obligation, conditions, fallback and recovery |
+| `scope.marks`, `scope.unsupported_sources` | Explicit category overrides and source types outside this particular profile |
+| `notes` | A link to local instructions; not automatic discovery of another Notes registry |
 
-### Domains
+A literature-based example is an adaptation by this framework's authors. It is not a certification or endorsement by the scholar, publisher or project cited. A `basis` entry can document our proposed choice as such; it must not imply that a source states more than it does. All bundled profiles are drafts.
 
-`stance` (what a transcription is), `read` (what is read), `encode` (how it is encoded), `normalise` (the closed menu of presentation choices), `declare` (what is marked, reported and recorded), `correct` (the clear-error test and where a correction is made and recorded). The domain is the only hierarchy in the ID. Themes are metadata, so a rule can be re-themed without a rename.
+### Strengths and relationships
 
-### Relations
+**MUST**, **SHOULD** and **MAY** use the normative vocabulary of [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174). **OFF** is this framework's additional value: a rule is not adopted; a permission set to OFF is unavailable. An obligation set to OFF does not cancel other obligations. SHOULD departures require a recorded reason.
 
-| Relation | Meaning | Consequence |
+A `requires` relationship needs its target to be adopted. An adopted `exception-of` rule takes precedence within its stated scope. A `tension-with` pair needs an explicit resolution when both rules are adopted. OFF rules do not activate exceptions. `refines` and `see-also` express relationships without themselves granting permission. The build checks these declared relationships and detects precedence cycles.
+
+## 5. Practical fidelity and recovery
+
+Feature commitments distinguish **what is done** from **where the evidence survives**. Treatment is `preserve`, `normalise`, `interpret` or `omit`. Representation is `native`, an accepted `extension`, a `sidecar`, a linked `facsimile`, or `none`. These are project choices, subject to the capability evidence.
+
+| Recovery value | Promise |
+|---|---|
+| `encoded` | The promised original information is retained in the principal encoding |
+| `associated` | It is retained in identified associated project data, with addresses linking it to the encoding |
+| `source` | A reader must consult the identified source or facsimile; the original information is not fully captured as structured project data |
+| `none` | No recovery promise is made for that scoped omission |
+
+Recovery is relative to the feature and its stated detail. A facsimile preserves visible evidence, but is not a machine-readable reconstruction of every mark, nor access to material detail that the image never captured. A global statement such as “stems follow application defaults” describes a change policy; it does not preserve the original direction of each stem.
+
+A project may declare a class of regular normalisations once. Individual uncertain readings, emendations and departures still need local records where its profile requires them. The main documentary profile retains source errors and meaningful distinctions; the main critical profile preserves the evidence for its choices while allowing a different reading text. Usability does not require placing the entire apparatus on the printed page: the master, commentary and reading view can have different functions.
+
+## 6. Format capability and workflow commitments
+
+The shipped evidence matrix covers KRN, MusicXML, MuseScore native files and MEI. Additional formats can be registered with evidence cells for every feature. A cell's `direct`, `qualified`, `extension`, `workaround` or `unknown` status describes capability, not editorial quality or proof of successful conversion.
+
+A native commitment must be supported by the matrix. A qualified native commitment must state the relevant conditions. An extension must be named and accepted. A feature retained in a sidecar or facsimile remains associated information; it does not become native support. Unknown capability remains unverified.
+
+For registered mark categories, the build uses the explicit feature commitment and the capability evidence to derive a treatment. It distinguishes native transcription, associated retention, unresolved conditions, unverified capability and unsupported or deliberately omitted content. A category override needs a reason and cannot manufacture native capability. The list of mark categories is not an exhaustive inventory of notation: commitments and local scope review must also cover features outside that list.
+
+Conditions are human-readable declarations. The build checks their presence and compatibility with capability labels; it does not prove that a renderer, exporter or particular source satisfies them. Record the exact application versions, settings and exercised features in the project definition, then inspect representative conversions. A format's ability to store an object does not guarantee that a particular application preserves it.
+
+## 7. Evidence and intervention
+
+The source-documentary profile asks what its named source contains. Other scores may help explain a notational convention or motivate an observation, but they do not silently replace that source's reading. A provisional encoding and an unresolved observation must remain distinguishable from a certain transcription.
+
+The critical profile asks which text is best justified for its stated editorial aim. It requires a source census, assessment of authority and dependence, collation within declared scope, reasoned readings and accessible apparatus. “All available evidence” means a documented search and account of what was examined, excluded, inaccessible or still uncertain. It does not imply that an editor has found every possible source.
+
+Related works, contemporary conventions and stylistic patterns can inform an argument. A claim that an unusual passage never occurs elsewhere must identify the comparison corpus, its coverage and versions, the pattern and search or examination method, and limitations or counterexamples. Absence in an incomplete corpus is not proof that a surviving reading is wrong. These safeguards are our operational extension of the broader critical practice documented in [Editorial practice](editorial-practice.md).
+
+The old `correct.error-test` is retained for the limited-correction comparison profiles. It is not the universal definition of a permissible critical emendation. A critical edition can make a reasoned conjecture without a uniquely determined mechanical repair, provided it identifies the conjecture and records its evidence and uncertainty.
+
+## 8. Identity, extension and adoption
+
+Rule IDs are permanent. A material change in a rule's meaning requires a new ID; an obsolete rule is retired with a replacement and date. An older rule may remain active as a distinct alternative used by other profiles. Profile authors must state which alternative they choose. The 2026-12-05 revision adds bounded reporting and positive editorial obligations without silently turning the older direct-transcription rules into different rules.
+
+Use date versions `YYYY-MM` or `YYYY-MM-DD`, with an immutable repository commit for precise citation. This working revision does not itself create a release tag or DOI. Pin the profile file and its revision as well as the Principles version; a descriptive profile ID is not a content hash. Source, encoding, associated records and derivatives also need stable identities and version relationships.
+
+### Names and versions
+
+| Name used in this repository | Means | Version it carries |
 |---|---|---|
-| `refines` | A more specific form of another rule | Never conflicts |
-| `exception-of` | Limits another rule in a stated scope | Wins over it in that scope, in every profile |
-| `requires` | Cannot be adopted without the other | Checked by the build for every profile |
-| `tension-with` | Can pull against the other | **The profile must resolve every tension** (checked by the build) |
-| `see-also` | Related | None |
+| **Principles framework** | This document: the model and decision procedure | Draft revision date (2026-12-05) |
+| **The Principles** (rules, registry) | The rules in `core/principles.yaml`, cited as `domain.slug` | `principles_version`, for example `2026-12-05` |
+| **Format evidence** | The data in `formats/`, cited as `fmt.slug` | `formats_version`, for example `2026-11` |
+| **Profile** | One file in `profiles/` | Its ID ends with the month it was created (`sos-2026-11`) and does not change when the file is revised. The file records the `principles_version` it was written for; the repository commit identifies its exact revision. |
+| **Notes** | `notes/registry.yaml`, local to `sos-2026-11` | Principles version |
 
-### Strengths
+To cite precisely, give the rule or feature with its version, the profile ID and the repository commit.
 
-Set by the profile, using the BCP 14 terms (RFC 2119, RFC 8174), in capitals only where they are normative: **MUST**, **SHOULD**, **MAY**, **OFF** (not adopted; for a normalisation or a correction, not permitted).
+To adopt the framework, copy a suitable example to a new file under `profiles/`, choose `role: project`, and replace its purpose, evidence, format and feature commitments with your project's decisions. Keep the bundled profiles when using the supplied build and Notes. Additional project profiles do not require new paper examples. A different primary comparison does require positions for its selected primary profiles in the paper fixtures. See [Defining a project](defining-a-project.md) for the concrete procedure.
 
-## 5. Formats and derived treatments
+Extending to another repertoire or format requires honest scope declarations and new evidence or rules where necessary. Do not label an unassessed notation as supported merely because the schema accepts its format name. The framework is designed to express new projects; conformance to an example cannot establish the adequacy of a new editorial method.
 
-The formats layer is a dataset of features, each answered for four formats (KRN, MusicXML, MuseScore's native format and MEI). Each cell has a **status** (direct, qualified, extension, workaround, unknown), a mechanism, any condition, a workaround, an **evidence** label (documented, inference, unverified) and cited sources. Status is a capability label and never a score; no format is ranked. A cell counts as *tested* only when a fixture that covers it has a recorded result for that format.
+## 9. What validation establishes
 
-Rules link to features through `format_features`, and the build generates the inverse. A feature linked to a rule shows the rule IDs in the reader; the [format support](format-support.md) table shows, for each profile, whether the feature is expressible in its format.
+`python3 tools/build.py` checks schemas, references, adopted dependencies and conflicts, profile commitments against capability labels, and bibliography keys, then regenerates the published views. The machine-readable profile export retains the editorial policy and commitments as well as rule strengths.
 
-**Mark categories.** Some printed marks may fall outside a format. The registry lists such categories (`mark_categories`), each linked to a feature. The treatment in a profile is derived from the status of that feature in the profile's format:
-
-| Status in the profile's format | Treatment |
-|---|---|
-| direct, qualified | Transcribed (a qualification is reported) |
-| extension | Transcribed if the profile accepts that extension (`scope.encoding.accept_extensions`); otherwise unsupported |
-| workaround, unknown | Unsupported |
-
-A profile may reclassify a category in `scope.marks`, with a reason. Any printed mark outside a listed category is transcribed (`read.transcribe-all-marks`). A project that needs another category proposes it for the registry, as for a rule. When a format gains support, the cell changes and so does the derived treatment, in a new pinned version.
-
-**The dialect is part of the profile.** `scope.encoding` names the format, the exact dialect or version, and the extensions accepted. A profile that accepts no extension for a feature treats a feature whose status is *extension* as unsupported.
-
-## 6. Corrections
-
-A source error is *clear* only if it passes `correct.error-test`: (1) the printed reading is impossible under the source's own notation, and (2) exactly one minimal change makes it possible, found from the source alone. Every other error is kept as printed.
-
-The core defines two placements and a record. A profile chooses between them, which is the main difference between positions:
-
-| Rule | Meaning | Strengths in the shipped profiles |
-|---|---|---|
-| `correct.in-place` | A clear error may be corrected directly in the transcription | OFF in `sos-2026-11`; MUST in `openscore-2026-11` |
-| `correct.layer` | Corrections that are not made in the transcription are recorded in a separate layer pinned to a transcription version | MUST in `sos-2026-11`; OFF in `openscore-2026-11` |
-| `correct.record` | Every correction is recorded with location, printed and corrected readings, and the condition of the test that was met | MUST in both |
-
-`correct.in-place` is in tension with `read.preserve-errors`, so each profile resolves it in `precedence`. Everything else that needs judgement stays editorial and outside the transcription. Downstream editions record their own changes in their own project, using an established scheme such as the editorial markup of MEI or TEI, pinned to a transcription version (`work@version`).
-
-## 7. Identity and change
-
-- IDs are **never renumbered and never reused**. If a rule's meaning changes materially it gets a new ID and the old one is retired with `replaced_by` and a date. Editorial rewording keeps the ID.
-- Four kinds of ID share one namespace, and the build rejects a clash: rules and notes (`domain.slug`, `area.slug`), format features (`fmt.slug`) and fixtures (`fx.slug`).
-- The Principles, the formats data and the Notes use date versions (YYYY-MM), and each release has one tag and one DOI. Schemas carry their own version in their `$id`. Cite a rule as `read.preserve-errors@2026-11`, and a feature as `fmt.fingering@2026-11`.
-- A change to a rule, a profile choice or a format cell appears in a new dated version and is listed in `CHANGELOG.md`. A proposed extension is a rule with status `proposed`: it has no strength in any profile until it is made active in a new version. Changes are not retroactive.
-- Each transcription records `principles_version`, the `profile` it followed, the `notes_version` and the `normalisations` it applied (the sidecar; see `declare.record-provenance`).
-- **Build.** `python3 tools/build.py` validates every file against its schema and the links between layers, and generates the rules table, the format support table, the glossary, the Notes, the formats reader, the paper's tables, JSON files and CSV files. It fails on, among other things: a relation or format link whose target is missing, a tension without precedence, a cycle in precedence, an active rule without a strength, a rule that is adopted while a rule it requires is OFF, an accepted extension that is not an extension in the profile's format, a duplicate ID or alias, and a Note that applies a normalisation or correction that the profile does not permit.
-
-## 8. Adopting the Principles elsewhere
-
-1. Take `core/principles.yaml` and `formats/` unchanged.
-2. Write a profile (see the table below): a strength for every active rule, a resolution for every tension, your ranked aims and your scope.
-3. Run the build; fix what it reports.
-4. Write local notes for your tools and workflow.
-
-| A profile chooses | Profile field |
-|---|---|
-| The strength of every active rule | `strengths` |
-| Where a choice comes from, if it is documented | `basis` |
-| Which rule wins in each tension | `precedence` |
-| Ranked aims | `aim_order` |
-| The format, dialect and accepted extensions of the version of record | `scope.encoding` |
-| The treatment of a category of printed mark, where it departs from the derived one | `scope.marks` |
-| Source types not covered | `scope.unsupported_sources` |
-
-A profile has status `draft` until every strength is a confirmed choice. In a draft, a rule without a `basis` entry is a core default and is reported as unconfirmed.
-
-A project that wants an extra normalisation, rule or format feature proposes it for the registry. This keeps the list of normalisations closed.
-
-## 9. Related standards
-
-The Principles borrow vocabulary and publish crosswalks. They do not claim compliance.
-
-| Standard | Used for |
-|---|---|
-| BCP 14 (RFC 2119, RFC 8174) | Strength terms |
-| MEI (editorial and transcriptional markup; header and source description) | Vocabulary for corrections and downstream editions; model for the sidecar; an export target; one of the four formats in the formats data |
-| TEI | The scholarly-text ancestor of MEI's editorial markup |
-| IFLA LRM / LRMoo | Work, source and transcription distinctions |
-| W3C PROV-O | Provenance fields |
-| W3C Web Annotation | Optional form for corrections layers and their targets |
-| IIIF; W3C Media Fragments | Page and region addressing, if a layout index is built |
-| SKOS; JSON-LD | Publishing the hierarchy and rule IDs as linkable vocabulary |
-| SemVer; date versions | Versioning of schemas and of data and documents |
-| SPDX; ISO 8601; CITATION.cff; DataCite | Licence, dates, citation |
-| OAIS (ISO 14721); PREMIS; BagIt | Preservation, fixity, packaging |
+These checks establish structural consistency. They do not establish correct musical readings, sufficient source coverage, scholarly agreement, fidelity of a rendered page, or successful round trips. The fixtures include worked editorial situations and proposed conversion tests; a situation written in YAML is not an empirical test result.

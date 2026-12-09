@@ -47,7 +47,7 @@ def main():
     embedded=next(s for a,s in p.scripts if a.get('type')=='application/json')
     assert json.loads(embedded)==data,'Embedded source differs from canonical JSON'
     assert sum(i.startswith('feature-') for i in p.ids)==len(data['features'])
-    assert len(data['features'])>0 and sum(len(r['cells']) for r in data['features'])==4*len(data['features'])
+    assert len(data['features'])>0 and sum(len(r['cells']) for r in data['features'])==len(data['formats'])*len(data['features'])
     assert all(not c['tested'] for r in data['features'] for c in r['cells'].values()),'No fixture has a result, so no cell may be tested'
     linked=[f for f in data['features'] if f['rules']]
     assert linked and all('rule-linked' in f['tags'] for f in linked),'Rule-linked features must carry the tag'
@@ -100,6 +100,6 @@ console.log(JSON.stringify({search:'pass',combined_filters:'pass',visibility:'pa
         res=subprocess.run([node,str(js)],capture_output=True,text=True)
         assert res.returncode==0,res.stderr
         print(res.stdout.strip())
-    print(f'PASS: data references, {len(data["features"])} topics / {4*len(data["features"])} cells, HTML anchors, embedded JSON, no remote assets, escaping, fragment well-formedness, search/filter/sort/CSV logic.')
+    print(f'PASS: data references, {len(data["features"])} topics / {len(data["formats"])*len(data["features"])} cells, HTML anchors, embedded JSON, no remote assets, escaping, fragment well-formedness, search/filter/sort/CSV logic.')
     print('NOT TESTED: browser rendering/accessibility behaviour; music-format schema validation, conversion, engraving or playback.')
 if __name__=='__main__':main()

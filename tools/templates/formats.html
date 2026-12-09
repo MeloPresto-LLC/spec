@@ -572,7 +572,7 @@ code,.cell-body a,.sources small{overflow-wrap:anywhere}
   <div class="summary-grid">
    <article class="overview-note"><h3>Editorial information has several layers</h3><p>A bracketed accidental can preserve appearance while losing the source reading, responsible editor or degree of certainty. The matrix treats those as separate requirements.</p><a href="#feature-fmt.editorial-accidentals">Inspect editorial support →</a></article>
    <article class="overview-note"><h3>Polymetre needs a precise question</h3><p>Different time signatures can share one bar duration. Independent 3/4 and 4/4 bars at the same quarter-note pulse are a harder problem, with different consequences for each model.</p><a href="#case-bars">See the boundary example →</a></article>
-   <article class="overview-note"><h3>Two voices is not a chord-format question</h3><p>All four can describe polyphony. They differ in voice identity, stream topology, the four-slot limit in MuseScore, and the representation of shared staves and independent durations.</p><a href="#feature-fmt.two-voices">Compare voice models →</a></article>
+   <article class="overview-note"><h3>Two voices is not a chord-format question</h3><p>Compare voice identity, stream topology, limits on voices per stave, and the representation of shared staves and independent durations. An additional format needs its own evidence for these features.</p><a href="#feature-fmt.two-voices">Compare voice models →</a></article>
    <article class="overview-note"><h3>Preserve a master and test derivatives</h3><p>Choose the master for the information you cannot afford to lose. Keep native projects, scholarly encodings, analytical derivatives and approved renderings where each serves a distinct purpose.</p><a href="#feature-fmt.preservation-strategy">Inspect preservation trade-offs →</a></article>
   </div>
   <h3>How to read the badges</h3><div class="legend">{{LEGEND}}</div>
@@ -587,7 +587,7 @@ code,.cell-body a,.sources small{overflow-wrap:anywhere}
     <div class="field"><label for="status">Capability</label><select id="status"><option value="">Any capability</option>{{STATUS_OPTIONS}}</select></div>
     <div class="field"><label for="evidence">Evidence</label><select id="evidence"><option value="">All evidence</option><option value="documented">Documented</option><option value="inference">Inference</option><option value="unverified">Unverified</option></select></div>
     <div class="field"><label for="match-format">Match capability/evidence in</label><select id="match-format"><option value="">Any visible format</option>{{FORMAT_OPTIONS}}</select></div>
-    <div class="field"><label for="sort">Sort rows</label><select id="sort"><option value="theme">Thematic order</option><option value="az">Feature A–Z</option><option value="differences">Most varied assessments</option><option value="krn">Group by KRN capability</option><option value="musicxml">Group by MusicXML capability</option><option value="musescore">Group by MuseScore capability</option><option value="mei">Group by MEI capability</option></select></div>
+    <div class="field"><label for="sort">Sort rows</label><select id="sort"><option value="theme">Thematic order</option><option value="az">Feature A–Z</option><option value="differences">Most varied assessments</option>{{FORMAT_SORT_OPTIONS}}</select></div>
    </div>
    <fieldset class="column-options"><legend>Visible formats</legend>{{FORMATS}}</fieldset><div id="column-message" role="status"></div>
    <div class="quick"><button class="chip" data-quick="editorial">Editorial evidence</button><button class="chip" data-quick="bars">Independent bars</button><button class="chip" data-quick="voices">Voices & staves</button><button class="chip" data-quick="unknown">Needs a test</button><button class="chip" data-quick="rules">Linked to a rule</button><button class="chip" id="reset">Reset filters</button></div>
@@ -639,7 +639,7 @@ function apply(){
  $('result-count').textContent=shown+' of '+DATA.features.length+' topics';$('result-count').setAttribute('aria-live','polite');
  $('empty').hidden=shown!==0;document.querySelector('.table-scroll').hidden=shown===0;
  const format=DATA.formats.find(f=>f.id===state.matchFormat);
- $('filter-note').textContent=(format?'Capability/evidence match '+format.short+'.':'Capability/evidence match the same cell in any visible format.')+' Search covers all four formats. Counts are not quality scores.';
+ $('filter-note').textContent=(format?'Capability/evidence match '+format.short+'.':'Capability/evidence match the same cell in any visible format.')+' Search covers all '+DATA.formats.length+' registered formats. Counts are not quality scores.';
 }
 function showTab(id){
  for(const section of document.querySelectorAll('.section'))section.hidden=section.id!==id;

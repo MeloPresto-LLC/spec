@@ -1,0 +1,2081 @@
+{
+  "principles_version": "2026-12-05",
+  "profiles": {
+    "critical-2026-11": {
+      "profile": "critical-2026-11",
+      "title": "Comprehensive critical edition",
+      "status": "draft",
+      "role": "primary",
+      "principles_version": "2026-12-05",
+      "summary": "A documented, detailed and usable critical edition in MEI 5.1, evaluating all relevant evidence and exposing its reasoning and alternatives.",
+      "editorial": {
+        "aim": "Establish the best-supported usable text for an explicitly stated work, version or historical state, while retaining a comprehensive scholarly record of its evidence and decisions. This can support an Urtext aim but does not assume that every project seeks a single final authorial text.",
+        "evidence": "Survey all relevant available witnesses within the declared scope and record inaccessible or excluded evidence. Evaluate dependence, authority and chronology. Consider relevant parallel passages, other works, contemporary practice and research as contextual evidence, with explicit reasoning and limits.",
+        "interventions": "Select readings, emend errors, supply missing material or propose conjectures where the argument supports them. Record attestation, editorial responsibility, alternatives and uncertainty. Broader critical decisions are not restricted to correct.error-test.",
+        "uncertainty": "Retain unresolved alternatives and qualify preferred readings. If practical output selects a provisional reading, label it and link to the apparatus. Stylistic plausibility and absence of corpus parallels are defeasible arguments, not proof or documentary attestation.",
+        "text_policy": "Declare whether the edition presents a work, one authorized version, a particular historical state, or another editorial object. Source witnesses remain distinct from the edited reading text. Material variants and editorial decisions remain accessible even when the main score has a single readable line.",
+        "defaults": "Use declared readable engraving conventions, justified clef substitutions and routine layout defaults. Preserve or record source distinctions that bear on interpretation. Performance advice can be published in a separately profiled performing view; this critical profile does not itself adopt edition.performance-layer. Usability does not authorize unmarked additions.",
+        "recovery": "The scholarly master preserves relevant attested and edited readings with source and responsibility links. Normalised purely visual details may require the source facsimile. A readable score is a selected view of the master and must retain links to its apparatus; neither the rendered score nor annot prose alone is the complete record."
+      },
+      "literature": [
+        {
+          "key": "grier1996Editing",
+          "relationship": "adaptation",
+          "note": "Critical editing uses historical, stylistic and musical judgement as well as source criticism."
+        },
+        {
+          "key": "nmaEditorialPrinciples",
+          "relationship": "adaptation",
+          "note": "Adapt explicit source assessment, textual policy and critical reporting; do not claim to reproduce all NMA house rules."
+        },
+        {
+          "key": "henleUrtext",
+          "relationship": "adaptation",
+          "note": "Urtext is a critical textual aim with source evaluation and transparent editorial decisions, not a synonym for copying an autograph."
+        },
+        {
+          "key": "baerenreiterUrtext",
+          "relationship": "adaptation",
+          "note": "Keep critical commentary and practical readability together without identifying performance advice with the musical source."
+        },
+        {
+          "key": "mei5Scholarly",
+          "relationship": "documentation",
+          "note": "Structured source readings, editorial states and apparatus mechanisms."
+        },
+        {
+          "key": "mei5Annot",
+          "relationship": "documentation",
+          "note": "Use annot for rationale and discussion alongside structural readings."
+        },
+        {
+          "key": "mei5Metadata",
+          "relationship": "documentation",
+          "note": "Declare project, correction, normalisation and interpretation policy and responsible contributors."
+        }
+      ],
+      "strengths": {
+        "stance.faithful-reading": "OFF",
+        "stance.meaning-over-appearance": "OFF",
+        "stance.judgement-stays-out": "OFF",
+        "stance.doubt-means-preserve": "OFF",
+        "read.preserve-distinctions": "OFF",
+        "read.consistency-by-equivalence": "OFF",
+        "read.preserve-errors": "OFF",
+        "read.record-source-marks": "MUST",
+        "read.transcribe-all-marks": "OFF",
+        "read.source-language": "OFF",
+        "read.standard-instructions": "OFF",
+        "read.composer-led-grouping": "OFF",
+        "read.ornaments-as-printed": "OFF",
+        "read.ambiguous-marks": "OFF",
+        "encode.real-objects": "MUST",
+        "encode.defaults-not-overrides": "OFF",
+        "encode.layout-as-data": "OFF",
+        "normalise.closed-list": "OFF",
+        "normalise.beam-grouping": "OFF",
+        "normalise.rest-grouping": "OFF",
+        "normalise.tuplet-brackets": "OFF",
+        "normalise.tremolo": "OFF",
+        "normalise.stem-placement": "OFF",
+        "normalise.accidental-conventions": "OFF",
+        "normalise.clef": "OFF",
+        "normalise.terms": "OFF",
+        "normalise.spread-words": "OFF",
+        "normalise.page-geometry": "MUST",
+        "declare.mark-additions": "OFF",
+        "declare.report-deviations": "OFF",
+        "declare.observations": "OFF",
+        "declare.record-provenance": "MUST",
+        "correct.error-test": "OFF",
+        "correct.in-place": "OFF",
+        "correct.layer": "OFF",
+        "correct.record": "OFF",
+        "stance.documentary-purpose": "OFF",
+        "stance.critical-purpose": "MUST",
+        "stance.genetic-purpose": "OFF",
+        "stance.performance-purpose": "OFF",
+        "stance.portable-meaning": "MUST",
+        "read.documentary-detail": "OFF",
+        "read.unresolved-readings": "MUST",
+        "encode.bounded-defaults": "MUST",
+        "normalise.profile-policy": "MUST",
+        "declare.fidelity-contract": "MUST",
+        "declare.decision-record": "MUST",
+        "edition.source-assessment": "MUST",
+        "edition.establish-text": "MUST",
+        "edition.evidence-argument": "MUST",
+        "edition.apparatus": "MUST",
+        "edition.reading-view": "MUST",
+        "edition.genetic-states": "OFF",
+        "edition.performance-layer": "OFF",
+        "normalise.clef-equivalence": "MAY"
+      },
+      "aim_order": [
+        {
+          "rule": "stance.critical-purpose"
+        },
+        {
+          "rule": "stance.portable-meaning"
+        }
+      ],
+      "precedence": [
+        {
+          "over": "stance.faithful-reading",
+          "under": "stance.meaning-over-appearance",
+          "scope": "The older unbounded meaning-over-appearance rule is not adopted by this profile.",
+          "reason": "Use the explicitly scoped purpose and feature commitments instead; an inactive rule does not authorise a change."
+        },
+        {
+          "over": "read.source-language",
+          "under": "read.standard-instructions",
+          "scope": "Where original wording and a playback-oriented replacement differ.",
+          "reason": "Retain source wording or its documentary record; encoded playback instructions can be separate."
+        },
+        {
+          "over": "read.preserve-errors",
+          "under": "correct.in-place",
+          "scope": "The source-internal correction regime is not permission to make other editorial changes.",
+          "reason": "Documentary profiles retain errors; critical and practical profiles use their explicitly adopted editorial obligations."
+        }
+      ],
+      "scope": {
+        "encoding": {
+          "format": "mei",
+          "dialect": "MEI 5.1, MEI All customization with the required critical-apparatus, editorial, analysis and facsimile modules; project pins the distributed schema or an equivalent documented ODD. MEI Basic alone is not this binding.",
+          "accept_extensions": []
+        }
+      },
+      "commitments": [
+        {
+          "feature": "fmt.version-profile",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Bind the scholarly master to MEI 5.1 with the required modules; record the exact schema/ODD and applications.",
+          "recovery": "encoded",
+          "conditions": "Use the pinned MEI 5.1 All schema or an equivalent documented customization containing every adopted module; validate against that exact schema."
+        },
+        {
+          "feature": "fmt.metadata",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Record editorial aim, project scope, witnesses, encoding decisions, agents and revision history in the MEI header.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.source-description",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Describe and identify consulted witnesses and known unavailable evidence; distinguish work witnesses from contextual sources.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.critical-apparatus",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Use app/lem/rdg or an equivalent declared MEI apparatus pattern for distinct readings and source attribution. A preferred lemma is optional when no choice is justified.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.editorial-status",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Distinguish sic/corr, orig/reg and other supported editorial states where appropriate; source readings and editorial changes remain separate.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.gaps-damage",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Distinguish gap, unclear and supplied content as appropriate, including conjectural or estimated extent; preserve the basis for the distinction.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.responsibility",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Identify the source or responsible editor for readings, interventions and annotations through stable references.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.certainty",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Encode or annotate qualified readings and uncertainty; explain the evidence and alternatives instead of assigning unsupported numerical confidence.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.annotations",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Use annot for the argument, rejected alternatives, contextual parallels and links to external analysis. Do not replace structured musical variants by prose alone.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.persistent-addresses",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Use persistent xml:id values and versioned links between readings, source locations, commentary and derived views.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.facsimile-zones",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Link important contested or difficult passages to source surfaces/zones or other precise source-image locations.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.visual-accidental",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Distinguish the edited pitch and display policy from the accidentals attested in witnesses; retain material source differences through readings and editorial status.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.written-sounding",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "State written and sounding pitch conventions; preserve the evidence for any clef or transposition substitution.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.editorial-accidentals",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Distinguish brackets, parentheses or other editorial signs transmitted by a source from signs introduced by this edition. Record source and current editorial responsibility separately; typography alone is not attribution.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.lyrics-underlay",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Establish wording, language, syllabification and underlay with source attribution and material alternatives. Retain original source forms where the edited reading differs; a translation is a separately identified addition.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.beam-geometry",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain grouping from the reading adopted for the edited text and preserve materially different source groupings in the apparatus or documentary record. A change requires an explicit editorial reason; automatic regrouping by house style is not licensed because normalise.beam-grouping is OFF.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.stem-direction",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain source directions relevant to the adopted reading, especially voice distinctions. Explain any editorial alteration. Ordinary spacing can vary, but normalise.stem-placement is OFF and does not authorize wholesale automatic replacement.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.ornament-realization",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Establish and retain the written ornament sign or grace notation with relevant source alternatives. Playback is a separately identified interpretation rather than a substitute for the sign. Supplied execution advice belongs to a separately profiled performing view.",
+          "recovery": "encoded",
+          "conditions": "Use the declared MEI ornament/grace representation and check the actual renderer. A written ornament and a realized sequence of performed notes are distinct objects; renderer support for one does not establish the other."
+        },
+        {
+          "feature": "fmt.fingering",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Preserve source fingering and its attribution in the scholarly record. Explain inclusion, rejection or alteration in the edited score. New performance advice belongs to a separately profiled performing view linked to the critical text; it is not authorized merely by this native fingering capability.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.voice-dynamics",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain the dynamic sign and voice/staff attachment of the adopted reading, with materially different witness readings and uncertain attachments accessible in the apparatus.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.nested-tuplets",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain ratios, grouping, and materially significant displayed signs of adopted and variant readings. Do not change a musical duration to satisfy an engraver constraint.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.time-signature-symbol",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Establish the displayed signature without silently conflating common/cut-time and numeric forms; preserve interpretively relevant source distinctions.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.edition-selection",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Define how a reading score is selected from alternatives and editorial states; keep a stable link to the complete master.",
+          "recovery": "encoded",
+          "conditions": "Supply and verify a selection/rendering workflow that understands the adopted apparatus and editorial elements; a generic MEI renderer is insufficient evidence.",
+          "fallback": "Publish a checked reading score alongside the unflattened master and decision concordance if the viewer does not expose the apparatus."
+        },
+        {
+          "feature": "fmt.page-breaks",
+          "treatment": "normalise",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Permit a new reading layout while retaining useful source page/system references separately in the scholarly master.",
+          "recovery": "encoded",
+          "conditions": "Keep source breaks or facsimile links distinct from reading-view layout and check both in the actual workflow."
+        },
+        {
+          "feature": "fmt.exact-appearance",
+          "treatment": "preserve",
+          "route": "facsimile",
+          "requirement": "MUST",
+          "details": "Consult linked source images for documentary visual detail outside the edited-text commitments; no pixel-identical engraved edition is promised.",
+          "recovery": "source"
+        },
+        {
+          "feature": "fmt.corpus-analysis",
+          "treatment": "interpret",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Keep the comparison corpus/version, work list, exclusions, method or query, findings, exceptions and limits for arguments from other scores; link this record from the editorial annotation.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.validation",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Retain schema, editorial review and representative rendering/export reports. Record unresolved failures and the scope of actual tests.",
+          "recovery": "associated"
+        }
+      ],
+      "basis": {
+        "read.record-source-marks": "Proposed profile design: Record the source's own editorial marks. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "encode.real-objects": "Proposed profile design: Real objects, not drawings or text. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.page-geometry": "Proposed profile design: Page geometry and typography. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.record-provenance": "Proposed profile design: Record provenance. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.critical-purpose": "Proposed profile design: Comprehensive critical purpose. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.portable-meaning": "Proposed profile design: Declared musical meaning and portability. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.unresolved-readings": "Proposed profile design: Preserve uncertainty rather than manufacture certainty. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "encode.bounded-defaults": "Proposed profile design: Bound destination defaults by the profile. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.profile-policy": "Proposed profile design: Profile-bounded normalisation. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.fidelity-contract": "Proposed profile design: State practical fidelity commitments. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.decision-record": "Proposed profile design: Trace decisions and their evidence. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "edition.source-assessment": "Proposed profile design: Identify and assess the evidence. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "edition.establish-text": "Proposed profile design: Establish the edited text explicitly. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "edition.evidence-argument": "Proposed profile design: Make contextual and negative evidence inspectable. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "edition.apparatus": "Proposed profile design: Preserve readings in an intelligible apparatus. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "edition.reading-view": "Proposed profile design: Provide a usable reading view. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.clef-equivalence": "Proposed profile design: Declared clef and transposition substitution. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength."
+      }
+    },
+    "diplomatic-2026-11": {
+      "profile": "diplomatic-2026-11",
+      "title": "Diplomatic documentary transcription",
+      "status": "draft",
+      "role": "comparison",
+      "principles_version": "2026-12-05",
+      "summary": "A proposed maximal-detail documentary comparison: retain specified graphical and documentary distinctions with close facsimile correspondence, without treating interpretation as avoidable.",
+      "editorial": {
+        "aim": "Document one source at the finest declared practical level, including the position and character of signs that a normalised musical text would omit. This is a scoped diplomatic undertaking, not an unlimited promise to capture everything about an object.",
+        "evidence": "Use the identified document and its physical/image evidence. Record interpretation involved in reading it. Other evidence may explain a reading but cannot erase contrary document evidence.",
+        "interventions": "Retain source errors. Permit only registered, declared representational normalisations. Record uncertainty, unsupported marks and possible corrections in linked observations. A provisional display needed by software is labelled and is not an adopted emendation.",
+        "uncertainty": "Preserve ambiguity through MEI editorial states, alternatives, annotations and source-image locations. Where a sign cannot be identified as a musical object, retain its documentary evidence rather than forcing a nearest-endpoint or same-pitch reading.",
+        "text_policy": "Keep documentary transcription and any interpretive or cleartext reading distinguishable and aligned. Capturing deletions as present marks does not by itself establish a genetic sequence.",
+        "defaults": "Do not replace source beaming, stems, accidentals, spelling, lineation or significant placement merely with destination defaults. Rendered glyph shape may differ; facsimile links carry details outside structured notation.",
+        "recovery": "Preserve declared musical and documentary features in MEI and link them closely to the facsimile. Exact visual and material properties remain properties of the source/image; the profile must enumerate any properties not captured."
+      },
+      "literature": [
+        {
+          "key": "driscoll2006levels",
+          "relationship": "adaptation",
+          "note": "Adapt the detailed/diplomatic end of transcription practice to music while specifying individual features."
+        },
+        {
+          "key": "bw2023diplomatic",
+          "relationship": "adaptation",
+          "note": "Use the critique of apparently neutral diplomatic copying to make interpretive choices explicit."
+        },
+        {
+          "key": "bw2022annotated",
+          "relationship": "adaptation",
+          "note": "An annotated documentary view can supply marked clarification without correcting the source reading."
+        },
+        {
+          "key": "mei5Facsimiles",
+          "relationship": "documentation",
+          "note": "Use surfaces, zones and references for documentary alignment."
+        }
+      ],
+      "strengths": {
+        "stance.faithful-reading": "OFF",
+        "stance.meaning-over-appearance": "OFF",
+        "stance.judgement-stays-out": "OFF",
+        "stance.doubt-means-preserve": "OFF",
+        "read.preserve-distinctions": "MUST",
+        "read.consistency-by-equivalence": "MUST",
+        "read.preserve-errors": "MUST",
+        "read.record-source-marks": "MUST",
+        "read.transcribe-all-marks": "OFF",
+        "read.source-language": "MUST",
+        "read.standard-instructions": "OFF",
+        "read.composer-led-grouping": "OFF",
+        "read.ornaments-as-printed": "OFF",
+        "read.ambiguous-marks": "OFF",
+        "encode.real-objects": "MUST",
+        "encode.defaults-not-overrides": "OFF",
+        "encode.layout-as-data": "OFF",
+        "normalise.closed-list": "OFF",
+        "normalise.beam-grouping": "OFF",
+        "normalise.rest-grouping": "OFF",
+        "normalise.tuplet-brackets": "OFF",
+        "normalise.tremolo": "OFF",
+        "normalise.stem-placement": "OFF",
+        "normalise.accidental-conventions": "OFF",
+        "normalise.clef": "OFF",
+        "normalise.terms": "OFF",
+        "normalise.spread-words": "OFF",
+        "normalise.page-geometry": "OFF",
+        "declare.mark-additions": "OFF",
+        "declare.report-deviations": "OFF",
+        "declare.observations": "MUST",
+        "declare.record-provenance": "MUST",
+        "correct.error-test": "OFF",
+        "correct.in-place": "OFF",
+        "correct.layer": "OFF",
+        "correct.record": "OFF",
+        "stance.documentary-purpose": "MUST",
+        "stance.critical-purpose": "OFF",
+        "stance.genetic-purpose": "OFF",
+        "stance.performance-purpose": "OFF",
+        "stance.portable-meaning": "SHOULD",
+        "read.documentary-detail": "MUST",
+        "read.unresolved-readings": "MUST",
+        "encode.bounded-defaults": "MUST",
+        "normalise.profile-policy": "MUST",
+        "declare.fidelity-contract": "MUST",
+        "declare.decision-record": "MUST",
+        "edition.source-assessment": "OFF",
+        "edition.establish-text": "OFF",
+        "edition.evidence-argument": "OFF",
+        "edition.apparatus": "OFF",
+        "edition.reading-view": "OFF",
+        "edition.genetic-states": "OFF",
+        "edition.performance-layer": "OFF",
+        "normalise.clef-equivalence": "OFF"
+      },
+      "aim_order": [
+        {
+          "rule": "stance.documentary-purpose"
+        },
+        {
+          "rule": "stance.portable-meaning"
+        }
+      ],
+      "precedence": [
+        {
+          "over": "stance.faithful-reading",
+          "under": "stance.meaning-over-appearance",
+          "scope": "Neither older aim is adopted by this profile; the resolution is retained for registry compatibility.",
+          "reason": "The new documentary purpose and feature commitments define the practical undertaking; inactive rules do not authorize or require changes."
+        },
+        {
+          "over": "read.source-language",
+          "under": "read.standard-instructions",
+          "scope": "Where original wording and a playback-oriented replacement differ.",
+          "reason": "Retain source wording or its documentary record; encoded playback instructions can be separate."
+        },
+        {
+          "over": "read.preserve-errors",
+          "under": "correct.in-place",
+          "scope": "The source-internal correction regime is not permission to make other editorial changes.",
+          "reason": "Documentary profiles retain errors; critical and practical profiles use their explicitly adopted editorial obligations."
+        },
+        {
+          "over": "stance.documentary-purpose",
+          "under": "stance.portable-meaning",
+          "scope": "A required source distinction versus a convenient default.",
+          "reason": "Retain the distinction; portability governs only the presentation choices permitted by this profile."
+        }
+      ],
+      "scope": {
+        "encoding": {
+          "format": "mei",
+          "dialect": "MEI 5.1, MEI All customization with the required critical-apparatus, editorial, analysis and facsimile modules; project pins the distributed schema or an equivalent documented ODD. MEI Basic alone is not this binding.",
+          "accept_extensions": []
+        }
+      },
+      "commitments": [
+        {
+          "feature": "fmt.version-profile",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Use the declared MEI 5.1 scholarly customization.",
+          "recovery": "encoded",
+          "conditions": "Use the pinned MEI 5.1 All schema or an equivalent documented customization containing every adopted module; validate against that exact schema."
+        },
+        {
+          "feature": "fmt.written-sounding",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain source clefs, written pitches and evidenced transpositions without modernising the documentary view.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.visual-accidental",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain source accidental signs separately from interpreted sounding pitch.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.beam-geometry",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain source grouping, breaks and meaningful beam forms.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.stem-direction",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain source stem direction, including anomalous or inconsistent directions.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.spanner-geometry",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain identifiable spans and their documentary endpoints; link unresolved shapes to image evidence.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.lyrics-underlay",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain source spelling, language, segmentation and observed underlay, qualifying unclear relations.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.fingering",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain all source fingerings within the documentary scope, including inconsistent ones.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.editorial-status",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Distinguish source marks and errors from current annotations or supplied clarifications.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.certainty",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Qualify interpreted sign identities, attachments and ambiguous text; retain alternatives.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.gaps-damage",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Record visible gaps, damage and illegibility without silently supplying a reading.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.facsimile-zones",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Link encoded signs or meaningful groups to source image zones at the granularity declared by the project.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.source-description",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Record document identity, relevant physical features, hands and provenance, separating observation from inference.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.page-breaks",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain source page and system sequence and lineation.",
+          "recovery": "encoded",
+          "conditions": "Represent breaks and their facsimile relation explicitly; inspect the documentary viewer because not every renderer honors the data."
+        },
+        {
+          "feature": "fmt.exact-appearance",
+          "treatment": "preserve",
+          "route": "facsimile",
+          "requirement": "MUST",
+          "details": "Preserve the identified source image as the authority for exact marks, spacing, ink and other visible properties beyond encoded distinctions.",
+          "recovery": "source"
+        }
+      ],
+      "basis": {
+        "stance.faithful-reading": "Not adopted: the profile uses the explicitly bounded documentary purpose and feature commitments rather than this older rule and its broader assumptions.",
+        "read.preserve-distinctions": "Proposed profile design: Preserve the distinctions the source makes. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.consistency-by-equivalence": "Proposed profile design: Consistency means equivalence only. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.preserve-errors": "Proposed profile design: Source errors are preserved. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.record-source-marks": "Proposed profile design: Record the source's own editorial marks. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.source-language": "Proposed profile design: Keep the source language. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.composer-led-grouping": "Not adopted: the profile uses the explicitly bounded documentary purpose and feature commitments rather than this older rule and its broader assumptions.",
+        "encode.real-objects": "Proposed profile design: Real objects, not drawings or text. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.observations": "Proposed profile design: Observations. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.record-provenance": "Proposed profile design: Record provenance. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.documentary-purpose": "Proposed profile design: Source-documentary purpose. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.portable-meaning": "Proposed profile design: Declared musical meaning and portability. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.documentary-detail": "Proposed profile design: Declare and retain documentary detail. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.unresolved-readings": "Proposed profile design: Preserve uncertainty rather than manufacture certainty. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "encode.bounded-defaults": "Proposed profile design: Bound destination defaults by the profile. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.profile-policy": "Proposed profile design: Profile-bounded normalisation. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.fidelity-contract": "Proposed profile design: State practical fidelity commitments. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.decision-record": "Proposed profile design: Trace decisions and their evidence. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength."
+      }
+    },
+    "documentary-2026-11": {
+      "profile": "documentary-2026-11",
+      "title": "Source-documentary transcription",
+      "status": "draft",
+      "role": "primary",
+      "principles_version": "2026-12-05",
+      "summary": "A single identified source as close as reasonably possible in MusicXML 4.0, with bounded defaults and explicit associated records for unsupported detail.",
+      "editorial": {
+        "aim": "Represent one identified source, including its errors and editorial marks, as closely as the named format and a declared practicable workflow permit. This is documentary in purpose, not a claim of an exact facsimile or exhaustive diplomatic transcription.",
+        "evidence": "The designated source and declared notational conventions establish the transcription. Other witnesses or works can inform an observation but cannot silently replace its reading. Identify source edition or manuscript, file, pages and image versions.",
+        "interventions": "Retain source errors. Permit only registered, declared representational normalisations. Record uncertainty, unsupported marks and possible corrections in linked observations. A provisional display needed by software is labelled and is not an adopted emendation.",
+        "uncertainty": "Preserve ambiguity through alternatives, qualification and source locations; use a stable associated record where MusicXML cannot express it. Do not force nearest-endpoint or same-pitch heuristics to settle disputed readings.",
+        "text_policy": "One source reading is the documentary object. An independently corrected or critically selected text is a separate product with its own policy and link to the source version.",
+        "defaults": "Allow font, ordinary spacing, page geometry and equivalent rendering defaults under normalise.page-geometry. Retain specified stems, beam groups, source accidental signs, wording, fingering and source breaks as data where representable. Check the chosen exporter does not erase them.",
+        "recovery": "The commitments identify native values, associated records and facsimile-only detail separately. The encoding alone does not reconstruct the page image, and a declaration of a normalisation does not reconstruct discarded values. Keep source images or stable versioned source references available."
+      },
+      "literature": [
+        {
+          "key": "driscoll2006levels",
+          "relationship": "adaptation",
+          "note": "Adapt the feature-specific account of transcription levels to musical notation; documentary is a purpose, not a universally fixed level."
+        },
+        {
+          "key": "bw2022annotated",
+          "relationship": "adaptation",
+          "note": "Source errors and evidence remain inspectable; the present pragmatic MusicXML binding does not reproduce Beethovens Werkstatt methodology."
+        },
+        {
+          "key": "musicxml4Supports",
+          "relationship": "documentation",
+          "note": "Use encoding support declarations and check actual software behavior."
+        },
+        {
+          "key": "teiNormalization",
+          "relationship": "comparison",
+          "note": "Distinguish a declared normalisation policy from instance-level preservation of original values."
+        }
+      ],
+      "strengths": {
+        "stance.faithful-reading": "OFF",
+        "stance.meaning-over-appearance": "OFF",
+        "stance.judgement-stays-out": "OFF",
+        "stance.doubt-means-preserve": "OFF",
+        "read.preserve-distinctions": "MUST",
+        "read.consistency-by-equivalence": "MUST",
+        "read.preserve-errors": "MUST",
+        "read.record-source-marks": "MUST",
+        "read.transcribe-all-marks": "OFF",
+        "read.source-language": "MUST",
+        "read.standard-instructions": "OFF",
+        "read.composer-led-grouping": "OFF",
+        "read.ornaments-as-printed": "OFF",
+        "read.ambiguous-marks": "OFF",
+        "encode.real-objects": "MUST",
+        "encode.defaults-not-overrides": "OFF",
+        "encode.layout-as-data": "OFF",
+        "normalise.closed-list": "OFF",
+        "normalise.beam-grouping": "OFF",
+        "normalise.rest-grouping": "OFF",
+        "normalise.tuplet-brackets": "OFF",
+        "normalise.tremolo": "OFF",
+        "normalise.stem-placement": "OFF",
+        "normalise.accidental-conventions": "OFF",
+        "normalise.clef": "OFF",
+        "normalise.terms": "OFF",
+        "normalise.spread-words": "OFF",
+        "normalise.page-geometry": "SHOULD",
+        "declare.mark-additions": "OFF",
+        "declare.report-deviations": "OFF",
+        "declare.observations": "MUST",
+        "declare.record-provenance": "MUST",
+        "correct.error-test": "OFF",
+        "correct.in-place": "OFF",
+        "correct.layer": "OFF",
+        "correct.record": "OFF",
+        "stance.documentary-purpose": "MUST",
+        "stance.critical-purpose": "OFF",
+        "stance.genetic-purpose": "OFF",
+        "stance.performance-purpose": "OFF",
+        "stance.portable-meaning": "SHOULD",
+        "read.documentary-detail": "MUST",
+        "read.unresolved-readings": "MUST",
+        "encode.bounded-defaults": "MUST",
+        "normalise.profile-policy": "MUST",
+        "declare.fidelity-contract": "MUST",
+        "declare.decision-record": "MUST",
+        "edition.source-assessment": "OFF",
+        "edition.establish-text": "OFF",
+        "edition.evidence-argument": "OFF",
+        "edition.apparatus": "OFF",
+        "edition.reading-view": "OFF",
+        "edition.genetic-states": "OFF",
+        "edition.performance-layer": "OFF",
+        "normalise.clef-equivalence": "OFF"
+      },
+      "aim_order": [
+        {
+          "rule": "stance.documentary-purpose"
+        },
+        {
+          "rule": "stance.portable-meaning"
+        }
+      ],
+      "precedence": [
+        {
+          "over": "stance.faithful-reading",
+          "under": "stance.meaning-over-appearance",
+          "scope": "Neither older aim is adopted by this profile; the resolution is retained for registry compatibility.",
+          "reason": "The new documentary purpose and feature commitments define the practical undertaking; inactive rules do not authorize or require changes."
+        },
+        {
+          "over": "read.source-language",
+          "under": "read.standard-instructions",
+          "scope": "Where original wording and a playback-oriented replacement differ.",
+          "reason": "Retain source wording or its documentary record; encoded playback instructions can be separate."
+        },
+        {
+          "over": "read.preserve-errors",
+          "under": "correct.in-place",
+          "scope": "The source-internal correction regime is not permission to make other editorial changes.",
+          "reason": "Documentary profiles retain errors; critical and practical profiles use their explicitly adopted editorial obligations."
+        },
+        {
+          "over": "stance.documentary-purpose",
+          "under": "stance.portable-meaning",
+          "scope": "A required source distinction versus a convenient default.",
+          "reason": "Retain the distinction; portability governs only the presentation choices permitted by this profile."
+        }
+      ],
+      "scope": {
+        "encoding": {
+          "format": "musicxml",
+          "dialect": "MusicXML 4.0 score-partwise or score-timewise; no private semantic extension. The project pins application/exporter versions, support declarations and import/export settings.",
+          "accept_extensions": []
+        }
+      },
+      "commitments": [
+        {
+          "feature": "fmt.version-profile",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Use MusicXML 4.0 and record application versions, support declarations and settings in the project provenance.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.written-sounding",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain written pitch, clefs and transposition separately; do not resolve an ambiguous octave by silently changing notes.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.visual-accidental",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Encode the effective pitch and the accidental actually printed, including source courtesy or cancelling signs; default accidentals cannot stand in for that evidence.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.time-signature-symbol",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain the source distinction between common time, cut time and numeric signatures.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.phrase-slur-tie",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Encode identified ties and slurs as distinct objects. Analytical phrase meaning beyond MusicXML tie/slur semantics is recorded separately.",
+          "recovery": "encoded",
+          "conditions": "Tie and slur meaning must be established; numbered spans, notation and playback ties are handled explicitly. Do not infer phrase semantics from a rendered slur.",
+          "fallback": "Keep unresolved identity or endpoints in the associated uncertainty record, with source image location."
+        },
+        {
+          "feature": "fmt.beam-geometry",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain source beam grouping, including meaningful cross-beat groups; ordinary engraving geometry may vary.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.stem-direction",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain source stem directions where observable and representable, especially where they distinguish voices; do not overwrite them wholesale with application defaults.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.nested-tuplets",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain tuplet ratios, grouping and displayed numbers or brackets; distinguish missing signs from generated display defaults.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.lyrics-underlay",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain wording, language, syllabification, elisions and assignment to musical events; report unclear underlay.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.voice-dynamics",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain the source dynamic and its voice or staff attachment.",
+          "recovery": "encoded",
+          "conditions": "Use the appropriate voice/staff association and test the chosen application rendering and playback treatment separately.",
+          "fallback": "If attachment cannot survive the chosen workflow, record it by stable event and source location and amend the declared route before delivery."
+        },
+        {
+          "feature": "fmt.cross-staff",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain cross-staff assignment and beam relations as musical data; inspect importer/exporter results.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.fingering",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain fingering actually present in the source; do not supply new fingerings in the documentary text.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.page-breaks",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Record source system and page breaks as source-layout data while allowing the reading view to reflow.",
+          "recovery": "encoded",
+          "conditions": "Use explicit print/new-system/new-page information and check that the exporter retains it; a renderer need not reproduce source spacing.",
+          "fallback": "Keep a source-page concordance if rendering ignores the breaks; do not claim exact source pagination for a reflowed view."
+        },
+        {
+          "feature": "fmt.editorial-accidentals",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Preserve the source brackets, parentheses or other editorial accidental status and distinguish them from marks added by the current project.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.editorial-status",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Record source errors, proposed corrections and any representational additions with source/encoded readings and decision types. The documentary text retains the source error.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.certainty",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Record alternative readings, confidence explanations and unresolved attachments by stable musical and source locations.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.gaps-damage",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Record missing or illegible content, its extent where known, and the evidence location; do not silently supply music.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.persistent-addresses",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Assign stable MusicXML IDs where supported and maintain a versioned event-to-source concordance.",
+          "recovery": "encoded",
+          "conditions": "Use the MusicXML 4.0 elements permitting IDs; verify uniqueness and preservation through the actual exporter.",
+          "fallback": "Keep a versioned external concordance for objects without native IDs or a changed export."
+        },
+        {
+          "feature": "fmt.source-description",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Identify the source, pages, source-image version, transcriber, reviewer and access limitations in the associated project record.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.exact-appearance",
+          "treatment": "preserve",
+          "route": "facsimile",
+          "requirement": "MUST",
+          "details": "Retain or link the identified source image as the reference for exact visual details; MusicXML is not promised to reproduce its page image.",
+          "recovery": "source"
+        }
+      ],
+      "basis": {
+        "stance.faithful-reading": "Not adopted: the profile uses the explicitly bounded documentary purpose and feature commitments rather than this older rule and its broader assumptions.",
+        "read.preserve-distinctions": "Proposed profile design: Preserve the distinctions the source makes. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.consistency-by-equivalence": "Proposed profile design: Consistency means equivalence only. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.preserve-errors": "Proposed profile design: Source errors are preserved. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.record-source-marks": "Proposed profile design: Record the source's own editorial marks. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.source-language": "Proposed profile design: Keep the source language. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.composer-led-grouping": "Not adopted: the profile uses the explicitly bounded documentary purpose and feature commitments rather than this older rule and its broader assumptions.",
+        "encode.real-objects": "Proposed profile design: Real objects, not drawings or text. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.page-geometry": "Proposed profile design: Page geometry and typography. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.observations": "Proposed profile design: Observations. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.record-provenance": "Proposed profile design: Record provenance. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.documentary-purpose": "Proposed profile design: Source-documentary purpose. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.portable-meaning": "Proposed profile design: Declared musical meaning and portability. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.documentary-detail": "Proposed profile design: Declare and retain documentary detail. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.unresolved-readings": "Proposed profile design: Preserve uncertainty rather than manufacture certainty. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "encode.bounded-defaults": "Proposed profile design: Bound destination defaults by the profile. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.profile-policy": "Proposed profile design: Profile-bounded normalisation. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.fidelity-contract": "Proposed profile design: State practical fidelity commitments. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.decision-record": "Proposed profile design: Trace decisions and their evidence. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength."
+      }
+    },
+    "genetic-2026-11": {
+      "profile": "genetic-2026-11",
+      "title": "Genetic and process edition",
+      "status": "draft",
+      "role": "comparison",
+      "principles_version": "2026-12-05",
+      "summary": "A proposed genetic edition preserving revision evidence and distinct text states, with aligned documentary and cleartext views.",
+      "editorial": {
+        "aim": "Investigate how a musical text developed, including alternative and abandoned states, rather than only presenting a chosen final text.",
+        "evidence": "Assess manuscripts, sketches, revisions and related witnesses within a declared scope. Document physical evidence for additions, deletions, hands and layers separately from inferred chronology.",
+        "interventions": "Identify and interpret text states and revision acts. Reconstruct a cleartext state only with an explicit hypothesis and evidence; do not silently complete gaps or force a total ordering where only partial relations are known.",
+        "uncertainty": "Qualify state boundaries, reading, authorship and temporal sequence. Preserve alternative reconstructions and distinguish observed material evidence from genetic inference.",
+        "text_policy": "Maintain documentary evidence and explicitly identified text states. A normalized cleartext view makes one state legible and remains linked to the evidence and other states; it is not a replacement for the complete genetic representation.",
+        "defaults": "Allow readable defaults in separately labelled cleartext views. The documentary layer retains or links relevant layout, deletions, additions and writing features; changes of view do not erase process evidence.",
+        "recovery": "The master retains the declared revision acts and state relationships with source links. Cleartext views alone do not recover the process. Physical features outside the declared encoding require the facsimile or original document."
+      },
+      "literature": [
+        {
+          "key": "bwGenetic",
+          "relationship": "adaptation",
+          "note": "Adapt the investigation of compositional development and its evidence, not a highest-fidelity ranking."
+        },
+        {
+          "key": "bw2022cleartext",
+          "relationship": "adaptation",
+          "note": "Cleartext is an interpretive view of a specified text state with documentary links."
+        },
+        {
+          "key": "bw2022annotated",
+          "relationship": "adaptation",
+          "note": "Documentary and annotated views help expose the basis of an interpretation."
+        },
+        {
+          "key": "mei5Scholarly",
+          "relationship": "documentation",
+          "note": "Genetic and editorial elements support additions, deletions and related states."
+        }
+      ],
+      "strengths": {
+        "stance.faithful-reading": "OFF",
+        "stance.meaning-over-appearance": "OFF",
+        "stance.judgement-stays-out": "OFF",
+        "stance.doubt-means-preserve": "OFF",
+        "read.preserve-distinctions": "OFF",
+        "read.consistency-by-equivalence": "OFF",
+        "read.preserve-errors": "OFF",
+        "read.record-source-marks": "OFF",
+        "read.transcribe-all-marks": "OFF",
+        "read.source-language": "OFF",
+        "read.standard-instructions": "OFF",
+        "read.composer-led-grouping": "OFF",
+        "read.ornaments-as-printed": "OFF",
+        "read.ambiguous-marks": "OFF",
+        "encode.real-objects": "MUST",
+        "encode.defaults-not-overrides": "OFF",
+        "encode.layout-as-data": "OFF",
+        "normalise.closed-list": "OFF",
+        "normalise.beam-grouping": "OFF",
+        "normalise.rest-grouping": "OFF",
+        "normalise.tuplet-brackets": "OFF",
+        "normalise.tremolo": "OFF",
+        "normalise.stem-placement": "OFF",
+        "normalise.accidental-conventions": "OFF",
+        "normalise.clef": "OFF",
+        "normalise.terms": "OFF",
+        "normalise.spread-words": "OFF",
+        "normalise.page-geometry": "SHOULD",
+        "declare.mark-additions": "OFF",
+        "declare.report-deviations": "OFF",
+        "declare.observations": "OFF",
+        "declare.record-provenance": "MUST",
+        "correct.error-test": "OFF",
+        "correct.in-place": "OFF",
+        "correct.layer": "OFF",
+        "correct.record": "OFF",
+        "stance.documentary-purpose": "OFF",
+        "stance.critical-purpose": "OFF",
+        "stance.genetic-purpose": "MUST",
+        "stance.performance-purpose": "OFF",
+        "stance.portable-meaning": "SHOULD",
+        "read.documentary-detail": "MUST",
+        "read.unresolved-readings": "MUST",
+        "encode.bounded-defaults": "MUST",
+        "normalise.profile-policy": "MUST",
+        "declare.fidelity-contract": "MUST",
+        "declare.decision-record": "MUST",
+        "edition.source-assessment": "MUST",
+        "edition.establish-text": "OFF",
+        "edition.evidence-argument": "MUST",
+        "edition.apparatus": "OFF",
+        "edition.reading-view": "OFF",
+        "edition.genetic-states": "MUST",
+        "edition.performance-layer": "OFF",
+        "normalise.clef-equivalence": "OFF"
+      },
+      "aim_order": [
+        {
+          "rule": "stance.genetic-purpose"
+        },
+        {
+          "rule": "stance.portable-meaning"
+        }
+      ],
+      "precedence": [
+        {
+          "over": "stance.faithful-reading",
+          "under": "stance.meaning-over-appearance",
+          "scope": "The older unbounded meaning-over-appearance rule is not adopted by this profile.",
+          "reason": "Use the explicitly scoped purpose and feature commitments instead; an inactive rule does not authorise a change."
+        },
+        {
+          "over": "read.source-language",
+          "under": "read.standard-instructions",
+          "scope": "Where original wording and a playback-oriented replacement differ.",
+          "reason": "Retain source wording or its documentary record; encoded playback instructions can be separate."
+        },
+        {
+          "over": "read.preserve-errors",
+          "under": "correct.in-place",
+          "scope": "The source-internal correction regime is not permission to make other editorial changes.",
+          "reason": "Documentary profiles retain errors; critical and practical profiles use their explicitly adopted editorial obligations."
+        }
+      ],
+      "scope": {
+        "encoding": {
+          "format": "mei",
+          "dialect": "MEI 5.1, MEI All customization with the required critical-apparatus, editorial, analysis and facsimile modules; project pins the distributed schema or an equivalent documented ODD. MEI Basic alone is not this binding.",
+          "accept_extensions": []
+        }
+      },
+      "commitments": [
+        {
+          "feature": "fmt.version-profile",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Use the MEI 5.1 scholarly customization with genetic, editorial and facsimile modules.",
+          "recovery": "encoded",
+          "conditions": "Use the pinned MEI 5.1 All schema or an equivalent documented customization containing every adopted module; validate against that exact schema."
+        },
+        {
+          "feature": "fmt.source-description",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Describe the witnesses, physical evidence, hands and relevant provenance.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.genetic-editing",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Represent additions, deletions, substitutions and document states, distinguishing visible revision evidence from inferred acts and order.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.diplomatic-normalized",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Keep documentary, annotated and cleartext views of identified states aligned and explicitly labelled.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.critical-apparatus",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Record alternative state readings or reconstructions without asserting a preferred lemma where none is justified.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.annotations",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Explain state identification, sequence hypotheses and competing interpretations.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.certainty",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "State uncertain reading, agency and temporal relations rather than forcing a complete sequence.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.responsibility",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Attribute encoded observations and interpretive reconstructions separately.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.facsimile-zones",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Link revision acts and state readings to the relevant image regions.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.persistent-addresses",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Give states, revisions, musical objects and annotations stable identifiers.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.gaps-damage",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Represent unreadable, damaged and supplied content with distinct status.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.exact-appearance",
+          "treatment": "preserve",
+          "route": "facsimile",
+          "requirement": "MUST",
+          "details": "Retain the source image for visible details not fully represented by the genetic encoding.",
+          "recovery": "source"
+        },
+        {
+          "feature": "fmt.edition-selection",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Provide a declared selection of a particular state for any cleartext reading view.",
+          "recovery": "encoded",
+          "conditions": "The selection/rendering workflow must implement the encoded state model and distinguish editorial reconstruction from attested content.",
+          "fallback": "Publish checked static cleartext views with state IDs and source links where an interactive renderer cannot do so."
+        }
+      ],
+      "basis": {
+        "encode.real-objects": "Proposed profile design: Real objects, not drawings or text. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.page-geometry": "Proposed profile design: Page geometry and typography. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.record-provenance": "Proposed profile design: Record provenance. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.genetic-purpose": "Proposed profile design: Genetic purpose. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.portable-meaning": "Proposed profile design: Declared musical meaning and portability. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.documentary-detail": "Proposed profile design: Declare and retain documentary detail. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.unresolved-readings": "Proposed profile design: Preserve uncertainty rather than manufacture certainty. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "encode.bounded-defaults": "Proposed profile design: Bound destination defaults by the profile. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.profile-policy": "Proposed profile design: Profile-bounded normalisation. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.fidelity-contract": "Proposed profile design: State practical fidelity commitments. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.decision-record": "Proposed profile design: Trace decisions and their evidence. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "edition.source-assessment": "Proposed profile design: Identify and assess the evidence. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "edition.evidence-argument": "Proposed profile design: Make contextual and negative evidence inspectable. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "edition.genetic-states": "Proposed profile design: Distinguish document states and revision acts. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength."
+      }
+    },
+    "openscore-2026-11": {
+      "profile": "openscore-2026-11",
+      "title": "OpenScore-inspired limited-correction comparison (draft)",
+      "status": "draft",
+      "principles_version": "2026-12-05",
+      "basis": {
+        "stance.faithful-reading": "Paper abstract: the secondary aim is to limit editorial interventions, copying sources directly; OpenScore copies a source as directly as possible.",
+        "stance.meaning-over-appearance": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "stance.judgement-stays-out": "Draft design choice: no editorial decisions except global ones such as a separate staff for each instrument.",
+        "read.preserve-errors": "Paper abstract: changes are made only in the case of clear errors.",
+        "correct.in-place": "Paper abstract: clear errors are corrected in the edition itself.",
+        "correct.layer": "No separate corrections layer is described for OpenScore.",
+        "encode.defaults-not-overrides": "Paper plan, table of choices: presentation follows MuseScore defaults and a template.",
+        "declare.record-provenance": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "stance.portable-meaning": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "read.documentary-detail": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "read.unresolved-readings": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "encode.bounded-defaults": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "normalise.profile-policy": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "declare.fidelity-contract": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "declare.decision-record": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "normalise.clef-equivalence": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "normalise.closed-list": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "read.transcribe-all-marks": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "declare.report-deviations": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "read.ambiguous-marks": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "normalise.clef": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence."
+      },
+      "strengths": {
+        "stance.faithful-reading": "SHOULD",
+        "stance.meaning-over-appearance": "OFF",
+        "stance.judgement-stays-out": "MUST",
+        "stance.doubt-means-preserve": "MUST",
+        "read.preserve-distinctions": "MUST",
+        "read.consistency-by-equivalence": "MUST",
+        "read.preserve-errors": "SHOULD",
+        "read.record-source-marks": "MUST",
+        "read.transcribe-all-marks": "OFF",
+        "read.ambiguous-marks": "OFF",
+        "read.source-language": "MUST",
+        "read.standard-instructions": "MUST",
+        "read.composer-led-grouping": "SHOULD",
+        "read.ornaments-as-printed": "MUST",
+        "encode.real-objects": "MUST",
+        "encode.defaults-not-overrides": "MUST",
+        "encode.layout-as-data": "SHOULD",
+        "normalise.closed-list": "OFF",
+        "normalise.beam-grouping": "MUST",
+        "normalise.rest-grouping": "MUST",
+        "normalise.tuplet-brackets": "MUST",
+        "normalise.tremolo": "MAY",
+        "normalise.stem-placement": "MUST",
+        "normalise.accidental-conventions": "MUST",
+        "normalise.clef": "OFF",
+        "normalise.terms": "SHOULD",
+        "normalise.spread-words": "MUST",
+        "normalise.page-geometry": "MUST",
+        "declare.mark-additions": "MUST",
+        "declare.report-deviations": "OFF",
+        "declare.observations": "MUST",
+        "declare.record-provenance": "MUST",
+        "correct.error-test": "MUST",
+        "correct.in-place": "MUST",
+        "correct.layer": "OFF",
+        "correct.record": "MUST",
+        "stance.documentary-purpose": "OFF",
+        "stance.critical-purpose": "OFF",
+        "stance.genetic-purpose": "OFF",
+        "stance.performance-purpose": "OFF",
+        "stance.portable-meaning": "MUST",
+        "read.documentary-detail": "MUST",
+        "read.unresolved-readings": "MUST",
+        "encode.bounded-defaults": "MUST",
+        "normalise.profile-policy": "MUST",
+        "declare.fidelity-contract": "MUST",
+        "declare.decision-record": "MUST",
+        "edition.source-assessment": "OFF",
+        "edition.establish-text": "OFF",
+        "edition.evidence-argument": "OFF",
+        "edition.apparatus": "OFF",
+        "edition.reading-view": "OFF",
+        "edition.genetic-states": "OFF",
+        "edition.performance-layer": "OFF",
+        "normalise.clef-equivalence": "SHOULD"
+      },
+      "aim_order": [
+        {
+          "rule": "stance.portable-meaning",
+          "note": "Within the declared feature and recovery commitments."
+        },
+        {
+          "rule": "stance.faithful-reading"
+        },
+        {
+          "rule": "stance.judgement-stays-out"
+        }
+      ],
+      "precedence": [
+        {
+          "over": "stance.faithful-reading",
+          "under": "stance.meaning-over-appearance",
+          "scope": "The older meaning-over-appearance rule is not adopted.",
+          "reason": "Its unbounded report/recovery dependency is replaced by explicit profile commitments."
+        },
+        {
+          "over": "read.standard-instructions",
+          "under": "read.source-language",
+          "scope": "Instructions that have a standard encoding in the tool.",
+          "reason": "Standard entries drive playback, part extraction and export."
+        },
+        {
+          "over": "correct.in-place",
+          "under": "read.preserve-errors",
+          "scope": "Source errors that pass correct.error-test.",
+          "reason": "A clear error is corrected; every other error stays as printed, and read.preserve-errors still applies to it."
+        },
+        {
+          "over": "stance.portable-meaning",
+          "under": "stance.faithful-reading",
+          "scope": "Only the expressly adopted normalization rules, with their declared recovery limits.",
+          "reason": "This pragmatic comparison accepts specified graphical changes while retaining the source-based textual policy."
+        }
+      ],
+      "scope": {
+        "encoding": {
+          "format": "musescore",
+          "dialect": "MuseScore 4 native project (MSCZ/MSCX), documented 4.x workflows.",
+          "accept_extensions": []
+        }
+      },
+      "role": "comparison",
+      "summary": "A migrated comparison preserving the earlier pragmatic normalization policy and narrow source-internal correction regime; this is a draft design, not an endorsed current project policy.",
+      "editorial": {
+        "aim": "Illustrate a limited-correction position informed by OpenScore practice: a useful source-based score, with clearly justified source-internal corrections. This is not a description of every current OpenScore corpus.",
+        "evidence": "The identified source and its own notational conventions and internal parallels govern the narrow correction test. Evidence from other scores can be observed but does not meet that test by itself.",
+        "interventions": "Apply the declared normalization menu and make source-internal clear-error corrections in place only where both test conditions are documented. Broader editorial reconstruction needs a different profile.",
+        "uncertainty": "Do not turn the earlier nearest-endpoint heuristic into certainty. Record alternatives and any provisional display realization through read.unresolved-readings. The unique minimal correction condition still requires reviewer judgement and documentation.",
+        "text_policy": "A single source remains the textual basis; presentation is standardized according to the listed rules. This is less documentary in graphical detail than the primary documentary profile.",
+        "defaults": "Permit the earlier beam/rest/tuplet/stem/accidental/wording normalizations as explicitly listed. Known clef substitutions follow normalise.clef-equivalence; ambiguous octave changes are not silently resolved.",
+        "recovery": "Do not claim complete reconstruction from the normalized file. Original graphical details normally require the identified source; specific corrections retain before/after readings in their record. Each omitted category and any missing associated data is declared."
+      },
+      "literature": [
+        {
+          "key": "teiNormalization",
+          "relationship": "comparison",
+          "note": "A global normalization policy does not retain original values automatically."
+        },
+        {
+          "key": "driscoll2006levels",
+          "relationship": "comparison",
+          "note": "The practical level of transcription is specified feature by feature."
+        },
+        {
+          "key": "openscoreQuartets2023",
+          "relationship": "comparison",
+          "note": "The quartet project discusses more substantial intervention; this limited-correction comparison does not represent its full policy."
+        }
+      ],
+      "commitments": [
+        {
+          "feature": "fmt.version-profile",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Identify the actual MuseScore 4 build and template used by an adopting project; the historic policy reconstruction does not itself fix a software build.",
+          "recovery": "encoded",
+          "conditions": "Pin the native format and exporter workflow for the project and verify behavior in that build."
+        },
+        {
+          "feature": "fmt.written-sounding",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain musical pitch and record known clef/transposition substitutions.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.visual-accidental",
+          "treatment": "normalise",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Apply the declared accidental display defaults while preserving effective pitch; source-specific display choices may require source consultation.",
+          "recovery": "encoded",
+          "conditions": "Distinguish pitch alteration, displayed cautionaries and accidental bracket state in the tested native workflow."
+        },
+        {
+          "feature": "fmt.stem-direction",
+          "treatment": "normalise",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Use the declared default stem-direction policy.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.beam-geometry",
+          "treatment": "normalise",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Apply default grouping except where the source grouping has musical meaning or remains uncertain.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.fingering",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain fingerings printed in the source; this limited-correction comparison does not authorize new performance guidance.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.editorial-status",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Record each correction with source reading, corrected reading and the evidence for both clear-error-test conditions.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.certainty",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Record unresolved readings and alternatives separately from any provisional display.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.page-breaks",
+          "treatment": "normalise",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain useful source breaks as data while allowing default page geometry and the declared template.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.exact-appearance",
+          "treatment": "preserve",
+          "route": "facsimile",
+          "requirement": "MUST",
+          "details": "Consult the source image for original graphical values not retained by the practical output.",
+          "recovery": "source"
+        }
+      ]
+    },
+    "performing-2026-11": {
+      "profile": "performing-2026-11",
+      "title": "Attributed performance layer",
+      "status": "draft",
+      "role": "comparison",
+      "principles_version": "2026-12-05",
+      "summary": "A proposed performing version with separable and attributed guidance, preserving access to the named underlying source or critical text.",
+      "editorial": {
+        "aim": "Make a named musical text usable for a defined performance purpose through explicit, attributable guidance or realization. Practical layout by itself does not make a critical edition a performing edition.",
+        "evidence": "Identify the underlying source or critical edition and its version. Explain the historical, technical, pedagogical or performer-specific basis of additions; do not present performance advice as documentary evidence.",
+        "interventions": "Supply fingerings, bowings, realizations, translations or other declared guidance in a separately identifiable layer or linked marked version. Adaptations changing musical substance require an explicit purpose and record.",
+        "uncertainty": "Present realizations as proposals, retain alternatives where useful and distinguish editorial preference from necessity. Do not hide unresolved problems in the underlying text through a convenient performing solution.",
+        "text_policy": "Keep the unmarked underlying text available. Mark or otherwise distinguish practical additions, and identify their responsible editor or performer. A performing version need not reopen the whole source criticism of a well-identified base edition.",
+        "defaults": "Allow ordinary readable engraving, spacing and page-turn choices for the intended use. Record template and tool versions. Added music or instructions are editorial guidance rather than formatting defaults.",
+        "recovery": "Retain the pinned underlying score plus a marked version and an addressable change/guidance record. Where native format layers cannot separate them reliably, use linked files; do not promise that an exported part alone can recover the base."
+      },
+      "literature": [
+        {
+          "key": "henleUrtext",
+          "relationship": "adaptation",
+          "note": "Marked and unmarked parts, attributable fingerings and separable performance overlays motivate this comparison."
+        },
+        {
+          "key": "ballinLieder",
+          "relationship": "adaptation",
+          "note": "An example of explicitly signalled ornament execution suggestions informed by historical practice."
+        },
+        {
+          "key": "musescoreMusicXML",
+          "relationship": "documentation",
+          "note": "Import/export settings can change appearance and require workflow checks."
+        }
+      ],
+      "strengths": {
+        "stance.faithful-reading": "OFF",
+        "stance.meaning-over-appearance": "OFF",
+        "stance.judgement-stays-out": "OFF",
+        "stance.doubt-means-preserve": "OFF",
+        "read.preserve-distinctions": "OFF",
+        "read.consistency-by-equivalence": "OFF",
+        "read.preserve-errors": "OFF",
+        "read.record-source-marks": "OFF",
+        "read.transcribe-all-marks": "OFF",
+        "read.source-language": "OFF",
+        "read.standard-instructions": "OFF",
+        "read.composer-led-grouping": "OFF",
+        "read.ornaments-as-printed": "OFF",
+        "read.ambiguous-marks": "OFF",
+        "encode.real-objects": "MUST",
+        "encode.defaults-not-overrides": "OFF",
+        "encode.layout-as-data": "OFF",
+        "normalise.closed-list": "OFF",
+        "normalise.beam-grouping": "OFF",
+        "normalise.rest-grouping": "OFF",
+        "normalise.tuplet-brackets": "OFF",
+        "normalise.tremolo": "OFF",
+        "normalise.stem-placement": "OFF",
+        "normalise.accidental-conventions": "OFF",
+        "normalise.clef": "OFF",
+        "normalise.terms": "OFF",
+        "normalise.spread-words": "OFF",
+        "normalise.page-geometry": "MUST",
+        "declare.mark-additions": "OFF",
+        "declare.report-deviations": "OFF",
+        "declare.observations": "OFF",
+        "declare.record-provenance": "MUST",
+        "correct.error-test": "OFF",
+        "correct.in-place": "OFF",
+        "correct.layer": "OFF",
+        "correct.record": "OFF",
+        "stance.documentary-purpose": "OFF",
+        "stance.critical-purpose": "OFF",
+        "stance.genetic-purpose": "OFF",
+        "stance.performance-purpose": "MUST",
+        "stance.portable-meaning": "MUST",
+        "read.documentary-detail": "OFF",
+        "read.unresolved-readings": "MUST",
+        "encode.bounded-defaults": "MUST",
+        "normalise.profile-policy": "MUST",
+        "declare.fidelity-contract": "MUST",
+        "declare.decision-record": "MUST",
+        "edition.source-assessment": "OFF",
+        "edition.establish-text": "OFF",
+        "edition.evidence-argument": "OFF",
+        "edition.apparatus": "OFF",
+        "edition.reading-view": "OFF",
+        "edition.genetic-states": "OFF",
+        "edition.performance-layer": "MUST",
+        "normalise.clef-equivalence": "OFF"
+      },
+      "aim_order": [
+        {
+          "rule": "stance.performance-purpose"
+        },
+        {
+          "rule": "stance.portable-meaning"
+        }
+      ],
+      "precedence": [
+        {
+          "over": "stance.faithful-reading",
+          "under": "stance.meaning-over-appearance",
+          "scope": "The older unbounded meaning-over-appearance rule is not adopted by this profile.",
+          "reason": "Use the explicitly scoped purpose and feature commitments instead; an inactive rule does not authorise a change."
+        },
+        {
+          "over": "read.source-language",
+          "under": "read.standard-instructions",
+          "scope": "Where original wording and a playback-oriented replacement differ.",
+          "reason": "Retain source wording or its documentary record; encoded playback instructions can be separate."
+        },
+        {
+          "over": "read.preserve-errors",
+          "under": "correct.in-place",
+          "scope": "The source-internal correction regime is not permission to make other editorial changes.",
+          "reason": "Documentary profiles retain errors; critical and practical profiles use their explicitly adopted editorial obligations."
+        }
+      ],
+      "scope": {
+        "encoding": {
+          "format": "musescore",
+          "dialect": "MuseScore 4 native MSCX/MSCZ; project pins the exact 4.x build, engraving template and exporter settings. Underlying text and guidance records are versioned separately.",
+          "accept_extensions": []
+        }
+      },
+      "commitments": [
+        {
+          "feature": "fmt.version-profile",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Record the exact MuseScore 4 build, template and native/export versions.",
+          "recovery": "encoded",
+          "conditions": "A specified and tested 4.x application build defines this native format workflow; MSCX/MSCZ compatibility is not an independent universal format guarantee."
+        },
+        {
+          "feature": "fmt.fingering",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Distinguish source fingerings from supplied performance fingerings in the marked score and guidance record.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.ornament-realization",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Retain the source ornament and provide explicitly identified execution suggestions or a linked realized version.",
+          "recovery": "encoded",
+          "conditions": "Check the chosen native notation and any playback realization separately; displayed small notes and generated playback are not the same claim.",
+          "fallback": "Use an associated alternative score or diagram when a native ornament object cannot express the intended realization."
+        },
+        {
+          "feature": "fmt.diplomatic-normalized",
+          "treatment": "interpret",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Keep linked unmarked and marked scores with a versioned concordance identifying supplied guidance.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.responsibility",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Attribute each class of advice and any substantial individual intervention to a named editor or performer.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.annotations",
+          "treatment": "interpret",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Record the base location, supplied guidance, reason, alternatives and the marked output location.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.editorial-status",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Keep the source/edited text distinct from current performance additions in the associated record.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.page-breaks",
+          "treatment": "normalise",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Choose useful system breaks, page turns and readable spacing for the intended performing materials.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.linked-parts",
+          "treatment": "interpret",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Check score-to-part consistency and the visibility of each class of guidance in extracted parts.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.source-description",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Identify the base edition or source, its version, and the conditions of the performing adaptation.",
+          "recovery": "associated"
+        }
+      ],
+      "basis": {
+        "encode.real-objects": "Proposed profile design: Real objects, not drawings or text. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.page-geometry": "Proposed profile design: Page geometry and typography. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.record-provenance": "Proposed profile design: Record provenance. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.performance-purpose": "Proposed profile design: Performance guidance purpose. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "stance.portable-meaning": "Proposed profile design: Declared musical meaning and portability. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "read.unresolved-readings": "Proposed profile design: Preserve uncertainty rather than manufacture certainty. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "encode.bounded-defaults": "Proposed profile design: Bound destination defaults by the profile. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "normalise.profile-policy": "Proposed profile design: Profile-bounded normalisation. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.fidelity-contract": "Proposed profile design: State practical fidelity commitments. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "declare.decision-record": "Proposed profile design: Trace decisions and their evidence. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength.",
+        "edition.performance-layer": "Proposed profile design: Keep performing guidance attributable and separable. Apply within the editorial policy and feature commitments above; literature supplies the stated model, not this exact strength."
+      }
+    },
+    "sos-2026-11": {
+      "profile": "sos-2026-11",
+      "title": "Scores of Scores pragmatic transcription (draft)",
+      "status": "draft",
+      "principles_version": "2026-12-05",
+      "notes": "docs/notes-for-transcribers.md",
+      "strengths": {
+        "stance.faithful-reading": "MUST",
+        "stance.meaning-over-appearance": "OFF",
+        "stance.judgement-stays-out": "MUST",
+        "stance.doubt-means-preserve": "MUST",
+        "read.preserve-distinctions": "MUST",
+        "read.consistency-by-equivalence": "MUST",
+        "read.preserve-errors": "MUST",
+        "read.record-source-marks": "MUST",
+        "read.transcribe-all-marks": "OFF",
+        "read.ambiguous-marks": "OFF",
+        "read.source-language": "MUST",
+        "read.standard-instructions": "MUST",
+        "read.composer-led-grouping": "SHOULD",
+        "read.ornaments-as-printed": "MUST",
+        "encode.real-objects": "MUST",
+        "encode.defaults-not-overrides": "SHOULD",
+        "encode.layout-as-data": "SHOULD",
+        "normalise.closed-list": "OFF",
+        "normalise.beam-grouping": "MUST",
+        "normalise.rest-grouping": "MUST",
+        "normalise.tuplet-brackets": "MUST",
+        "normalise.tremolo": "MAY",
+        "normalise.stem-placement": "MUST",
+        "normalise.accidental-conventions": "MUST",
+        "normalise.clef": "OFF",
+        "normalise.terms": "SHOULD",
+        "normalise.spread-words": "MUST",
+        "normalise.page-geometry": "MUST",
+        "declare.mark-additions": "MUST",
+        "declare.report-deviations": "OFF",
+        "declare.observations": "MUST",
+        "declare.record-provenance": "MUST",
+        "correct.error-test": "MUST",
+        "correct.in-place": "OFF",
+        "correct.layer": "MUST",
+        "correct.record": "MUST",
+        "stance.documentary-purpose": "OFF",
+        "stance.critical-purpose": "OFF",
+        "stance.genetic-purpose": "OFF",
+        "stance.performance-purpose": "OFF",
+        "stance.portable-meaning": "MUST",
+        "read.documentary-detail": "MUST",
+        "read.unresolved-readings": "MUST",
+        "encode.bounded-defaults": "MUST",
+        "normalise.profile-policy": "MUST",
+        "declare.fidelity-contract": "MUST",
+        "declare.decision-record": "MUST",
+        "edition.source-assessment": "OFF",
+        "edition.establish-text": "OFF",
+        "edition.evidence-argument": "OFF",
+        "edition.apparatus": "OFF",
+        "edition.reading-view": "OFF",
+        "edition.genetic-states": "OFF",
+        "edition.performance-layer": "OFF",
+        "normalise.clef-equivalence": "SHOULD"
+      },
+      "aim_order": [
+        {
+          "rule": "stance.portable-meaning",
+          "note": "Within the declared feature and recovery commitments."
+        },
+        {
+          "rule": "stance.faithful-reading"
+        },
+        {
+          "rule": "stance.judgement-stays-out"
+        }
+      ],
+      "precedence": [
+        {
+          "over": "stance.faithful-reading",
+          "under": "stance.meaning-over-appearance",
+          "scope": "The older meaning-over-appearance rule is not adopted.",
+          "reason": "Its unbounded report/recovery dependency is replaced by explicit profile commitments."
+        },
+        {
+          "over": "read.standard-instructions",
+          "under": "read.source-language",
+          "scope": "Instructions that have a standard encoding in the tool (for example arco, pizz., con sord., senza sord.).",
+          "reason": "Standard entries drive playback, part extraction and export. Almost no other terms have this status."
+        },
+        {
+          "over": "read.preserve-errors",
+          "under": "correct.in-place",
+          "scope": "Every source error, including clear ones.",
+          "reason": "The transcription records what the source prints. A clear error is corrected only in the separate layer (correct.layer)."
+        },
+        {
+          "over": "stance.portable-meaning",
+          "under": "stance.faithful-reading",
+          "scope": "Only the expressly adopted normalization rules, with their declared recovery limits.",
+          "reason": "This pragmatic comparison accepts specified graphical changes while retaining the source-based textual policy."
+        }
+      ],
+      "scope": {
+        "encoding": {
+          "format": "krn",
+          "dialect": "Core **kern as defined in the Humdrum guide, plus the VHV editorial-accidental signifier declared in !!!RDF**kern and the VHV system and page break conventions. No other extension.",
+          "accept_extensions": [
+            "fmt.editorial-accidentals",
+            "fmt.page-breaks"
+          ]
+        },
+        "unsupported_sources": [
+          "manuscript"
+        ]
+      },
+      "role": "comparison",
+      "summary": "A migrated comparison preserving the earlier pragmatic normalization policy and narrow source-internal correction regime; this is a draft design, not an endorsed current project policy.",
+      "editorial": {
+        "aim": "Produce a portable, pragmatically normalized source transcription. Preserve source errors in the transcription and record eligible corrections separately.",
+        "evidence": "The identified source and its own notational conventions and internal parallels govern the narrow correction test. Evidence from other scores can be observed but does not meet that test by itself.",
+        "interventions": "Apply the declared normalization menu. Keep source errors; the optional corrected view uses the separately pinned corrections layer.",
+        "uncertainty": "Do not turn the earlier nearest-endpoint heuristic into certainty. Record alternatives and any provisional display realization through read.unresolved-readings. The unique minimal correction condition still requires reviewer judgement and documentation.",
+        "text_policy": "A single source remains the textual basis; presentation is standardized according to the listed rules. This is less documentary in graphical detail than the primary documentary profile.",
+        "defaults": "Permit the earlier beam/rest/tuplet/stem/accidental/wording normalizations as explicitly listed. Known clef substitutions follow normalise.clef-equivalence; ambiguous octave changes are not silently resolved.",
+        "recovery": "Do not claim complete reconstruction from the normalized file. Original graphical details normally require the identified source; specific corrections retain before/after readings in their record. Each omitted category and any missing associated data is declared."
+      },
+      "literature": [
+        {
+          "key": "teiNormalization",
+          "relationship": "comparison",
+          "note": "A global normalization policy does not retain original values automatically."
+        },
+        {
+          "key": "driscoll2006levels",
+          "relationship": "comparison",
+          "note": "The practical level of transcription is specified feature by feature."
+        },
+        {
+          "key": "bw2022annotated",
+          "relationship": "comparison",
+          "note": "Compare an error-preserving transcription with a more detailed annotated documentary treatment."
+        }
+      ],
+      "basis": {
+        "declare.record-provenance": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "stance.portable-meaning": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "read.documentary-detail": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "read.unresolved-readings": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "encode.bounded-defaults": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "normalise.profile-policy": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "declare.fidelity-contract": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "declare.decision-record": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "normalise.clef-equivalence": "Framework migration proposal: use explicit feature, uncertainty and recovery commitments; this is not an independently documented historical project choice.",
+        "stance.meaning-over-appearance": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "normalise.closed-list": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "read.transcribe-all-marks": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "declare.report-deviations": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "read.ambiguous-marks": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence.",
+        "normalise.clef": "Migration: not adopted; replaced in this draft by profile-bounded commitments, unresolved-reading records and supported clef equivalence."
+      },
+      "commitments": [
+        {
+          "feature": "fmt.version-profile",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Use only the declared core **kern and explicitly accepted VHV extensions.",
+          "recovery": "encoded",
+          "conditions": "The selected tools must implement the named Humdrum/VHV dialect, with no unstated **text, **dynam or other extensions."
+        },
+        {
+          "feature": "fmt.written-sounding",
+          "treatment": "preserve",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Preserve musical pitch and identify any declared clef/transposition transformation.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.visual-accidental",
+          "treatment": "normalise",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Preserve effective pitch under the declared normalized accidental policy; source-specific courtesy and cancellation choices require source consultation.",
+          "recovery": "encoded",
+          "conditions": "Use the named **kern accidental syntax and distinguish sounding alteration from displayed/cautionary sign choices."
+        },
+        {
+          "feature": "fmt.stem-direction",
+          "treatment": "normalise",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Apply the declared normalized stem-direction policy; original directions are not promised in the encoding.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.beam-geometry",
+          "treatment": "normalise",
+          "route": "native",
+          "requirement": "MUST",
+          "details": "Apply declared default beam grouping except meaningful or unresolved source grouping.",
+          "recovery": "encoded",
+          "conditions": "Use representable **kern beam tokens; documentary placement and some geometry remain outside the dialect."
+        },
+        {
+          "feature": "fmt.editorial-accidentals",
+          "treatment": "preserve",
+          "route": "extension",
+          "requirement": "MUST",
+          "details": "Use the accepted VHV editorial-accidental signifier and declare it in !!!RDF**kern.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.page-breaks",
+          "treatment": "preserve",
+          "route": "extension",
+          "requirement": "MUST",
+          "details": "Record source system and page break markers through the accepted VHV conventions.",
+          "recovery": "encoded"
+        },
+        {
+          "feature": "fmt.fingering",
+          "treatment": "omit",
+          "route": "none",
+          "requirement": "MUST",
+          "details": "The historical pragmatic comparison excludes encoded fingering because **fing is not among its accepted extensions; declare this omission in each project report.",
+          "recovery": "none"
+        },
+        {
+          "feature": "fmt.lyrics-underlay",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "The narrow dialect does not include a lyric spine. Retain source wording and alignment in associated records where relevant, or adopt a broader dialect before claiming native lyric transcription.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.voice-dynamics",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "The narrow dialect does not include a dynamic spine. Record dynamic signs and attachments in associated data, or revise the dialect explicitly.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.cross-staff",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Retain significant cross-staff assignment in an associated record because the relevant extension is not accepted.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.editorial-status",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Keep the source reading and the separate correction record with location, before/after readings and both clear-error-test conditions.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.certainty",
+          "treatment": "preserve",
+          "route": "sidecar",
+          "requirement": "MUST",
+          "details": "Retain unresolved alternatives and their source locations in the project report.",
+          "recovery": "associated"
+        },
+        {
+          "feature": "fmt.exact-appearance",
+          "treatment": "preserve",
+          "route": "facsimile",
+          "requirement": "MUST",
+          "details": "Use the identified source image to inspect details erased by the declared normalization policy.",
+          "recovery": "source"
+        }
+      ]
+    }
+  },
+  "mark_categories": {
+    "critical-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in mei: direct. fing and fingGrp. Preserve source fingering and its attribution in the scholarly record. Explain inclusion, rejection or alteration in the edited score. New performance advice belongs to a separately profiled performing view linked to the critical text; it is not authorized merely by this native fingering capability."
+      }
+    ],
+    "diplomatic-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in mei: direct. fing and fingGrp. Retain all source fingerings within the documentary scope, including inconsistent ones."
+      }
+    ],
+    "documentary-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in musicxml: direct. fingering inside technical. Retain fingering actually present in the source; do not supply new fingerings in the documentary text."
+      }
+    ],
+    "genetic-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in mei: direct. fing and fingGrp."
+      }
+    ],
+    "openscore-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in musescore: direct. Fingering text objects. Retain fingerings printed in the source; this limited-correction comparison does not authorize new performance guidance."
+      }
+    ],
+    "performing-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "transcribe",
+        "treatment": "transcribe",
+        "reclassified": false,
+        "reason": "fmt.fingering in musescore: direct. Fingering text objects. Distinguish source fingerings from supplied performance fingerings in the marked score and guidance record."
+      }
+    ],
+    "sos-2026-11": [
+      {
+        "id": "fingering",
+        "title": "Fingering",
+        "description": "Finger numbers and similar hand-position indications printed in the source.",
+        "derived": "unsupported",
+        "treatment": "unsupported",
+        "reclassified": false,
+        "reason": "fmt.fingering in krn: extension (omission declared). Separate **fing spine. The historical pragmatic comparison excludes encoded fingering because **fing is not among its accepted extensions; declare this omission in each project report."
+      }
+    ]
+  }
+}

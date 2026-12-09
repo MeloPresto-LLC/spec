@@ -1,9 +1,36 @@
 """Validation of every layer and of the links between layers. Returns a list of error strings."""
 from collections import defaultdict
+import re
 
-from common import ROOT, RULE_REF, feature_index, mark_status, schema_errors
+from common import ROOT, RULE_REF, expressible, feature_index, mark_status, schema_errors
 
 PERMISSION_DOMAINS = {"normalise", "correct"}
+
+
+def bibliography_keys():
+    """Read entry identifiers, not BibTeX semantics; source accuracy is reviewed separately."""
+    path = ROOT / "references.bib"
+    if not path.exists():
+        return set(), ["references.bib: bibliography is missing"]
+    entries = re.findall(r"(?mi)^\s*@(?!comment\b|string\b|preamble\b)[a-z]+\s*[({]\s*([^,\s]+)\s*,",
+                         path.read_text(encoding="utf-8"))
+    duplicates = sorted({key for key in entries if entries.count(key) > 1})
+    return set(entries), [f"references.bib: duplicate bibliography key {key}" for key in duplicates]
+
+
+def check_citations(keys):
+    """Check reference-account links and Pandoc identifiers, without formatting prose."""
+    errs = []
+    paths = [ROOT / "paper" / "paper.md", *sorted((ROOT / "docs").glob("*.md"))]
+    for path in paths:
+        contents = path.read_text(encoding="utf-8")
+        cited = set(re.findall(r"\]\([^\s)]*#ref-([A-Za-z][A-Za-z0-9_:.+-]*)\)", contents))
+        for bracket in re.findall(r"\[[^\]\n]*@[^\]\n]*\]", contents):
+            for key in re.findall(r"@([A-Za-z][A-Za-z0-9_:.+-]*)", bracket):
+                cited.add(key)
+        for key in sorted(cited - keys):
+            errs.append(f"{path.relative_to(ROOT)}: unknown bibliography key {key}")
+    return errs
 
 
 def find_cycle(edges):
@@ -52,9 +79,7 @@ def check_core(core, fidx):
         elif core["themes"][r["theme"]]["domain"] != dom:
             errs.append(f"{r['id']}: theme '{r['theme']}' belongs to another domain")
         is_perm = r["kind"] == "permission"
-        if is_perm and dom not in PERMISSION_DOMAINS:
-            errs.append(f"{r['id']}: a permission must be in {sorted(PERMISSION_DOMAINS)}")
-        if dom == "normalise" and not is_perm and r["id"] != "normalise.closed-list":
+        if dom == "normalise" and not is_perm and r["id"] not in {"normalise.closed-list", "normalise.profile-policy"}:
             errs.append(f"{r['id']}: rules in 'normalise' are permissions")
         for rel, targets in r.get("relations", {}).items():
             for t in targets:
@@ -82,7 +107,7 @@ def check_core(core, fidx):
     return errs
 
 
-def check_profile(core, prof, fdata, fidx):
+def check_profile(core, prof, fdata, fidx, bib_keys=None):
     pid = prof["profile"]
     errs = schema_errors(prof, "profile.schema.json", label=f"profiles/{pid}.yaml")
     if errs:
@@ -92,10 +117,19 @@ def check_profile(core, prof, fdata, fidx):
     if core["principles_version"] != prof["principles_version"]:
         errs.append(f"{pid}: targets principles_version {prof['principles_version']}, registry is {core['principles_version']}")
     active = {r["id"] for r in rules if r.get("status", "active") == "active"}
+    proposed = {r["id"] for r in rules if r.get("status") == "proposed"}
     st = prof["strengths"]
     errs += [f"{pid}: no strength for active rule {i}" for i in sorted(active - set(st))]
     errs += [f"{pid}: strength given for unknown rule {i}" for i in sorted(set(st) - set(byid))]
+    errs += [f"{pid}: strength given for proposed rule {i}; activate it before assigning a strength"
+             for i in sorted(proposed & set(st))]
     errs += [f"{pid}: basis names unknown rule {i}" for i in sorted(set(prof.get("basis", {})) - set(byid))]
+    if prof["status"] == "adopted":
+        errs += [f"{pid}: adopted profile has no basis for active rule {i}"
+                 for i in sorted(active - set(prof.get("basis", {})))]
+    if bib_keys is not None:
+        errs += [f"{pid}: unknown bibliography key {entry['key']}"
+                 for entry in prof.get("literature", []) if entry["key"] not in bib_keys]
     for r in rules:  # a rule that is adopted cannot require one that is not
         if st.get(r["id"], "OFF") == "OFF":
             continue
@@ -106,13 +140,38 @@ def check_profile(core, prof, fdata, fidx):
         if a["rule"] not in byid:
             errs.append(f"{pid}: aim_order names unknown rule {a['rule']}")
     enc = prof["scope"]["encoding"]
-    if enc["format"] not in {f["id"] for f in fdata["formats"]}:
+    known_format = enc["format"] in {f["id"] for f in fdata["formats"]}
+    if not known_format:
         errs.append(f"{pid}: unknown format {enc['format']}")
     for f in enc["accept_extensions"]:
         if f not in fidx:
             errs.append(f"{pid}: accept_extensions names unknown feature {f}")
-        elif fidx[f]["cells"][enc["format"]]["status"] != "extension":
+        elif known_format and fidx[f]["cells"][enc["format"]]["status"] != "extension":
             errs.append(f"{pid}: accept_extensions {f}, but its status in {enc['format']} is not 'extension'")
+    seen_commitments = set()
+    for commitment in prof.get("commitments", []):
+        fid = commitment["feature"]
+        if fid in seen_commitments:
+            errs.append(f"{pid}: duplicate commitment for feature {fid}")
+        seen_commitments.add(fid)
+        if fid not in fidx:
+            errs.append(f"{pid}: commitment names unknown feature {fid}")
+            continue
+        if not known_format:
+            continue
+        cell = fidx[fid]["cells"][enc["format"]]
+        route = commitment["route"]
+        if route == "native":
+            if cell["status"] not in {"direct", "qualified"}:
+                errs.append(f"{pid}: {fid} native route conflicts with {enc['format']} capability {cell['status']}")
+            elif cell["status"] == "qualified" and not commitment.get("conditions"):
+                errs.append(f"{pid}: {fid} qualified native route needs explicit conditions")
+        if route == "extension" and (cell["status"] != "extension" or fid not in enc["accept_extensions"]):
+            errs.append(f"{pid}: {fid} extension route requires an accepted extension")
+        if commitment["recovery"] == "encoded" and route not in {"native", "extension"}:
+            errs.append(f"{pid}: {fid} encoded recovery requires a native or extension route")
+        if route == "none" and commitment["treatment"] != "omit":
+            errs.append(f"{pid}: {fid} route none requires treatment omit")
     for k, o in prof["scope"].get("marks", {}).items():
         if k not in core["mark_categories"]:
             errs.append(f"{pid}: scope.marks names unknown mark category '{k}'")
@@ -120,17 +179,25 @@ def check_profile(core, prof, fdata, fidx):
             errs.append(f"{pid}: scope.marks.{k}: unknown treatment '{o['treatment']}'")
         elif not o.get("reason"):
             errs.append(f"{pid}: scope.marks.{k}: a reclassification needs a reason")
-    tensions = {frozenset((r["id"], t)) for r in rules for t in r.get("relations", {}).get("tension-with", [])}
+        elif o["treatment"] == "transcribe" and "format_feature" in core["mark_categories"][k]:
+            feature = core["mark_categories"][k]["format_feature"]
+            if not expressible(prof, feature, fidx)[0]:
+                errs.append(f"{pid}: scope.marks.{k}: transcribe needs a supported native or accepted extension route")
+    adopted = {rule for rule, strength in st.items() if strength != "OFF"}
+    tensions = {frozenset((r["id"], t)) for r in rules for t in r.get("relations", {}).get("tension-with", [])
+                if r["id"] in adopted and t in adopted}
     edges, resolved = defaultdict(set), set()
     for p in prof["precedence"]:
         for k in ("over", "under"):
             if p[k] not in byid:
                 errs.append(f"{pid}: precedence names unknown rule {p[k]}")
-        edges[p["over"]].add(p["under"])
+        if p["over"] in adopted and p["under"] in adopted:
+            edges[p["over"]].add(p["under"])
         resolved.add(frozenset((p["over"], p["under"])))
     for r in rules:
         for t in r.get("relations", {}).get("exception-of", []):
-            edges[r["id"]].add(t)
+            if r["id"] in adopted and t in adopted:
+                edges[r["id"]].add(t)
     errs += [f"{pid}: unresolved tension " + " <-> ".join(sorted(tp)) for tp in tensions - resolved]
     cyc = find_cycle(edges)
     if cyc:
@@ -159,7 +226,7 @@ def check_notes(notes, core, prof):
         for t in n.get("applies", []):
             if t not in rules:
                 errs.append(f"{n['id']}: applies unknown core rule {t}")
-            elif t.split(".")[0] in PERMISSION_DOMAINS and t != "normalise.closed-list" and prof["strengths"].get(t) == "OFF":
+            elif (rules[t]["kind"] == "permission" or t.split(".")[0] in PERMISSION_DOMAINS) and t not in {"normalise.closed-list", "normalise.profile-policy"} and prof["strengths"].get(t) == "OFF":
                 errs.append(f"{n['id']}: applies {t}, which the profile does not permit (OFF)")
         if n["kind"] == "presentation" and not any(t.startswith("normalise.") for t in n.get("applies", [])):
             errs.append(f"{n['id']}: kind 'presentation' must apply a registered normalisation")
@@ -187,7 +254,9 @@ def check_formats(fdata, core, profiles):
     for p in (ROOT / "formats" / "features").glob("*.yaml"):
         if p.stem not in {c["id"] for c in fdata["categories"]}:
             errs.append(f"formats/features/{p.name}: no such category in formats.yaml")
-    fmt_ids = {f["id"] for f in fdata["formats"]}
+    format_ids = [f["id"] for f in fdata["formats"]]
+    errs += [f"duplicate format id: {fid}" for fid in sorted(set(format_ids)) if format_ids.count(fid) > 1]
+    fmt_ids = set(format_ids)
     src = fdata["sources"]
     for f in fdata["formats"]:
         errs += [f"format {f['id']}: unknown source {s}" for s in f["sources"] if s not in src]
@@ -209,24 +278,40 @@ def check_formats(fdata, core, profiles):
     fx_ids = [x["id"] for x in fdata["fixtures"]]
     errs += [f"duplicate fixture id: {i}" for i in sorted({i for i in fx_ids if fx_ids.count(i) > 1})]
     fidx = feature_index(fdata)
+    paper_profiles = {pid for pid, profile in profiles.items() if profile.get("role") == "primary"}
     for x in fdata["fixtures"]:
         errs += [f"{x['id']}: unknown feature {f}" for f in x["features"] if f not in fids]
         errs += [f"{x['id']}: unknown rule {r}" for r in x.get("rules", []) if r not in rule_ids]
+        positions = x.get("positions", {})
         if x.get("paper"):
-            if set(x.get("positions", {})) != set(profiles):
-                errs.append(f"{x['id']}: positions must cover exactly the profiles {sorted(profiles)}")
-            for pid, text in x.get("positions", {}).items():
-                for ref in RULE_REF.findall(text):
-                    if ref not in rule_ids:
-                        errs.append(f"{x['id']}.positions.{pid}: cites unknown rule {ref}")
+            missing = paper_profiles - set(positions)
+            if missing:
+                errs.append(f"{x['id']}: missing paper positions for profiles {sorted(missing)}")
+        for pid, text in positions.items():
+            if pid not in profiles:
+                errs.append(f"{x['id']}.positions: unknown profile {pid}")
+            for ref in RULE_REF.findall(text):
+                if ref not in rule_ids:
+                    errs.append(f"{x['id']}.positions.{pid}: cites unknown rule {ref}")
         exp = x.get("expect_treatment")
         if exp:
+            if exp.get("mark_category") not in core["mark_categories"]:
+                errs.append(f"{x['id']}.expect_treatment: unknown mark category {exp.get('mark_category')}")
+                continue
             for pid, want in exp.items():
                 if pid == "mark_category":
+                    continue
+                if pid not in profiles:
+                    errs.append(f"{x['id']}.expect_treatment: unknown profile {pid}")
+                    continue
+                if profiles[pid].get("scope", {}).get("encoding", {}).get("format") not in fmt_ids:
+                    # The profile validator reports the unknown format; do not turn it
+                    # into a misleading expected-treatment failure first.
                     continue
                 got = {m["id"]: m["treatment"] for m in mark_status(core, profiles[pid], fidx)}.get(exp["mark_category"])
                 if got != want:
                     errs.append(f"{x['id']}: expected {exp['mark_category']} to be '{want}' under {pid}, derived '{got}'")
+        errs += [f"{x['id']}.results: unknown format {fmt}" for fmt in x.get("results", {}) if fmt not in fmt_ids]
     # every rule-linked feature is a known feature; every feature linked to a rule is relevant to a format-dependent rule
     return errs
 
@@ -245,16 +330,28 @@ def check_global_ids(core, notes, fdata):
 
 def check_all(core, profiles, notes, fdata, notes_profile):
     fidx = feature_index(fdata)
+    # Derivations below use profile fields; reject malformed inputs before a fixture
+    # or mark-category check can turn a schema error into a Python exception.
+    errs = [error for pid, profile in profiles.items()
+            for error in schema_errors(profile, "profile.schema.json", label=f"profiles/{pid}.yaml")]
+    if errs:
+        return errs
     errs = check_formats(fdata, core, profiles)
     if errs:
         return errs
     errs += check_core(core, fidx)
     if errs:
         return errs
+    bib_keys, bib_errs = bibliography_keys()
+    errs += bib_errs
+    errs += check_citations(bib_keys)
     for p in profiles.values():
-        errs += check_profile(core, p, fdata, fidx)
+        errs += check_profile(core, p, fdata, fidx, bib_keys)
     if errs:
         return errs
-    errs += check_notes(notes, core, profiles[notes_profile])
+    if notes_profile not in profiles:
+        errs.append(f"notes/registry.yaml: unknown profile {notes_profile}")
+    else:
+        errs += check_notes(notes, core, profiles[notes_profile])
     errs += check_global_ids(core, notes, fdata)
     return errs

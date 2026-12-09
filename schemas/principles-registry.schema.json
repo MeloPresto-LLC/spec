@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:scores-of-scores:schema:principles-registry:2",
-  "title": "Transcription Principles: core registry",
+  "$id": "urn:scores-of-scores:schema:principles-registry:3",
+  "title": "Musical Documentary and Editorial Framework: core registry",
   "description": "The adoptable core. Rules are identified as <domain>.<slug>; IDs are permanent. Strengths and priorities are not set here: they belong to a profile. Cross-checks (domains and themes exist, relation targets exist, aliases unique, format features exist) are done by tools/build.py.",
   "type": "object",
   "additionalProperties": false,
@@ -18,7 +18,7 @@
   "properties": {
     "principles_version": {
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}$"
+      "pattern": "^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$"
     },
     "title": {
       "type": "string"
@@ -146,7 +146,7 @@
     "treatments": {
       "type": "object",
       "minProperties": 3,
-      "description": "How a category of printed mark is treated: transcribed, left to editorial work, or outside what the encoding format expresses.",
+      "description": "How a profile handles a category: in the encoding, in associated evidence, through editorial work, or subject to an unresolved capability or declared exclusion.",
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
@@ -189,7 +189,7 @@
             "obligation",
             "permission"
           ],
-          "description": "obligation: a do or don't. permission: a registered presentation normalisation."
+          "description": "obligation: a do or do not under an adopting profile; permission: a registered normalisation or limited correction."
         },
         "title": {
           "type": "string",

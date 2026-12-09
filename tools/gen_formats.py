@@ -86,6 +86,7 @@ def render(d, template):
         "CATEGORIES": "".join(f"<option>{esc(x)}</option>" for x in D["categories"]),
         "FORMATS": "".join(f'<label><input type="checkbox" value="{f["id"]}" checked> {esc(f["short"])}</label>' for f in D["formats"]),
         "FORMAT_OPTIONS": "".join(f'<option value="{f["id"]}">{esc(f["short"])}</option>' for f in D["formats"]),
+        "FORMAT_SORT_OPTIONS": "".join(f'<option value="{f["id"]}">Group by {esc(f["short"])} capability</option>' for f in D["formats"]),
         "HEADERS": "".join(f'<th scope="col" data-format="{f["id"]}">{esc(f["short"])}<small>{esc(f["role"])}</small></th>' for f in D["formats"]),
         "STATUS_OPTIONS": "".join(f'<option value="{k}">{esc(v["label"])}</option>' for k, v in D["statuses"].items()),
         "DATA": json.dumps(D, ensure_ascii=False).replace("<", "\\u003c").replace("&", "\\u0026"),

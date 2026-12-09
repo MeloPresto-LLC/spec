@@ -9,35 +9,44 @@
 # IDs are permanent: never renumbered, never reused.
 # A rule whose meaning changes materially gets a new ID; the old one is retired with replaced_by.
 
-principles_version: "2026-11"
-title: Transcription Principles
+principles_version: "2026-12-05"
+title: Musical Documentary and Editorial Framework
 
 tiers:
   transcription:
     title: Transcription
-    test: A competent reader could do it from the source and a stated notational convention, with no musical judgement and no second source.
+    test: Record a specified source reading under a declared notational convention. Recognising marks can require interpretation; unresolved readings stay explicit. Whether a preferred interpretation may enter the reading text is a profile decision.
   presentation:
     title: Presentation
-    test: It is systematic, reversible, changes nothing that is notated, and is stated once in the report. Only the registered normalisations qualify.
+    test: Change a representation according to a declared policy without silently changing the asserted reading. State the affected features and whether original distinctions remain encoded, survive in associated records, or require consulting the source. A deterministic change need not be reversible.
   editorial:
     title: Editorial
-    test: It needs musical judgement or another source. It is not done in the transcription.
+    test: Assess, select, emend, reconstruct, or supply a reading using editorial judgement. The profile determines whether this appears in the main text, an apparatus, a separate layer, or an observation.
 
 treatments:
   transcribe:
     title: Transcribed
-    meaning: Printed marks of this category are transcribed.
+    meaning: Source marks of this category are represented in the named encoding under the profile commitments.
   editorial:
     title: Editorial
-    meaning: Needs musical judgement or another source, so it is not done in the transcription.
+    meaning: The category is handled through the editorial policy and its declared text or apparatus; it is not automatically excluded from an edition.
   unsupported:
     title: Unsupported
-    meaning: Outside what the encoding format expresses. Nothing about it needs judgement; it is left out because of the format, and revisited if the format changes.
+    meaning: Not represented by the selected route. State the exclusion and its consequence; another format, accepted extension, associated record, or source link may change the outcome.
+  associated:
+    title: Associated record
+    meaning: Retained in a linked record or source image identified by the profile commitment, rather than asserted to be native encoding.
+  conditional:
+    title: Conditional
+    meaning: The format has qualified capability whose necessary conditions have not yet been resolved in this profile.
+  unverified:
+    title: Unverified
+    meaning: Available evidence does not establish the capability; the profile must choose a tested route or declare a limitation.
 
 domains:
   stance:
     title: Stance
-    description: What a transcription is, and is not.
+    description: Alternative documentary and editorial purposes. Profiles select the aims that apply; these are not a hierarchy of quality.
   read:
     title: Reading the source
     description: What is read from the source and transcribed.
@@ -52,7 +61,10 @@ domains:
     description: What must be marked, reported and recorded.
   correct:
     title: Correction
-    description: The one kind of editorial intervention that a profile may allow, the test it must pass, and how it is recorded.
+    description: A limited source-internal clear-error policy retained for comparison. Broader critical judgement is governed by the edition domain.
+  edition:
+    title: Scholarly and practical editing
+    description: Positive obligations for evidence assessment, critical text, apparatus, genetic states, and a separately identified performance layer.
 
 themes:
   aims:         { domain: stance,    title: Aims }
@@ -75,13 +87,17 @@ themes:
   observations: { domain: declare,   title: Observations }
   test:         { domain: correct,   title: The clear-error test }
   record:       { domain: correct,   title: Placement and record }
+  evidence:     { domain: edition,   title: Evidence and argument }
+  edited-text:  { domain: edition,   title: Text and apparatus }
+  history:      { domain: edition,   title: Revision history }
+  performance:  { domain: edition,   title: Performing guidance }
 
-# Categories of printed mark whose treatment depends on the encoding format (see `treatments`).
-# The treatment is derived from the formats data: the status of `format_feature` in the profile's
-# format (direct or qualified: transcribed; extension: transcribed only if the profile accepts it,
-# otherwise unsupported; workaround or unknown: unsupported). A profile can reclassify a category
-# (scope.marks) with a reason. Any printed mark not in a category listed here is transcribed
-# (read.transcribe-all-marks). To add a category, propose it here, as for a rule.
+# Categories whose treatment can be derived from format data and profile commitments.
+# An explicit commitment chooses the retention route; a qualified native route must state
+# its conditions. Otherwise qualified capability remains conditional and unknown remains
+# unverified. Accepted extensions count only within the named dialect. Associated records
+# and facsimile links are distinct from native encoding. A scope.marks override needs a reason.
+# This small list is extensible; it is not an exhaustive inventory of musical notation.
 mark_categories:
   fingering:
     title: Fingering
@@ -112,7 +128,7 @@ rules:
     theme: aims
     kind: obligation
     title: Judgement stays out
-    statement: Do not choose between readings, correct, complete or interpret. A transcription records; judgement belongs elsewhere.
+    statement: Do not choose between readings, complete or interpret. Do not correct in the transcription unless the correction passes `correct.error-test` and the profile permits `correct.in-place`. A transcription records; other judgement belongs elsewhere.
     rationale: Keeps the record checkable against the source and leaves editorial work to those who own it.
     aliases: [TP4]
 
@@ -387,8 +403,8 @@ rules:
     theme: record
     kind: permission
     title: Correct in the transcription
-    statement: A clear error (`correct.error-test`) may be corrected directly in the transcription.
-    relations: { tension-with: [read.preserve-errors], requires: [correct.error-test, correct.record] }
+    statement: Correct a clear error (`correct.error-test`) directly in the transcription.
+    relations: { exception-of: [stance.judgement-stays-out], tension-with: [read.preserve-errors], requires: [correct.error-test, correct.record] }
 
   - id: correct.layer
     theme: record
@@ -403,5 +419,155 @@ rules:
     kind: obligation
     title: Record every correction
     format_features: [fmt.editorial-status, fmt.annotations]
-    statement: Record each correction with its location, the printed reading, the corrected reading, and the part of `correct.error-test` that was met, whether the correction is made in the transcription or in a layer.
+    statement: Record each correction with its location, the printed reading, the corrected reading, and the evidence that both conditions of `correct.error-test` were met, whether the correction is made in the transcription or in a layer.
     relations: { see-also: [declare.report-deviations] }
+
+  # ----------------------------- profile-bounded documentary/editorial rules
+  # The older IDs above retain their meanings for comparison and migration. These
+  # rules express different, profile-bounded commitments; they do not redefine them.
+  - id: stance.documentary-purpose
+    theme: aims
+    kind: obligation
+    title: Source-documentary purpose
+    statement: Make the closest reasonably attainable record of the identified source in the named destination format. Retain the source reading, including errors and unresolved distinctions, under explicit feature commitments; do not silently substitute what the source ought to have said. Explain consequential losses and the route by which excluded detail remains inspectable.
+    relations: { requires: [read.documentary-detail, read.unresolved-readings, declare.fidelity-contract] }
+
+  - id: stance.critical-purpose
+    theme: aims
+    kind: obligation
+    title: Comprehensive critical purpose
+    statement: Establish a coherent and usable edited text from all relevant available evidence within an explicit research scope. Make its documentary basis, competing readings, editorial reasoning, limitations, and unresolved uncertainty inspectable. The intended text or historical state is a declared editorial aim, not an assumed single original.
+    relations: { requires: [edition.source-assessment, edition.establish-text, edition.evidence-argument, edition.apparatus, edition.reading-view, declare.fidelity-contract] }
+
+  - id: stance.genetic-purpose
+    theme: aims
+    kind: obligation
+    title: Genetic purpose
+    statement: Explain the development of the musical text through document states and revision acts. Keep the evidence for their identification and ordering; do not reduce a compositional process to a single final reading.
+    relations: { requires: [edition.source-assessment, edition.evidence-argument, edition.genetic-states, declare.decision-record, declare.fidelity-contract] }
+
+  - id: stance.performance-purpose
+    theme: aims
+    kind: obligation
+    title: Performance guidance purpose
+    statement: Provide a practically usable realization or performing layer based on a named source or critical text. Distinguish supplied fingerings, bowings, dynamics, ornament realizations, translations, or other advice from documentary evidence and the underlying edited text.
+    relations: { requires: [edition.performance-layer, declare.decision-record, declare.fidelity-contract] }
+
+  - id: stance.portable-meaning
+    theme: aims
+    kind: obligation
+    title: Declared musical meaning and portability
+    statement: Encode musical objects and their declared interpretation in standard structures where possible. Choose readable and interoperable presentation within the profile commitments, document exporter and renderer limitations, and verify the required outputs. Standard encoding alone is not evidence of lossless conversion or identical rendering.
+    relations: { requires: [normalise.profile-policy, declare.fidelity-contract] }
+
+  - id: read.documentary-detail
+    theme: fidelity
+    kind: obligation
+    title: Declare and retain documentary detail
+    format_features: [fmt.visual-accidental, fmt.beam-geometry, fmt.stem-direction, fmt.fingering, fmt.lyrics-underlay, fmt.voice-dynamics]
+    statement: Identify the source distinctions relevant to the declared documentary scope and retain them using the profile commitments. Distinguish a mark actually present from an inferred musical value. Preserve substantive pitch, duration, voice, text, articulation, and source-editorial distinctions; record unsupported or deliberately normalised detail through its declared route. A feature missing from the current registry is not permission to discard it.
+    relations: { requires: [declare.fidelity-contract] }
+
+  - id: read.unresolved-readings
+    theme: notation
+    kind: obligation
+    title: Preserve uncertainty rather than manufacture certainty
+    format_features: [fmt.certainty, fmt.gaps-damage, fmt.phrase-slur-tie, fmt.annotations]
+    statement: Record uncertain identification, attachment, pitch, duration, or legibility with the plausible alternatives and the source location. Do not turn a nearest-endpoint or same-pitch heuristic into an established fact. If a display or playback requires one provisional realization, label it as such and retain the unresolved evidence and alternatives separately.
+    relations: { requires: [declare.decision-record] }
+
+  - id: encode.bounded-defaults
+    theme: defaults
+    kind: obligation
+    title: Bound destination defaults by the profile
+    format_features: [fmt.version-profile, fmt.stem-direction, fmt.visual-accidental, fmt.page-breaks, fmt.roundtrip]
+    statement: Name the destination format, version, customization, applications, and settings actually used. Accept defaults only for features the profile allows to vary. Override or record defaults that erase a required source distinction, and check representative export and display results. Changing an application setting does not itself change the editorial policy.
+    relations: { requires: [normalise.profile-policy, declare.fidelity-contract] }
+
+  - id: normalise.profile-policy
+    theme: framework
+    kind: obligation
+    title: Profile-bounded normalisation
+    statement: Register any normalisation that a project uses and state its feature scope, transformation, recording policy, and recovery limit. Choose from the registered normalisation rules or extend the registry with a new identified rule; local implementation notes may not introduce an unregistered change. A uniform policy may be declared once, but if the profile promises the original values remain recoverable, retain those values or an adequate reversible mapping. Otherwise say that the source must be consulted.
+    relations: { requires: [declare.fidelity-contract] }
+
+  - id: declare.fidelity-contract
+    theme: reporting
+    kind: obligation
+    title: State practical fidelity commitments
+    format_features: [fmt.version-profile, fmt.source-description, fmt.facsimile-zones, fmt.preservation-strategy]
+    statement: State the project's object, source or evidence boundary, intended outputs, named encoding, permitted interventions and defaults, and feature commitments. For each consequential limitation say what survives in the encoding, what survives in an associated record, what requires consulting the identified source, and what is not retained. Pin the source and deliverable versions, distinguish intended guarantees from tested behavior, and amend the profile before accepting an incompatible loss.
+
+  - id: declare.decision-record
+    theme: reporting
+    kind: obligation
+    title: Trace decisions and their evidence
+    format_features: [fmt.persistent-addresses, fmt.annotations, fmt.responsibility, fmt.certainty]
+    statement: Give each material editorial decision or unresolved reading a stable location and record the source reading or evidence, proposed or adopted reading, decision type, rationale, responsible person, and uncertainty. Identify observations, source readings, interpretations, corrections, conjectures, normalisations, and practical additions separately. Link the record to versioned musical objects or an explicit source location; routine policy-governed changes may refer to the declared policy when its promised recovery remains possible.
+
+  - id: edition.source-assessment
+    theme: evidence
+    kind: obligation
+    title: Identify and assess the evidence
+    format_features: [fmt.source-description, fmt.metadata, fmt.facsimile-zones]
+    statement: Survey and identify all relevant available witnesses within the declared scope; record consulted, known but inaccessible, excluded, and subsequently discovered evidence. Assess date, provenance, authority, relationships, and possible dependence rather than automatically privileging an autograph or counting dependent witnesses as independent votes. Distinguish witnesses to the edited text from parallel works, notational practice, theoretical writings, and performance evidence used as context.
+    relations: { requires: [declare.decision-record, declare.fidelity-contract] }
+
+  - id: edition.establish-text
+    theme: edited-text
+    kind: obligation
+    title: Establish the edited text explicitly
+    format_features: [fmt.critical-apparatus, fmt.editorial-status, fmt.gaps-damage]
+    statement: Declare which work, version, historical state, or other textual aim the edition seeks to present. Evaluate readings and explain material choices, emendations, supplied material, and conjectures; do not require every decision to meet the narrower source-internal clear-error test. Preserve the attested readings in the apparatus or linked documentary records, and distinguish an editor's preferred reading from what any witness actually transmits.
+    relations: { requires: [edition.source-assessment, edition.evidence-argument, edition.apparatus, declare.decision-record] }
+
+  - id: edition.evidence-argument
+    theme: evidence
+    kind: obligation
+    title: Make contextual and negative evidence inspectable
+    format_features: [fmt.annotations, fmt.corpus-analysis, fmt.certainty]
+    statement: Weigh documentary evidence together with relevant notational, stylistic, historical, and performance knowledge. When invoking parallel passages or other works, identify them and explain their relevance, differences, and dependence. For corpus claims, record the corpus and version, scope and exclusions, search or comparison method, exceptions, and limitations. An absence in the examined corpus is bounded evidence, not proof of impossibility; a stylistic argument does not turn a conjecture into an attested reading. State conflicting evidence and unresolved uncertainty.
+    relations: { requires: [declare.decision-record] }
+    examples:
+      - situation: An editor proposes that a reading in a Mozart quartet is anomalous because no comparable usage was found elsewhere. This is a hypothetical example, not a claim about Mozart's works.
+        handling: Identify which scores and versions were compared, define the relevant usage, report exceptions and coverage limits, and explain why the inference does or does not justify an emendation. Keep the source reading accessible and label a reconstruction not directly attested in a witness as conjectural, even when contextual evidence supports it.
+
+  - id: edition.apparatus
+    theme: edited-text
+    kind: obligation
+    title: Preserve readings in an intelligible apparatus
+    format_features: [fmt.critical-apparatus, fmt.editorial-status, fmt.responsibility, fmt.annotations]
+    statement: Provide a declared collation and reporting policy and preserve material variants, rejected readings, source attributions, and editorial interventions in an addressable apparatus. Use structured readings and editorial states when the format supports them; use annotations for reasoning and discussion, without replacing distinct readings by undifferentiated prose when structure is required. If no reading is preferred, preserve alternatives without inventing a lemma. Explain systematic exclusions and gaps in collation.
+    relations: { requires: [declare.decision-record] }
+
+  - id: edition.reading-view
+    theme: edited-text
+    kind: obligation
+    title: Provide a usable reading view
+    format_features: [fmt.edition-selection, fmt.linked-parts, fmt.validation]
+    statement: Publish a readable score or equivalent access view with an explicit selection policy for alternatives, supplied material, and editorial signs, and provide a route from each material decision to its evidence and discussion. Keep the complete scholarly record with the reading view. Verify that the actual renderer and export workflow preserve the required distinctions; do not imply that supporting MEI or another format automatically renders its apparatus.
+    relations: { requires: [edition.apparatus, declare.fidelity-contract] }
+
+  - id: edition.genetic-states
+    theme: history
+    kind: obligation
+    title: Distinguish document states and revision acts
+    format_features: [fmt.genetic-editing, fmt.diplomatic-normalized, fmt.facsimile-zones, fmt.certainty]
+    statement: Encode or link the evidence for additions, deletions, substitutions, hands, layers, and text states within the declared genetic scope. Distinguish the observed physical marks from an inferred sequence of composition and state uncertain ordering explicitly. Provide documentary and, where useful, cleartext views of identified states without presenting a normalized view as the complete documentary record.
+    relations: { requires: [edition.source-assessment, edition.evidence-argument, declare.decision-record] }
+
+  - id: edition.performance-layer
+    theme: performance
+    kind: obligation
+    title: Keep performing guidance attributable and separable
+    format_features: [fmt.fingering, fmt.ornament-realization, fmt.diplomatic-normalized, fmt.annotations]
+    statement: Identify the source or edited text underlying a performing version, and attribute each class of supplied guidance to its editor or performer. Distinguish source signs from added fingerings, bowings, dynamics, realizations, translations, or adaptations; retain access to the underlying text and provide an unmarked view or an explicit reversible link where separation is promised. Explain the historical or practical basis of the advice and avoid presenting one realization as the only possible performance.
+    relations: { requires: [declare.decision-record, declare.fidelity-contract] }
+
+  - id: normalise.clef-equivalence
+    theme: signs
+    kind: permission
+    title: Declared clef and transposition substitution
+    format_features: [fmt.written-sounding, fmt.annotations]
+    statement: Replace a clef or written-pitch convention only where its meaning is established and the profile permits the substitution. Preserve the intended sounding pitch, distinguish original written pitch from the transformed notation, and retain the original clef and values through the declared recovery route. Do not resolve an ambiguous octave or transposition by silently moving the notes; record the alternatives under read.unresolved-readings.
+    relations: { requires: [normalise.profile-policy, read.unresolved-readings, declare.decision-record] }

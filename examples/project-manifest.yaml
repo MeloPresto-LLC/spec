@@ -1,0 +1,57 @@
+# Planning template for an actual project, not a finished edition or conformance schema.
+# Null fields must be supplied by the project. This file is not loaded as a profile.
+# Copy it with your project files, choose a profile, and pin the completed manifest.
+kind: project-manifest-template
+project_id: example-project
+status: template
+purpose:
+  output: null                 # One witness, critical reading, genetic states, performance layer...
+  audience: null
+  work_or_repertoire: null
+  target_version_or_state: null
+profile:
+  id: documentary-2026-11       # Replace with the ID of your own role: project profile.
+  principles_version: "2026-12-05"
+  repository_revision: null    # Commit identifying the actual profile and core files.
+scope:
+  source_types: []
+  included_features: []
+  excluded_material: []
+  reasons_for_exclusions: []
+sources:
+  - id: S1
+    role: null                 # Base witness, collated witness, contextual evidence...
+    bibliographic_description: null
+    source_uri: null
+    consulted_object_uri: null # Scan/transcription/physical object actually inspected.
+    sha256: null               # Where a digital object's bytes can be pinned.
+    inspected_pages_or_regions: []
+    access_date: null
+    authority_and_dependence: null
+    limitations: null
+source_search:
+  scope_and_method: null
+  completed_as_of: null
+  inaccessible_or_uninspected: []
+contextual_evidence: []         # Corpus IDs/versions, comparability, method, results and limits.
+outputs:
+  master:
+    path: null
+    format_and_schema: null
+    version: null
+  associated_records: []       # Apparatus, source readings, decision records, anchors, images.
+  reading_views: []            # Selected text, layout policy, generator and version.
+  derivatives: []              # Format, intended use, information omitted and link to master.
+workflow:
+  applications: []             # Name, exact version, relevant settings and resources.
+  local_notes: null
+  validation_commands: []
+  representative_passages: []
+  review_results: []           # Actual outcomes, reviewer, date, files, conditions and limits.
+release:
+  responsible_editor: null
+  reviewer: null
+  stable_identifier: null
+  source_and_master_fixity: null
+  annotation_retargeting_policy: null
+  unresolved_questions: []

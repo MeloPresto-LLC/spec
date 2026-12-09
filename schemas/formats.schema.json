@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:scores-of-scores:schema:formats:1",
+  "$id": "urn:scores-of-scores:schema:formats:2",
   "title": "Formats data: what each encoding format can express",
   "description": "Schemas for formats/*.yaml. Each file is validated against one definition below. Cross-checks are done by tools/build.py.",
   "$defs": {
@@ -76,8 +76,7 @@
         },
         "formats": {
           "type": "array",
-          "minItems": 4,
-          "maxItems": 4,
+          "minItems": 1,
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -93,12 +92,8 @@
             ],
             "properties": {
               "id": {
-                "enum": [
-                  "krn",
-                  "musicxml",
-                  "musescore",
-                  "mei"
-                ]
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
               },
               "name": {
                 "type": "string"
@@ -253,27 +248,15 @@
         },
         "cells": {
           "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "krn",
-            "musicxml",
-            "musescore",
-            "mei"
-          ],
-          "properties": {
-            "krn": {
-              "$ref": "#/$defs/cell"
-            },
-            "musicxml": {
-              "$ref": "#/$defs/cell"
-            },
-            "musescore": {
-              "$ref": "#/$defs/cell"
-            },
-            "mei": {
-              "$ref": "#/$defs/cell"
-            }
-          }
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/cell"
+          },
+          "description": "One cell for each registered format; exact coverage is checked against formats.yaml."
         }
       }
     },
@@ -447,40 +430,17 @@
           },
           "results": {
             "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "krn": {
-                "enum": [
-                  "not_run",
-                  "pass",
-                  "fail",
-                  "partial"
-                ]
-              },
-              "musicxml": {
-                "enum": [
-                  "not_run",
-                  "pass",
-                  "fail",
-                  "partial"
-                ]
-              },
-              "musescore": {
-                "enum": [
-                  "not_run",
-                  "pass",
-                  "fail",
-                  "partial"
-                ]
-              },
-              "mei": {
-                "enum": [
-                  "not_run",
-                  "pass",
-                  "fail",
-                  "partial"
-                ]
-              }
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "additionalProperties": {
+              "enum": [
+                "not_run",
+                "pass",
+                "fail",
+                "partial"
+              ]
             }
           }
         }

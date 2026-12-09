@@ -1,0 +1,397 @@
+# Draft worked profile. Literature informs its editorial model; this is not an endorsement
+# or an official policy of any project or publisher cited. Every active rule has an explicit strength.
+profile: critical-2026-11
+title: Comprehensive critical edition
+status: draft
+role: primary
+principles_version: '2026-12-05'
+summary: A documented, detailed and usable critical edition in MEI 5.1, evaluating all relevant evidence
+  and exposing its reasoning and alternatives.
+editorial:
+  aim: Establish the best-supported usable text for an explicitly stated work, version or historical state,
+    while retaining a comprehensive scholarly record of its evidence and decisions. This can support an
+    Urtext aim but does not assume that every project seeks a single final authorial text.
+  evidence: Survey all relevant available witnesses within the declared scope and record inaccessible
+    or excluded evidence. Evaluate dependence, authority and chronology. Consider relevant parallel passages,
+    other works, contemporary practice and research as contextual evidence, with explicit reasoning and
+    limits.
+  interventions: Select readings, emend errors, supply missing material or propose conjectures where the
+    argument supports them. Record attestation, editorial responsibility, alternatives and uncertainty.
+    Broader critical decisions are not restricted to correct.error-test.
+  uncertainty: Retain unresolved alternatives and qualify preferred readings. If practical output selects
+    a provisional reading, label it and link to the apparatus. Stylistic plausibility and absence of corpus
+    parallels are defeasible arguments, not proof or documentary attestation.
+  text_policy: Declare whether the edition presents a work, one authorized version, a particular historical
+    state, or another editorial object. Source witnesses remain distinct from the edited reading text.
+    Material variants and editorial decisions remain accessible even when the main score has a single
+    readable line.
+  defaults: Use declared readable engraving conventions, justified clef substitutions and routine layout
+    defaults. Preserve or record source distinctions that bear on interpretation. Performance advice can
+    be published in a separately profiled performing view; this critical profile does not itself adopt
+    edition.performance-layer. Usability does not authorize unmarked additions.
+  recovery: The scholarly master preserves relevant attested and edited readings with source and responsibility
+    links. Normalised purely visual details may require the source facsimile. A readable score is a selected
+    view of the master and must retain links to its apparatus; neither the rendered score nor annot prose
+    alone is the complete record.
+literature:
+- key: grier1996Editing
+  relationship: adaptation
+  note: Critical editing uses historical, stylistic and musical judgement as well as source criticism.
+- key: nmaEditorialPrinciples
+  relationship: adaptation
+  note: Adapt explicit source assessment, textual policy and critical reporting; do not claim to reproduce
+    all NMA house rules.
+- key: henleUrtext
+  relationship: adaptation
+  note: Urtext is a critical textual aim with source evaluation and transparent editorial decisions, not
+    a synonym for copying an autograph.
+- key: baerenreiterUrtext
+  relationship: adaptation
+  note: Keep critical commentary and practical readability together without identifying performance advice
+    with the musical source.
+- key: mei5Scholarly
+  relationship: documentation
+  note: Structured source readings, editorial states and apparatus mechanisms.
+- key: mei5Annot
+  relationship: documentation
+  note: Use annot for rationale and discussion alongside structural readings.
+- key: mei5Metadata
+  relationship: documentation
+  note: Declare project, correction, normalisation and interpretation policy and responsible contributors.
+strengths:
+  stance.faithful-reading: 'OFF'
+  stance.meaning-over-appearance: 'OFF'
+  stance.judgement-stays-out: 'OFF'
+  stance.doubt-means-preserve: 'OFF'
+  read.preserve-distinctions: 'OFF'
+  read.consistency-by-equivalence: 'OFF'
+  read.preserve-errors: 'OFF'
+  read.record-source-marks: MUST
+  read.transcribe-all-marks: 'OFF'
+  read.source-language: 'OFF'
+  read.standard-instructions: 'OFF'
+  read.composer-led-grouping: 'OFF'
+  read.ornaments-as-printed: 'OFF'
+  read.ambiguous-marks: 'OFF'
+  encode.real-objects: MUST
+  encode.defaults-not-overrides: 'OFF'
+  encode.layout-as-data: 'OFF'
+  normalise.closed-list: 'OFF'
+  normalise.beam-grouping: 'OFF'
+  normalise.rest-grouping: 'OFF'
+  normalise.tuplet-brackets: 'OFF'
+  normalise.tremolo: 'OFF'
+  normalise.stem-placement: 'OFF'
+  normalise.accidental-conventions: 'OFF'
+  normalise.clef: 'OFF'
+  normalise.terms: 'OFF'
+  normalise.spread-words: 'OFF'
+  normalise.page-geometry: MUST
+  declare.mark-additions: 'OFF'
+  declare.report-deviations: 'OFF'
+  declare.observations: 'OFF'
+  declare.record-provenance: MUST
+  correct.error-test: 'OFF'
+  correct.in-place: 'OFF'
+  correct.layer: 'OFF'
+  correct.record: 'OFF'
+  stance.documentary-purpose: 'OFF'
+  stance.critical-purpose: MUST
+  stance.genetic-purpose: 'OFF'
+  stance.performance-purpose: 'OFF'
+  stance.portable-meaning: MUST
+  read.documentary-detail: 'OFF'
+  read.unresolved-readings: MUST
+  encode.bounded-defaults: MUST
+  normalise.profile-policy: MUST
+  declare.fidelity-contract: MUST
+  declare.decision-record: MUST
+  edition.source-assessment: MUST
+  edition.establish-text: MUST
+  edition.evidence-argument: MUST
+  edition.apparatus: MUST
+  edition.reading-view: MUST
+  edition.genetic-states: 'OFF'
+  edition.performance-layer: 'OFF'
+  normalise.clef-equivalence: MAY
+aim_order:
+- rule: stance.critical-purpose
+- rule: stance.portable-meaning
+precedence:
+- over: stance.faithful-reading
+  under: stance.meaning-over-appearance
+  scope: The older unbounded meaning-over-appearance rule is not adopted by this profile.
+  reason: Use the explicitly scoped purpose and feature commitments instead; an inactive rule does not
+    authorise a change.
+- over: read.source-language
+  under: read.standard-instructions
+  scope: Where original wording and a playback-oriented replacement differ.
+  reason: Retain source wording or its documentary record; encoded playback instructions can be separate.
+- over: read.preserve-errors
+  under: correct.in-place
+  scope: The source-internal correction regime is not permission to make other editorial changes.
+  reason: Documentary profiles retain errors; critical and practical profiles use their explicitly adopted
+    editorial obligations.
+scope:
+  encoding:
+    format: mei
+    dialect: MEI 5.1, MEI All customization with the required critical-apparatus, editorial, analysis
+      and facsimile modules; project pins the distributed schema or an equivalent documented ODD. MEI
+      Basic alone is not this binding.
+    accept_extensions: []
+commitments:
+- feature: fmt.version-profile
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Bind the scholarly master to MEI 5.1 with the required modules; record the exact schema/ODD
+    and applications.
+  recovery: encoded
+  conditions: Use the pinned MEI 5.1 All schema or an equivalent documented customization containing every
+    adopted module; validate against that exact schema.
+- feature: fmt.metadata
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Record editorial aim, project scope, witnesses, encoding decisions, agents and revision history
+    in the MEI header.
+  recovery: encoded
+- feature: fmt.source-description
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Describe and identify consulted witnesses and known unavailable evidence; distinguish work
+    witnesses from contextual sources.
+  recovery: encoded
+- feature: fmt.critical-apparatus
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Use app/lem/rdg or an equivalent declared MEI apparatus pattern for distinct readings and source
+    attribution. A preferred lemma is optional when no choice is justified.
+  recovery: encoded
+- feature: fmt.editorial-status
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Distinguish sic/corr, orig/reg and other supported editorial states where appropriate; source
+    readings and editorial changes remain separate.
+  recovery: encoded
+- feature: fmt.gaps-damage
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Distinguish gap, unclear and supplied content as appropriate, including conjectural or estimated
+    extent; preserve the basis for the distinction.
+  recovery: encoded
+- feature: fmt.responsibility
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Identify the source or responsible editor for readings, interventions and annotations through
+    stable references.
+  recovery: encoded
+- feature: fmt.certainty
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Encode or annotate qualified readings and uncertainty; explain the evidence and alternatives
+    instead of assigning unsupported numerical confidence.
+  recovery: encoded
+- feature: fmt.annotations
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Use annot for the argument, rejected alternatives, contextual parallels and links to external
+    analysis. Do not replace structured musical variants by prose alone.
+  recovery: encoded
+- feature: fmt.persistent-addresses
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Use persistent xml:id values and versioned links between readings, source locations, commentary
+    and derived views.
+  recovery: encoded
+- feature: fmt.facsimile-zones
+  treatment: preserve
+  route: native
+  requirement: MUST
+  details: Link important contested or difficult passages to source surfaces/zones or other precise source-image
+    locations.
+  recovery: encoded
+- feature: fmt.visual-accidental
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Distinguish the edited pitch and display policy from the accidentals attested in witnesses;
+    retain material source differences through readings and editorial status.
+  recovery: encoded
+- feature: fmt.written-sounding
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: State written and sounding pitch conventions; preserve the evidence for any clef or transposition
+    substitution.
+  recovery: encoded
+- feature: fmt.editorial-accidentals
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Distinguish brackets, parentheses or other editorial signs transmitted by a source from signs
+    introduced by this edition. Record source and current editorial responsibility separately; typography
+    alone is not attribution.
+  recovery: encoded
+- feature: fmt.lyrics-underlay
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Establish wording, language, syllabification and underlay with source attribution and material
+    alternatives. Retain original source forms where the edited reading differs; a translation is a separately
+    identified addition.
+  recovery: encoded
+- feature: fmt.beam-geometry
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Retain grouping from the reading adopted for the edited text and preserve materially different
+    source groupings in the apparatus or documentary record. A change requires an explicit editorial reason;
+    automatic regrouping by house style is not licensed because normalise.beam-grouping is OFF.
+  recovery: encoded
+- feature: fmt.stem-direction
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Retain source directions relevant to the adopted reading, especially voice distinctions. Explain
+    any editorial alteration. Ordinary spacing can vary, but normalise.stem-placement is OFF and does
+    not authorize wholesale automatic replacement.
+  recovery: encoded
+- feature: fmt.ornament-realization
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Establish and retain the written ornament sign or grace notation with relevant source alternatives.
+    Playback is a separately identified interpretation rather than a substitute for the sign. Supplied
+    execution advice belongs to a separately profiled performing view.
+  recovery: encoded
+  conditions: Use the declared MEI ornament/grace representation and check the actual renderer. A written
+    ornament and a realized sequence of performed notes are distinct objects; renderer support for one
+    does not establish the other.
+- feature: fmt.fingering
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Preserve source fingering and its attribution in the scholarly record. Explain inclusion, rejection
+    or alteration in the edited score. New performance advice belongs to a separately profiled performing
+    view linked to the critical text; it is not authorized merely by this native fingering capability.
+  recovery: encoded
+- feature: fmt.voice-dynamics
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Retain the dynamic sign and voice/staff attachment of the adopted reading, with materially
+    different witness readings and uncertain attachments accessible in the apparatus.
+  recovery: encoded
+- feature: fmt.nested-tuplets
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Retain ratios, grouping, and materially significant displayed signs of adopted and variant
+    readings. Do not change a musical duration to satisfy an engraver constraint.
+  recovery: encoded
+- feature: fmt.time-signature-symbol
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Establish the displayed signature without silently conflating common/cut-time and numeric forms;
+    preserve interpretively relevant source distinctions.
+  recovery: encoded
+- feature: fmt.edition-selection
+  treatment: interpret
+  route: native
+  requirement: MUST
+  details: Define how a reading score is selected from alternatives and editorial states; keep a stable
+    link to the complete master.
+  recovery: encoded
+  conditions: Supply and verify a selection/rendering workflow that understands the adopted apparatus
+    and editorial elements; a generic MEI renderer is insufficient evidence.
+  fallback: Publish a checked reading score alongside the unflattened master and decision concordance
+    if the viewer does not expose the apparatus.
+- feature: fmt.page-breaks
+  treatment: normalise
+  route: native
+  requirement: MUST
+  details: Permit a new reading layout while retaining useful source page/system references separately
+    in the scholarly master.
+  recovery: encoded
+  conditions: Keep source breaks or facsimile links distinct from reading-view layout and check both in
+    the actual workflow.
+- feature: fmt.exact-appearance
+  treatment: preserve
+  route: facsimile
+  requirement: MUST
+  details: Consult linked source images for documentary visual detail outside the edited-text commitments;
+    no pixel-identical engraved edition is promised.
+  recovery: source
+- feature: fmt.corpus-analysis
+  treatment: interpret
+  route: sidecar
+  requirement: MUST
+  details: Keep the comparison corpus/version, work list, exclusions, method or query, findings, exceptions
+    and limits for arguments from other scores; link this record from the editorial annotation.
+  recovery: associated
+- feature: fmt.validation
+  treatment: preserve
+  route: sidecar
+  requirement: MUST
+  details: Retain schema, editorial review and representative rendering/export reports. Record unresolved
+    failures and the scope of actual tests.
+  recovery: associated
+basis:
+  read.record-source-marks: 'Proposed profile design: Record the source''s own editorial marks. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  encode.real-objects: 'Proposed profile design: Real objects, not drawings or text. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  normalise.page-geometry: 'Proposed profile design: Page geometry and typography. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  declare.record-provenance: 'Proposed profile design: Record provenance. Apply within the editorial policy
+    and feature commitments above; literature supplies the stated model, not this exact strength.'
+  stance.critical-purpose: 'Proposed profile design: Comprehensive critical purpose. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  stance.portable-meaning: 'Proposed profile design: Declared musical meaning and portability. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  read.unresolved-readings: 'Proposed profile design: Preserve uncertainty rather than manufacture certainty.
+    Apply within the editorial policy and feature commitments above; literature supplies the stated model,
+    not this exact strength.'
+  encode.bounded-defaults: 'Proposed profile design: Bound destination defaults by the profile. Apply
+    within the editorial policy and feature commitments above; literature supplies the stated model, not
+    this exact strength.'
+  normalise.profile-policy: 'Proposed profile design: Profile-bounded normalisation. Apply within the
+    editorial policy and feature commitments above; literature supplies the stated model, not this exact
+    strength.'
+  declare.fidelity-contract: 'Proposed profile design: State practical fidelity commitments. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  declare.decision-record: 'Proposed profile design: Trace decisions and their evidence. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  edition.source-assessment: 'Proposed profile design: Identify and assess the evidence. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  edition.establish-text: 'Proposed profile design: Establish the edited text explicitly. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  edition.evidence-argument: 'Proposed profile design: Make contextual and negative evidence inspectable.
+    Apply within the editorial policy and feature commitments above; literature supplies the stated model,
+    not this exact strength.'
+  edition.apparatus: 'Proposed profile design: Preserve readings in an intelligible apparatus. Apply within
+    the editorial policy and feature commitments above; literature supplies the stated model, not this
+    exact strength.'
+  edition.reading-view: 'Proposed profile design: Provide a usable reading view. Apply within the editorial
+    policy and feature commitments above; literature supplies the stated model, not this exact strength.'
+  normalise.clef-equivalence: 'Proposed profile design: Declared clef and transposition substitution.
+    Apply within the editorial policy and feature commitments above; literature supplies the stated model,
+    not this exact strength.'

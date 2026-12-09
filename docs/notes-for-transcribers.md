@@ -1,12 +1,12 @@
 # Notes for Transcribers
 
-*Local notes for transcribers and reviewers. Version 2026-11. Generated from `notes/registry.yaml`. Applies the profile `sos-2026-11` of the Transcription Principles, version 2026-11. Part of the Scores of Scores document set (see the README).*
+*Local notes for transcribers and reviewers. Version 2026-12-05. Generated from `notes/registry.yaml`. Applies the profile `sos-2026-11` of the Transcription Principles, version 2026-12-05. Part of the Scores of Scores document set (see the README).*
 
-These Notes say how **our project** works with the [Transcription Principles](principles-framework.md): house style, tool settings, workflow, report format and suggestions for downstream editorial work. They are the local-notes layer for the Scores of Scores profile (`sos-2026-11`). Rules in the core are cited by ID, for example `read.preserve-errors`; the full list, with the strength each has in each profile, is the [rules table](principles-rules.md). What each format can express is in [Format support](format-support.md). These Notes replace the previous Transcription Guide (superseded; it survives in the repository history).
+These Notes say how **our project** works with the [Principles framework](principles-framework.md): house style, tool settings, workflow, report format and suggestions for downstream editorial work. They are the local-notes layer for the pragmatic Scores of Scores comparison profile (`sos-2026-11`). Their restrictions on editorial work do not govern the framework's critical, genetic or performing profiles. Rules in the core are cited by ID, for example `read.preserve-errors`; the full list, with the strength each has in each profile, is the [rules table](principles-rules.md). What each format can express is in [Format support](format-support.md). These Notes replace the previous Transcription Guide (superseded; it survives in the repository history).
 
 ## How to read these Notes
 
-- **Notes narrow, never override.** If a Note conflicts with a core rule or with the profile, the rule and profile win, and the Note is corrected. A Note can never add a normalisation (`normalise.closed-list`).
+- **Notes narrow, never override.** If a Note conflicts with a core rule or with the profile, the rule and profile win, and the Note is corrected. A Note can never add a normalisation (`normalise.profile-policy`).
 - **Every Note has a kind:**
   - **presentation:** a choice among the normalisations the profile permits.
   - **tool:** settings and palette entries that may change between apps and versions.
@@ -155,7 +155,7 @@ Earlier codes: T2.1.
 
 Copy a non-standard grouping when it appears to be the composer's own choice for a passage (Bartok is a classic case). If you cannot tell, keep the source grouping and record an observation (`read.composer-led-grouping`).
 
-- Signals of composer-led grouping: it departs from the norm only in that passage; it recurs identically when the material recurs; it plainly serves the music (regrouping the metre, showing a phrase); or other sources agree.
+- Signals of composer-led grouping within the source being transcribed: it departs from the norm only in that passage; it recurs identically when the material recurs; it plainly serves the music (regrouping the metre, showing a phrase).
 
 - Signals of house style: the same habit applies across the whole edition regardless of the music.
 
@@ -269,7 +269,7 @@ Which clefs to keep, adapt or replace.
 
 ### `clef.decision-order`: Decision order for viola and cello
 
-*house*; applies [`normalise.clef`](principles-rules.md#normalise.clef)
+*house*; applies [`normalise.clef-equivalence`](principles-rules.md#normalise.clef-equivalence)
 
 (a) Keep the source clef where `clef.preserved-clefs` lists it. (b) Apply the leger-line test in `clef.leger-line-test` to brief changes. (c) Use `clef.other-clefs-modern` for any clef not listed.
 
@@ -287,11 +287,11 @@ Earlier codes: C1.
 
 ### `clef.preserved-clefs`: Clefs to preserve
 
-*house*; applies [`normalise.clef`](principles-rules.md#normalise.clef)
+*house*; applies [`normalise.clef-equivalence`](principles-rules.md#normalise.clef-equivalence)
 
 Preserve these clefs, subject to `clef.leger-line-test`. Lieder: treble clef with 8 beneath it (down an octave), typical for the tenor voice in modern editions (solo and choral). Viola: mostly alto clef, with occasional treble passages. 'Cello: bass, tenor and treble.
 
-- *Exception:* Cello treble clef is notated at the sounding octave, per modern convention. Some sources (for example Dvorak and Beethoven) use a de facto treble clef an octave lower; we avoid that practice.
+- *Exception:* Where the source's octave convention is established, use an explicit modern clef and transposition without changing sounding pitch. Retain the original clef, octave convention and written values in an associated record with the transformation. If the octave remains uncertain, preserve the source reading and record the uncertainty instead of guessing.
 
 Earlier codes: C2, C2.1, C2.2, C2.3.
 
@@ -299,7 +299,7 @@ Earlier codes: C2, C2.1, C2.2, C2.3.
 
 ### `clef.leger-line-test`: Leger-line test for brief clef changes
 
-*presentation*; applies [`normalise.clef`](principles-rules.md#normalise.clef)
+*presentation*; applies [`normalise.clef-equivalence`](principles-rules.md#normalise.clef-equivalence)
 
 Omit or adapt brief clef changes where a source seems to prioritise page space over readability. For viola and cello, change clef only if you would need more than 2 leger lines and the passage stays high long enough to help the player. Use the clef a modern player would expect, and report it.
 
@@ -311,7 +311,7 @@ Earlier codes: C3.
 
 ### `clef.other-clefs-modern`: Other clefs to modern equivalents
 
-*presentation*; applies [`normalise.clef`](principles-rules.md#normalise.clef)
+*presentation*; applies [`normalise.clef-equivalence`](principles-rules.md#normalise.clef-equivalence)
 
 Adapt any clef not listed in `clef.preserved-clefs` (soprano, mezzo-soprano, baritone, French violin clef) to its nearest modern equivalent. The cello clefs in `clef.preserved-clefs` are preserved.
 
@@ -395,7 +395,7 @@ Our brackets, the source's brackets, and telling them apart.
 
 *house*; applies [`declare.mark-additions`](principles-rules.md#declare.mark-additions)
 
-Square brackets in our files mark only what we add (accidentals, translations). Every other intervention is reported, not marked.
+Square brackets that we add mark only our additions (accidentals, translations). Preserve brackets printed in the source as specified in `brackets.source-marks`, and distinguish them from ours in the report (`brackets.tell-apart`). Every other intervention is reported, not marked.
 
 Earlier codes: B2.
 
@@ -487,9 +487,9 @@ How work proceeds from first transcription to release.
 
 ### `workflow.red-text`: Red text while working
 
-*house*; applies [`declare.report-deviations`](principles-rules.md#declare.report-deviations), [`declare.observations`](principles-rules.md#declare.observations)
+*house*; applies [`declare.fidelity-contract`](principles-rules.md#declare.fidelity-contract), [`declare.observations`](principles-rules.md#declare.observations)
 
-While transcribing, use red staff text to explain an intentional deviation from the source and to mark anything suspicious, including a correction you did not make. Before release, convert each red text into a report entry (`declare.report-deviations`) or an observation (`declare.observations`), then delete it. A release contains no red text.
+While transcribing, use red staff text to explain an intentional deviation from the source and to mark anything suspicious, including a correction you did not make. Before release, convert each red text into a report entry (`declare.fidelity-contract`) or an observation (`declare.observations`), then delete it. A release contains no red text.
 
 Earlier codes: W1, W2.
 
@@ -549,7 +549,7 @@ What the report contains and how it is laid out.
 
 ### `report.contents`: What is reported
 
-*house*; applies [`declare.report-deviations`](principles-rules.md#declare.report-deviations)
+*house*; applies [`declare.fidelity-contract`](principles-rules.md#declare.fidelity-contract)
 
 Report any deviation from the source that is not visibly marked in the score. The report covers at least the following.
 
@@ -579,11 +579,11 @@ Earlier codes: R1.
 
 ### `report.systematic-vs-specific`: Systematic and specific entries
 
-*house*; applies [`declare.report-deviations`](principles-rules.md#declare.report-deviations)
+*house*; applies [`declare.fidelity-contract`](principles-rules.md#declare.fidelity-contract)
 
-State systematic differences once, in a general note that lists the normalisations applied. Give each specific intervention one row, with bar, part or staff, source reading, our reading, reason and rule ID.
+State systematic differences once, in a general note that lists the normalisations applied. Give each specific intervention one row, with bar, part or staff, source reading, our reading, reason and rule ID. Retain original values or an explicit source target according to the profile's recovery commitment.
 
-- *Example:* A clef is changed in a cello part. b. 34, Vc.: clef changed to tenor; passage stays above the stave for 9 bars (`clef.leger-line-test`).
+- *Example:* A clef is changed in a cello part. b. 34, Vc.: source treble clef changed to tenor; sounding pitch unchanged; original clef and written values retained in the associated transformation record; passage stays above the stave for 9 bars (`clef.leger-line-test`).
 
 Earlier codes: R2.
 
@@ -601,9 +601,9 @@ Earlier codes: R3.
 
 ### `report.purpose`: Purpose of the report
 
-*house*; applies [`declare.report-deviations`](principles-rules.md#declare.report-deviations)
+*house*; applies [`declare.fidelity-contract`](principles-rules.md#declare.fidelity-contract)
 
-The report is for readers who need to know how the score differs from its source. It should be possible to read the score without the report, and to recover what the source prints from the two together.
+The report explains how the score differs from its source under the profile. For each declared normalisation or omission, state whether the promised information is retained in the encoding, associated records, or only in the identified source. A category-level declaration does not reconstruct every original instance. Keep the reading score usable and make its source links, observations and decision records accessible.
 
 Earlier codes: R5.
 
@@ -637,7 +637,7 @@ Earlier codes: E2.
 
 *editorial*; applies [`stance.judgement-stays-out`](principles-rules.md#stance.judgement-stays-out)
 
-Anyone preparing an edition (harmonising recurring motives or articulation across parts, adding suggested accidentals, choosing between sources, dropping the source's own brackets) should start from a pinned VoR version, work in their own project, and report every change there. Use an established scheme to record the interventions, such as the editorial markup in MEI or TEI. The previous guide's consistency edits, 'obvious' corrections and editorial accidentals belong at this layer.
+An edition based on this source transcription starts from a pinned VoR version and declares its own profile, for example an adaptation of `critical-2026-11`. Choosing between sources, supplying material or changing articulation requires that edition's evidence policy and decision records; it is outside this SoS transcription profile. Use an established scheme to record the interventions, such as the editorial markup in MEI or TEI. The previous guide's consistency edits, 'obvious' corrections and editorial accidentals belong at this layer.
 
 Earlier codes: E3.
 

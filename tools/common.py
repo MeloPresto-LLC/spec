@@ -8,7 +8,6 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parent.parent
-STATUS_OK = {"direct", "qualified"}
 
 
 class _Loader(yaml.SafeLoader):
@@ -34,7 +33,17 @@ def schema_errors(instance, schema_file, def_name=None, label=None):
 
 
 def load_profiles():
-    return {p["profile"]: p for p in (load(f) for f in sorted((ROOT / "profiles").glob("*.yaml")))}
+    profiles, paths = {}, {}
+    for path in sorted((ROOT / "profiles").glob("*.yaml")):
+        profile = load(path)
+        if not isinstance(profile, dict) or not isinstance(profile.get("profile"), str):
+            raise ValueError(f"{path.relative_to(ROOT)}: missing string profile ID")
+        pid = profile["profile"]
+        if pid in profiles:
+            raise ValueError(f"duplicate profile id: {pid} in {paths[pid]} and {path.relative_to(ROOT)}")
+        profiles[pid] = profile
+        paths[pid] = path.relative_to(ROOT)
+    return profiles
 
 
 def load_formats():
@@ -82,12 +91,28 @@ def feature_index(fdata):
 
 
 def expressible(profile, feature_id, fidx):
-    """(ok, status, note) for a feature in the profile's version-of-record format."""
+    """Declared native capability, not a test of a tool or its exported files.
+
+    Qualified capability needs a profile commitment explaining its conditions.
+    Information retained in a sidecar or facsimile is deliberately not counted
+    as native support; mark_status reports that route separately.
+    """
     enc = profile["scope"]["encoding"]
-    cell = fidx[feature_id]["cells"][enc["format"]]
+    cell = fidx.get(feature_id, {}).get("cells", {}).get(enc["format"])
+    if cell is None:
+        return False, "unknown", "format or feature not registered"
     s = cell["status"]
-    if s in STATUS_OK:
+    commitment = next((c for c in profile.get("commitments", []) if c["feature"] == feature_id), {})
+    route = commitment.get("route")
+    if commitment.get("treatment") == "omit" or route == "none":
+        return False, s, "omission declared"
+    if route in {"sidecar", "facsimile"}:
+        return False, s, f"retained via {route}; not native support"
+    if s == "direct":
         return True, s, ""
+    if s == "qualified":
+        declared = bool(commitment.get("conditions")) and route == "native"
+        return declared, s, "conditions declared; workflow review required" if declared else "conditions not resolved in profile"
     if s == "extension":
         if feature_id in enc["accept_extensions"]:
             return True, s, "extension accepted"
@@ -96,16 +121,28 @@ def expressible(profile, feature_id, fidx):
 
 
 def mark_status(core, profile, fidx):
-    """Effective treatment of each mark category in a profile, derived from the formats data."""
+    """Treatment from commitments, capability evidence and explicit category choices."""
     over = profile.get("scope", {}).get("marks", {})
+    commitments = {c["feature"]: c for c in profile.get("commitments", [])}
     out = []
     for k, c in core["mark_categories"].items():
         if "format_feature" in c:
-            ok, status, note = expressible(profile, c["format_feature"], fidx)
-            derived = "transcribe" if ok else "unsupported"
+            fid = c["format_feature"]
+            ok, status, note = expressible(profile, fid, fidx)
+            commitment = commitments.get(fid, {})
+            if commitment.get("route") in {"sidecar", "facsimile"} and commitment.get("treatment") != "omit":
+                derived = "associated"
+            elif commitment.get("treatment") == "omit" or commitment.get("route") == "none":
+                derived = "unsupported"
+            elif ok:
+                derived = "transcribe"
+            else:
+                derived = {"qualified": "conditional", "unknown": "unverified"}.get(status, "unsupported")
             fmt = profile["scope"]["encoding"]["format"]
-            cell = fidx[c["format_feature"]]["cells"][fmt]
-            reason = f"{c['format_feature']} in {fmt}: {status}" + (f" ({note})" if note else "") + f". {cell['summary']}."
+            cell = fidx.get(fid, {}).get("cells", {}).get(fmt, {})
+            reason = f"{fid} in {fmt}: {status}" + (f" ({note})" if note else "") + f". {cell.get('summary', 'Capability not registered')}."
+            if commitment:
+                reason += " " + commitment["details"]
         else:
             derived, reason = c["default_treatment"], c.get("rationale", "")
         o = over.get(k, {})
