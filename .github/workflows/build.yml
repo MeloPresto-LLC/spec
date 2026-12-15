@@ -16,4 +16,6 @@ jobs:
       - run: python3 tests/verify_formats.py
       - run: python3 tests/test_checks.py
       - name: Generated files are up to date
-        run: git diff --exit-code
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"

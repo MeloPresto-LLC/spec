@@ -1,5 +1,5 @@
 """Fill the paper's tables from declared primary and comparison profiles."""
-from common import feature_index
+from common import PAPER_REGIONS, feature_index
 from gen_docs import inject
 
 
@@ -111,8 +111,10 @@ def state_box(core, profiles, fdata, notes):
 def gen_paper(core, profiles, fdata, notes):
     order = primary_order(profiles)
     path = "paper/paper.md"
-    inject(path, "two-positions", positions_table(core, profiles, fdata, order))
-    inject(path, "comparison-profiles", comparison_table(profiles, fdata))
-    inject(path, "worked-examples", examples_table(fdata, order, profiles))
-    inject(path, "paper-formats", formats_table(core, fdata))
-    inject(path, "state-box", state_box(core, profiles, fdata, notes))
+    regions = {"two-positions": positions_table(core, profiles, fdata, order),
+               "comparison-profiles": comparison_table(profiles, fdata),
+               "worked-examples": examples_table(fdata, order, profiles),
+               "paper-formats": formats_table(core, fdata),
+               "state-box": state_box(core, profiles, fdata, notes)}
+    for name in PAPER_REGIONS:
+        inject(path, name, regions[name])

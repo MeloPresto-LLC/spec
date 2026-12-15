@@ -2,7 +2,7 @@
 from collections import defaultdict
 import re
 
-from common import ROOT, RULE_REF, expressible, feature_index, mark_status, schema_errors
+from common import PAPER_REGIONS, ROOT, RULE_REF, expressible, feature_index, mark_status, schema_errors
 
 PERMISSION_DOMAINS = {"normalise", "correct"}
 
@@ -31,6 +31,13 @@ def check_citations(keys):
         for key in sorted(cited - keys):
             errs.append(f"{path.relative_to(ROOT)}: unknown bibliography key {key}")
     return errs
+
+
+def check_paper_markers():
+    """Every region gen_paper fills needs a BEGIN/END pair in the paper."""
+    text = (ROOT / "paper" / "paper.md").read_text(encoding="utf-8")
+    return [f"paper/paper.md: missing BEGIN/END markers for {name}" for name in PAPER_REGIONS
+            if f"<!-- BEGIN {name} -->" not in text or f"<!-- END {name} -->" not in text]
 
 
 def find_cycle(edges):
@@ -345,6 +352,7 @@ def check_all(core, profiles, notes, fdata, notes_profile):
     bib_keys, bib_errs = bibliography_keys()
     errs += bib_errs
     errs += check_citations(bib_keys)
+    errs += check_paper_markers()
     for p in profiles.values():
         errs += check_profile(core, p, fdata, fidx, bib_keys)
     if errs:

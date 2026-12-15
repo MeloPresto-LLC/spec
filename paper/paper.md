@@ -138,11 +138,11 @@ derived from the status of a format feature in the profile's format and the exte
 - Box: "State as of 2026-11", generated:
 
 <!-- BEGIN state-box -->
-- Principles version 2026-11: 36 rules (4 stance, 10 read, 3 encode, 11 normalise, 4 declare, 4 correct).
-- Profiles: `openscore-2026-11` (draft), `sos-2026-11` (draft).
-- Notes for the Scores of Scores profile: 52.
-- Formats data 2026-11: 78 features in four formats (312 assessments), 21 linked to a rule, 133 primary sources.
-- Fixtures: 17, of which 5 are worked examples in this paper. Assessments with a recorded test: 0.
+- Principles version 2026-12-05: 55 rules (9 stance, 12 read, 4 encode, 13 normalise, 6 declare, 4 correct, 7 edition).
+- Profiles: `critical-2026-11` (primary, draft), `diplomatic-2026-11` (comparison, draft), `documentary-2026-11` (primary, draft), `genetic-2026-11` (comparison, draft), `openscore-2026-11` (comparison, draft), `performing-2026-11` (comparison, draft), `sos-2026-11` (comparison, draft).
+- Local notes for `sos-2026-11`: 52.
+- Formats data 2026-11: 78 features in 4 formats (312 assessments), 36 linked to a rule, 133 primary sources.
+- Fixtures: 21, of which 8 are worked examples in this paper. Assessments with a recorded test: 0. Worked examples describe editorial outcomes; they do not count as executed conversion tests.
 <!-- END state-box -->
 
 ## What the formats can express
@@ -161,6 +161,11 @@ Status is a capability label, not a score, and every cell is documented, inferre
 | `fmt.editorial-status`: Sic, interpretation and intervention | Qualified | Qualified | Workaround (inferred) | Direct |
 | `fmt.annotations`: Machine-readable annotations and ranges | Qualified | Qualified | Workaround (inferred) | Direct |
 | `fmt.fingering`: Printed fingering | Extension (inferred) | Direct | Direct | Direct |
+| `fmt.critical-apparatus`: Multiple witnesses and alternative readings | Qualified | Workaround (inferred) | Workaround (inferred) | Direct |
+| `fmt.source-description`: Physical source, hands and provenance | Qualified | Qualified | Workaround (inferred) | Direct |
+| `fmt.responsibility`: Responsibility for individual interventions | Extension (inferred) | Workaround (inferred) | Workaround (inferred) | Direct |
+| `fmt.exact-appearance`: Exact visual reproduction | Qualified (inferred) | Qualified | Qualified (inferred) | Qualified |
+| `fmt.facsimile-zones`: Link notes to manuscript image regions | Extension (inferred) | Qualified (inferred) | Workaround (inferred) | Direct |
 <!-- END paper-formats -->
 
 ## Two positions, one framework
@@ -186,6 +191,18 @@ Otherwise, it takes the core defaults, and the count of unconfirmed strengths is
 | Status | Draft; proposed adaptation, not an endorsement by cited projects | Draft; proposed adaptation, not an endorsement by cited projects |
 <!-- END two-positions -->
 
+The other profiles in the project are comparison profiles: distinct purposes or trade-offs under the same framework, not a ranking.
+
+<!-- BEGIN comparison-profiles -->
+| Comparison profile | Distinct purpose or trade-off | Format | Literature basis |
+|---|---|---|---|
+| `diplomatic-2026-11` | A proposed maximal-detail documentary comparison: retain specified graphical and documentary distinctions with close facsimile correspondence, without treating interpretation as avoidable. | `mei` | [driscoll2006levels](../docs/editorial-practice.md#ref-driscoll2006levels); [bw2023diplomatic](../docs/editorial-practice.md#ref-bw2023diplomatic); [bw2022annotated](../docs/editorial-practice.md#ref-bw2022annotated); [mei5Facsimiles](../docs/editorial-practice.md#ref-mei5Facsimiles) |
+| `genetic-2026-11` | A proposed genetic edition preserving revision evidence and distinct text states, with aligned documentary and cleartext views. | `mei` | [bwGenetic](../docs/editorial-practice.md#ref-bwGenetic); [bw2022cleartext](../docs/editorial-practice.md#ref-bw2022cleartext); [bw2022annotated](../docs/editorial-practice.md#ref-bw2022annotated); [mei5Scholarly](../docs/editorial-practice.md#ref-mei5Scholarly) |
+| `openscore-2026-11` | A migrated comparison preserving the earlier pragmatic normalization policy and narrow source-internal correction regime; this is a draft design, not an endorsed current project policy. | `musescore` | [teiNormalization](../docs/editorial-practice.md#ref-teiNormalization); [driscoll2006levels](../docs/editorial-practice.md#ref-driscoll2006levels); [openscoreQuartets2023](../docs/editorial-practice.md#ref-openscoreQuartets2023) |
+| `performing-2026-11` | A proposed performing version with separable and attributed guidance, preserving access to the named underlying source or critical text. | `musescore` | [henleUrtext](../docs/editorial-practice.md#ref-henleUrtext); [ballinLieder](../docs/editorial-practice.md#ref-ballinLieder); [musescoreMusicXML](../docs/editorial-practice.md#ref-musescoreMusicXML) |
+| `sos-2026-11` | A migrated comparison preserving the earlier pragmatic normalization policy and narrow source-internal correction regime; this is a draft design, not an endorsed current project policy. | `krn` | [teiNormalization](../docs/editorial-practice.md#ref-teiNormalization); [driscoll2006levels](../docs/editorial-practice.md#ref-driscoll2006levels); [bw2022annotated](../docs/editorial-practice.md#ref-bw2022annotated) |
+<!-- END comparison-profiles -->
+
 ## Worked examples
 
 Expand on the introduction's examples and the solutions in the two respective positions.
@@ -193,13 +210,16 @@ For each, give the tier or treatment and what is reported.
 The table is generated from the fixtures; each example is also a test fixture for the formats.
 
 <!-- BEGIN worked-examples -->
-| Example | Rules | OpenScore profile (draft) | Scores of Scores profile |
+| Example | Rules | Source-documentary transcription | Comprehensive critical edition |
 |---|---|---|---|
-| A curve that may be a slur, a tie or a smudge (`fx.slur-ambiguity`) | `read.ambiguous-marks`, `read.preserve-distinctions`, `declare.observations`, `encode.defaults-not-overrides` | The same reading rule applies. The curve follows the MuseScore default (`encode.defaults-not-overrides`). | A tie if the curve joins adjacent notes of the same pitch, otherwise a slur on the notes nearest its printed endpoints (`read.ambiguous-marks`). An observation names the alternative readings (`declare.observations`). The default curve is used (`encode.defaults-not-overrides`). |
-| Beaming in 6/8: composer-led or house style (`fx.beaming-6-8`) | `normalise.beam-grouping`, `read.composer-led-grouping`, `stance.doubt-means-preserve` | The same three outcomes. The default is the MuseScore time-signature default. | Edition-wide habit: normalised to the time-signature default and stated once (`normalise.beam-grouping`). Composer-led grouping: kept (`read.composer-led-grouping`). Cannot tell: kept as printed, with an observation (`stance.doubt-means-preserve`). |
-| Stem direction: default or override (`fx.stem-direction`) | `normalise.stem-placement`, `encode.defaults-not-overrides` | Automatic: the MuseScore stem direction stays on Auto (`normalise.stem-placement`). | Automatic (`normalise.stem-placement`): no / or \ signifier is entered in the KRN. |
-| A bar that does not add up (`fx.bar-does-not-add-up`) | `read.preserve-errors`, `correct.error-test`, `correct.in-place`, `correct.layer`, `correct.record`, `declare.observations` | Test fails: kept as printed, with an observation. Test passes: corrected in the transcription and recorded (`correct.in-place`, `correct.record`). | Test fails: kept as printed, with an observation. Test passes: kept as printed in the transcription (`correct.in-place` is OFF) and the correction is recorded in the separate layer (`correct.layer`, `correct.record`). |
-| Printed fingering (`fx.fingering`) | `read.transcribe-all-marks` | Transcribed: MuseScore expresses fingering directly (`read.transcribe-all-marks`). | Unsupported: KRN has no fingering in its core vocabulary and this profile accepts no extension for it. The category is left out and stated once in each report (`read.transcribe-all-marks`). |
+| A curve that may be a slur, a tie or a smudge (`fx.slur-ambiguity`) | `read.unresolved-readings`, `declare.decision-record`, `edition.evidence-argument`, `edition.apparatus` | Encode an established source reading; otherwise record alternatives and the source location in the associated record (`read.unresolved-readings`). Any provisional object is identified as provisional. Equal pitches alone do not settle tie versus slur. | Assess source conventions, witnesses and relevant context; encode the preferred reading only with its rationale and uncertainty. Keep alternatives as appropriate in the apparatus, with linked annotation (`edition.evidence-argument`, `edition.apparatus`). |
+| Beaming in 6/8: composer-led or house style (`fx.beaming-6-8`) | `read.documentary-detail`, `encode.bounded-defaults`, `normalise.profile-policy`, `edition.establish-text` | Retain the source grouping where the named encoding supports it (`read.documentary-detail`). A rendering default may change geometry only within the declared policy; suspected musical significance is preserved or recorded for review. | Assess the grouping as evidence. Preserve a meaningful distinction; a change to beam grouping is an explicit editorial decision with its rationale in the apparatus, not an automatic metrical default (`edition.establish-text`, `normalise.profile-policy`). |
+| Stem direction: default or override (`fx.stem-direction`) | `read.documentary-detail`, `encode.bounded-defaults`, `edition.reading-view` | Preserve source directions within the feature commitment; use only the declared, bounded defaults (`encode.bounded-defaults`). Retain or flag directions that distinguish voices, grouping or another substantive reading. | Establish voice and notation decisions from the evidence, and use a declared presentation policy for the reading view. A default must not silently change voice ownership or obscure an editorial intervention (`edition.reading-view`). |
+| A bar that does not add up (`fx.bar-does-not-add-up`) | `read.preserve-errors`, `declare.decision-record`, `edition.establish-text`, `edition.apparatus` | Keep the durations and irregular measure as sourced; record the problem and any necessary encoding workaround. A suggested correction stays outside the documentary text (`read.documentary-detail`, `declare.decision-record`). | Evaluate the sources and context; correct when the argument warrants it, or retain the unresolved reading. Encode the original, intervention, responsibility and rationale. A conjecture is labelled as such, not presented as witness testimony (`edition.evidence-argument`, `edition.apparatus`). |
+| Printed fingering (`fx.fingering`) | `read.documentary-detail`, `read.record-source-marks`, `edition.apparatus`, `edition.reading-view` | Retain printed fingering in MusicXML technical notation and identify the source. It remains source evidence even if the source edition calls it editorial (`read.documentary-detail`). | Record source fingering and its attribution; distinguish it from any newly supplied performance aid. A usable view may filter such material under a declared policy while keeping the underlying record available (`edition.apparatus`, `edition.reading-view`). |
+| Two sources disagree on a note (`fx.conflicting-witnesses`) | `read.documentary-detail`, `edition.source-assessment`, `edition.establish-text`, `edition.apparatus` | Retain the note in the named source. Another witness can prompt an observation, but does not replace that source reading. A transcription of the other witness is a separate source record. | Assess the relationship and authority of the witnesses, select or leave open the reading, and link the alternatives to their actual sources in the MEI apparatus. Explain the choice; majority agreement alone is not decisive. |
+| Hypothetical claim that Mozart never writes this in other quartets (`fx.contextual-evidence`) | `edition.source-assessment`, `edition.evidence-argument`, `edition.apparatus`, `declare.decision-record` | Keep the source reading. The stylistic concern may be linked as an observation, with the source and the argument kept distinct; it does not license a replacement in the documentary text. | Evaluate the specified corpus and counterexamples alongside the direct sources. An absence in that corpus changes the weight of an argument, not the status of a conjecture as source evidence. Record the rationale in annot and the reading or conjecture structurally where appropriate. |
+| A source detail the named destination cannot represent (`fx.unencoded-detail`) | `declare.fidelity-contract`, `declare.decision-record`, `read.unresolved-readings` | Record the detail and source location in the declared associated record or linked image. State what MusicXML retains and what must be consulted in the source. A change of format requires reviewing this commitment. | Preserve the evidential detail through linked facsimile and annotation, and explain its bearing on the established text. The reading view may simplify appearance while the edition retains the evidence. |
 <!-- END worked-examples -->
 
 - The slur: a reading ambiguity (category, attachment and geometry are three separate levels).

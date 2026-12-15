@@ -8,6 +8,7 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parent.parent
+PAPER_REGIONS = ("two-positions", "comparison-profiles", "worked-examples", "paper-formats", "state-box")
 
 
 class _Loader(yaml.SafeLoader):
